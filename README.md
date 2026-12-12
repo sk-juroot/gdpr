@@ -6,7 +6,7 @@ Web je postavený na open‑source generátore statických stránok [Zensical](h
 
 > **Upozornenie:** Manuál slúži na orientáciu a vzdelávanie, nie je právnym stanoviskom. Pri konkrétnych situáciách kontaktujte zodpovednú osobu UK.
 
-> **Testovacia verzia:** Táto verzia je určená na testovanie v oblasti informačného dizajnu, UX/UI a informačnej vedy. Overuje sa na nej štruktúra obsahu, navigácia, rozhodovací sprievodcovia a zrozumiteľnosť textov. Obsah zatiaľ nebol odborne overený a nie je oficiálnym dokumentom Univerzity Komenského.
+> **Testovacia verzia:** Tieto stránky nie sú oficiálnymi stránkami Univerzity Komenského. Slúžia len na výskum v oblasti informačného dizajnu, UX/UI a informačnej vedy. Overuje sa na nich štruktúra obsahu, navigácia, rozhodovací sprievodcovia a zrozumiteľnosť textov. Obsah zatiaľ nebol odborne overený a nie je oficiálnym dokumentom univerzity.
 
 ## Obsah
 
