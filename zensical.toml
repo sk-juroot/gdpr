@@ -33,6 +33,7 @@ nav = [
 
 [project.theme]
 language = "sk"
+custom_dir = "overrides"
 features = [
   "content.action.edit",
   "content.footnote.tooltips",
