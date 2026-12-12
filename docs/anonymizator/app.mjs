@@ -40,6 +40,12 @@ function velkost(b) {
   return Math.max(1, Math.round(b / 1e3)) + " kB";
 }
 
+function trvanie(ms) {
+  if (ms < 1000) return Math.max(1, Math.round(ms)) + " ms";
+  if (ms < 60000) return (ms / 1000).toFixed(1).replace(".", ",") + " s";
+  return Math.floor(ms / 60000) + " min " + Math.round((ms % 60000) / 1000) + " s";
+}
+
 function pocet(n, jeden, dva, pat) {
   return n + " " + (n === 1 ? jeden : n >= 2 && n <= 4 ? dva : pat);
 }
@@ -120,15 +126,65 @@ export function spusti(root, zaklad) {
     potvrdene: false,
     kreslenie: false,
     modelInfo: undefined,
-    modelPouzity: false
+    modelPouzity: false,
+    zaznam: []
   };
+
+  // Záznam o tom, čo nástroj urobil (zobrazuje sa v rozbaľovacom paneli)
+  const zaznamy = new Set();
+  function zapis(text, druh = "ok") {
+    const z = { text, druh, cas: new Date() };
+    s.zaznam.push(z);
+    for (const ol of zaznamy) {
+      if (!ol.isConnected) { zaznamy.delete(ol); continue; }
+      ol.append(polozkaZaznamu(z));
+      const sum = ol.parentNode.querySelector("summary .ga-pocet");
+      if (sum) sum.textContent = "(" + s.zaznam.length + ")";
+    }
+  }
+  function polozkaZaznamu(z) {
+    const hh = String(z.cas.getHours()).padStart(2, "0") + ":" + String(z.cas.getMinutes()).padStart(2, "0") + ":" + String(z.cas.getSeconds()).padStart(2, "0");
+    return el("li", { class: "ga-zaznam-" + z.druh }, el("span", { class: "ga-zaznam-ikona", "aria-hidden": "true" }, z.druh === "chyba" ? "!" : z.druh === "pozor" ? "!" : "✓"),
+      el("span", { class: "ga-sr" }, z.druh === "chyba" ? "Chyba: " : z.druh === "pozor" ? "Pozor: " : ""),
+      el("span", null, z.text), el("time", { class: "ga-zaznam-cas" }, hh));
+  }
+  function panelZaznamu(otvoreny) {
+    const ol = el("ol", { class: "ga-zaznam-zoznam" }, s.zaznam.map(polozkaZaznamu));
+    zaznamy.add(ol);
+    return el("details", { class: "ga-zaznam", open: otvoreny ? true : null },
+      el("summary", null, "Čo nástroj urobil ", el("span", { class: "ga-pocet" }, "(" + s.zaznam.length + ")")), ol);
+  }
 
   const stepsOl = el("ol", { class: "gg-steps", "aria-label": "Postup" });
   const card = el("div", { class: "gg-card ga-card" });
   const live = el("div", { class: "ga-sr", role: "status", "aria-live": "polite" });
-  root.append(stepsOl, card, live);
+  // Prepínač: editor v stránke alebo roztiahnutý na celé okno
+  const maxTlacidlo = el("button", { type: "button", class: "md-button ga-max-tlacidlo", "aria-pressed": "false" });
+  const lista = el("div", { class: "ga-lista" },
+    el("p", { class: "ga-lista-pozn" }, "Toto nie sú oficiálne stránky Univerzity Komenského."), maxTlacidlo);
+  function nastavMax(zap) {
+    root.classList.toggle("ga-max", zap);
+    maxTlacidlo.setAttribute("aria-pressed", String(zap));
+    maxTlacidlo.textContent = zap ? "Zmenšiť späť do stránky" : "Zväčšiť editor na celé okno";
+    maxTlacidlo.title = zap ? "Vrátiť editor do stránky (Esc)" : "Roztiahnuť editor na celú plochu okna";
+    if (zap) root.setAttribute("role", "region"); else root.removeAttribute("role");
+    root.setAttribute("aria-label", "Nástroj na začiernenie údajov");
+    window.dispatchEvent(new Event("resize"));
+    if (!zap) root.scrollIntoView({ block: "start" });
+    oznam(zap ? "Editor je zväčšený na celé okno. Klávesom Esc ho vrátite späť." : "Editor je späť v stránke.");
+  }
+  maxTlacidlo.addEventListener("click", () => nastavMax(!root.classList.contains("ga-max")));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && root.classList.contains("ga-max") && root.isConnected && !e.defaultPrevented) {
+      nastavMax(false);
+      maxTlacidlo.focus();
+    }
+  });
+  root.append(lista, stepsOl, card, live);
 
   function oznam(t) { live.textContent = ""; setTimeout(() => { live.textContent = t; }, 50); }
+  maxTlacidlo.textContent = "Zväčšiť editor na celé okno";
+  maxTlacidlo.title = "Roztiahnuť editor na celú plochu okna";
 
   function vykresliKroky() {
     stepsOl.textContent = "";
@@ -246,6 +302,8 @@ export function spusti(root, zaklad) {
 
   async function nacitajDokument() {
     let dok;
+    s.zaznam = [];
+    const t0 = performance.now();
     if (s.subor) {
       const n = s.subor.name.toLowerCase();
       if (/\.docx$/.test(n)) dok = await F.nacitajDocx(s.subor);
@@ -259,8 +317,17 @@ export function spusti(root, zaklad) {
     s.dok = dok;
     s.potvrdene = false;
     s.modelPouzity = false;
+    const druh = { docx: "Word", pdf: "PDF", text: "text" }[dok.typ];
+    zapis(`Prečítaný ${s.subor ? "súbor „" + s.subor.name + "“ (" + druh + ", " + velkost(s.subor.size) + ")" : "vložený text"} za ${trvanie(performance.now() - t0)}: ${dok.text.replace(/\s+/g, " ").trim().length.toLocaleString("sk")} znakov textu${dok.typ === "pdf" ? ", " + pocet(dok.strany.length, "strana", "strany", "strán") : ""}. Súbor sa spracúva len v pamäti tohto prehliadača.`);
+    if (dok.skryte.length) zapis(`Nájdené skryté údaje (${dok.skryte.length}), pri uložení sa odstránia: ${dok.skryte.join("; ")}.`);
+    for (const v of dok.varovania) zapis(v, "pozor");
+    const t1 = performance.now();
     const najdene = hladaj(dok.text).filter((n) => s.kategorie[n.kat]);
     s.nalezy = zjednotKluce(najdene.map((n) => Object.assign(n, { zap: true, k: kluc(n) })));
+    const podla = {};
+    for (const n of s.nalezy) podla[n.kat] = (podla[n.kat] || 0) + 1;
+    zapis(`Vzory a slovník mien: ${pocet(s.nalezy.length, "nález", "nálezy", "nálezov")} za ${trvanie(performance.now() - t1)}` +
+      (s.nalezy.length ? " (" + Object.entries(podla).map(([k, v]) => KATEGORIE[k].nazov.charAt(0).toLowerCase() + KATEGORIE[k].nazov.slice(1) + " " + v).join(", ") + ")." : "."));
   }
 
   /* ---------------- Krok 2: kontrola ---------------- */
@@ -335,6 +402,7 @@ export function spusti(root, zaklad) {
       const v = vsetkyVyskyty(dok.text, t, "rucne");
       if (!v.length) { oznam("Výraz „" + t + "“ sa v dokumente nenašiel."); return; }
       pridajNalezy(v, false);
+      zapis(`Ručne začiernené všade: „${t.trim()}“ (${pocet(v.length, "výskyt", "výskyty", "výskytov")}).`);
       oznam("Pridané: " + pocet(v.length, "výskyt", "výskyty", "výskytov") + " výrazu „" + t.trim() + "“.");
       obnovZoznam(); nahlad.obnov(); obnovZhrnutie();
     };
@@ -380,6 +448,7 @@ export function spusti(root, zaklad) {
       if (!vyber) return;
       pridajNalezy([{ start: vyber.start, end: vyber.end, text: vyber.text, kat: "rucne", zdroj: "ručne" }], false);
       oznam("Začiernené: „" + vyber.text + "“ (len tento výskyt).");
+      zapis(`Ručne začiernené len na jednom mieste: „${vyber.text.length > 60 ? vyber.text.slice(0, 60) + "…" : vyber.text}“.`);
       poVybere();
       obnovZoznam(); nahlad.obnov(); obnovZhrnutie();
     });
@@ -468,7 +537,7 @@ export function spusti(root, zaklad) {
     const dalej = el("button", { type: "button", class: "md-button md-button--primary" }, "Pokračovať na uloženie");
     dalej.addEventListener("click", () => { document.removeEventListener("selectionchange", sledujVyber); chod(2); });
 
-    card.append(...[h, zhrnutie, skryte, ...varovania, modelBox].filter(Boolean),
+    card.append(...[h, zhrnutie, skryte, ...varovania, modelBox, panelZaznamu(false)].filter(Boolean),
       el("div", { class: "ga-mriezka" },
         el("div", { class: "ga-bok" }, nastroje, el("h3", { class: "ga-nadpis-zoznamu" }, "Nájdené údaje"),
           el("p", { class: "gg-hint" }, "Zrušte začiarknutie pri tom, čo osobný údaj nie je: platí pre všetky výskyty. Jednotlivý výskyt prepnete kliknutím v náhľade."), zoznam),
@@ -535,7 +604,7 @@ export function spusti(root, zaklad) {
   function nahladPdf(wrap, zmena) {
     const dok = s.dok;
     const strany = [];
-    const box = el("div", { class: "ga-nahlad ga-pdf", role: "region", "aria-label": "Náhľad strán PDF s vyznačenými údajmi" });
+    const box = el("div", { class: "ga-nahlad ga-pdf", role: "region", tabindex: "0", "aria-label": "Náhľad strán PDF s vyznačenými údajmi" });
     wrap.append(box);
     const pozoruj = "IntersectionObserver" in window ? new IntersectionObserver((zaznamy) => {
       for (const z of zaznamy) if (z.isIntersecting) { vykresli(z.target._strana); pozoruj.unobserve(z.target); }
@@ -659,6 +728,7 @@ export function spusti(root, zaklad) {
             w: Math.abs(k.x - zac.x) * x.st.sirka, h: Math.abs(k.y - zac.y) * x.st.vyska
           });
           oznam("Obdĺžnik pridaný na strane " + x.st.cislo + ".");
+          zapis("Nakreslený obdĺžnik na strane " + x.st.cislo + ".");
         }
         zac = null;
         vrstvy();
@@ -697,16 +767,21 @@ export function spusti(root, zaklad) {
     const ulozeny = await M.jeUlozeny(info);
     const tlac = el("button", { type: "button", class: "md-button" }, s.modelPouzity ? "Jazykový model už prehľadal dokument" : ulozeny ? "Hľadať aj jazykovým modelom" : `Stiahnuť model (${velkost(info.velkost)}) a hľadať`);
     if (s.modelPouzity) tlac.disabled = true;
-    const prog = el("progress", { max: "1", value: "0", hidden: true, "aria-label": "Priebeh" });
-    const stavP = el("p", { class: "gg-hint", "aria-live": "polite" });
+    const pruh = el("div", { class: "ga-pruh", hidden: true, role: "progressbar", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": "0", "aria-label": "Priebeh jazykového modelu" }, el("span"));
+    const nastavPruh = (x) => {
+      const p = Math.max(0, Math.min(1, x));
+      pruh.firstChild.style.width = (p * 100).toFixed(1) + "%";
+      pruh.setAttribute("aria-valuenow", String(Math.round(p * 100)));
+    };
+    const stavP = el("p", { class: "gg-hint ga-stav" });
     box.append(
       el("p", { class: "ga-box-title" }, "Hľadať mená aj jazykovým modelom (voliteľné)"),
       el("p", { class: "gg-hint" }, "Slovník pozná bežné slovenské mená. Jazykový model rozpozná aj mená, ktoré v ňom nie sú, a názvy miest a organizácií. ",
         ulozeny
           ? "Model už máte uložený v prehliadači, beží bez internetu."
-          : `Stiahne sa raz z týchto stránok (${velkost(info.velkost)}), uloží sa v prehliadači a potom beží bez internetu. Na pomalšom počítači môže hľadanie trvať aj minútu.`,
+          : `Stiahne sa raz z týchto stránok (${velkost(info.velkost)}), uloží sa v prehliadači a potom beží bez internetu. Medzitým môžete pokračovať v kontrole.`,
         " Text dokumentu sa ani pri ňom nikam neposiela."),
-      el("div", { class: "ga-riadok" }, tlac, prog), stavP);
+      el("div", { class: "ga-riadok" }, tlac), pruh, stavP);
     if (ulozeny) {
       const zmaz = el("button", { type: "button", class: "ga-ukaz" }, "Zmazať model z prehliadača");
       zmaz.addEventListener("click", async () => { await M.zmazUlozeny(); vykresliModel(box, poZmene); oznam("Model bol z prehliadača zmazaný."); });
@@ -714,16 +789,34 @@ export function spusti(root, zaklad) {
     }
     tlac.addEventListener("click", async () => {
       tlac.disabled = true;
-      prog.hidden = false;
+      pruh.hidden = false;
+      nastavPruh(0);
       try {
-        stavP.textContent = ulozeny ? "Načítavam model…" : "Sťahujem model…";
-        await M.nacitaj(info, (mam, spolu) => {
-          prog.value = spolu ? mam / spolu : 0;
-          stavP.textContent = "Sťahujem model… " + velkost(mam) + (spolu ? " z " + velkost(spolu) : "");
+        const t0 = performance.now();
+        let posl = 0;
+        stavP.textContent = ulozeny ? "Načítavam model z pamäte prehliadača…" : "Sťahujem model…";
+        const zdroj = await M.nacitaj(info, (mam, spolu) => {
+          const teraz = performance.now();
+          if (teraz - posl < 150 && mam < spolu) return;
+          posl = teraz;
+          const cel = spolu || info.velkost;
+          nastavPruh(mam / cel);
+          const rychlost = mam / Math.max(0.001, (teraz - t0) / 1000);
+          const zvysok = rychlost > 0 ? (cel - mam) / rychlost : 0;
+          stavP.textContent = `Sťahujem model: ${velkost(mam)} z ${velkost(cel)} · ${Math.round((mam / cel) * 100)} %` +
+            (zvysok > 1 && mam > 1e6 ? ` · ešte asi ${trvanie(zvysok * 1000)}` : "");
         });
-        stavP.textContent = "Hľadám v dokumente…";
-        prog.value = 0;
-        const najdene = await M.hladaj(s.dok.text, (x) => { prog.value = x; });
+        const tNac = performance.now() - t0;
+        zapis(zdroj.zPamate
+          ? `Jazykový model načítaný z pamäte prehliadača za ${trvanie(tNac)} (bez sťahovania).`
+          : `Jazykový model stiahnutý z týchto stránok (${velkost(info.velkost)}) a pripravený za ${trvanie(tNac)}. Uložený v prehliadači na ďalšie použitie.`);
+        const t1 = performance.now();
+        stavP.textContent = "Model hľadá v dokumente… 0 %";
+        nastavPruh(0);
+        const najdene = await M.hladaj(s.dok.text, (x) => {
+          nastavPruh(x);
+          stavP.textContent = `Model hľadá v dokumente… ${Math.round(x * 100)} %`;
+        });
         const pred = s.nalezy.length;
         const filtr = najdene.filter((n) => s.kategorie[n.kat] !== false);
         pridajNalezy(filtr.map((n) => Object.assign(n, { k: kluc(n) })), true);
@@ -735,14 +828,16 @@ export function spusti(root, zaklad) {
         }
         pridajNalezy(ine.filter((v) => !s.nalezy.some((x) => x.start < v.end && v.start < x.end)), true);
         s.modelPouzity = true;
-        const pribudlo = s.nalezy.length - pred;
-        oznam("Jazykový model pridal " + pocet(Math.max(0, pribudlo), "nález", "nálezy", "nálezov") + ".");
+        const pribudlo = Math.max(0, s.nalezy.length - pred);
+        zapis(`Jazykový model prehľadal ${pocet(M.posledneSlov(), "slovo", "slová", "slov")} za ${trvanie(performance.now() - t1)}: rozpoznal ${pocet(najdene.length, "entitu", "entity", "entít")}, nových nálezov ${pribudlo}.`);
+        oznam("Jazykový model pridal " + pocet(pribudlo, "nález", "nálezy", "nálezov") + ".");
         poZmene();
         vykresliModel(box, poZmene);
       } catch (e) {
-        prog.hidden = true;
+        pruh.hidden = true;
         tlac.disabled = false;
         stavP.textContent = "Model sa nepodarilo spustiť: " + (e.message || e) + ". Základné hľadanie funguje aj bez neho.";
+        zapis("Jazykový model sa nepodarilo spustiť: " + (e.message || e) + ".", "chyba");
       }
     });
   }
@@ -793,6 +888,7 @@ export function spusti(root, zaklad) {
       if (stiahniText) stiahniText.disabled = !potvrd.checked;
     });
     const stav = el("p", { class: "gg-hint", "aria-live": "polite" });
+    const zaznamPanel = panelZaznamu(false);
 
     const nahrada = () => {
       if (s.rezim === "cierne" || dok.typ === "pdf") return () => "█████";
@@ -811,6 +907,7 @@ export function spusti(root, zaklad) {
     stiahni.addEventListener("click", async () => {
       stiahni.disabled = true;
       stav.textContent = "Pripravujem súbor…";
+      const t0 = performance.now();
       try {
         const us = F.useky(s.nalezy, nahrada());
         let blob;
@@ -827,10 +924,22 @@ export function spusti(root, zaklad) {
           blob = await F.ulozPdf(dok, us, (i, n) => { stav.textContent = `Pripravujem stranu ${i} z ${n}…`; });
           meno = menoVysledku(dok.nazov, "pdf");
         }
+        zapis(`Pripravený súbor „${meno}“ (${velkost(blob.size)}) za ${trvanie(performance.now() - t0)}.`);
+        for (const z of blob.zaznam || []) zapis(z);
+        // kontrola výsledku: súbor sa znova prečíta a prehľadá
+        stav.textContent = "Kontrolujem uložený súbor…";
+        const skupinyVsetky = skupiny().filter((g) => g.zapPocet === g.pocet);
+        const hodnoty = Array.from(new Set(s.nalezy.filter((n) => n.zap && skupinyVsetky.some((g) => g.k === n.k)).map((n) => n.text.replace(/\s+/g, " ").trim())));
+        const kontrola = await F.overVysledok(dok.typ, blob, dok.typ === "pdf" ? [] : hodnoty);
+        for (const sp of kontrola.spravy) zapis("Kontrola výsledku: " + sp, kontrola.ok ? "ok" : "pozor");
         stiahnut(blob, meno);
-        stav.textContent = `Hotovo: ${meno} (${velkost(blob.size)}). Otvorte ho a skontrolujte, či je všetko v poriadku. Pôvodný súbor ostal nezmenený.`;
+        stav.textContent = kontrola.ok
+          ? `Hotovo: ${meno} (${velkost(blob.size)}). Kontrola uloženého súboru prešla. Otvorte ho a pozrite sa naň ešte sami. Pôvodný súbor ostal nezmenený.`
+          : `Súbor ${meno} je stiahnutý, ale kontrola našla problém. Pozrite si záznam nižšie.`;
+        zaznamPanel.open = !kontrola.ok || zaznamPanel.open;
       } catch (e) {
         stav.textContent = "Súbor sa nepodarilo pripraviť: " + (e.message || e);
+        zapis("Súbor sa nepodarilo pripraviť: " + (e.message || e), "chyba");
       }
       stiahni.disabled = false;
     });
@@ -858,7 +967,7 @@ export function spusti(root, zaklad) {
         el("label", { class: "gg-tile ga-tile-siroka", for: potvrdId }, potvrd, el("span", { class: "gg-tile-text" },
           el("span", { class: "gg-tile-title" }, "Prešiel/prešla som celý dokument"),
           el("span", { class: "gg-tile-desc" }, "Rozumiem, že za výsledok zodpovedám ja, nie nástroj."))),
-        el("div", { class: "gg-actions" }, stiahni, stiahniText), stav),
+        el("div", { class: "gg-actions" }, stiahni, stiahniText), stav, zaznamPanel),
       el("div", { class: "gg-nav" }, spat, znova));
   }
 
