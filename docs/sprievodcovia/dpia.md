@@ -14,3 +14,10 @@ Posúdenie vplyvu na ochranu údajov (DPIA) je povinné, ak spracúvanie *pravde
 4. Opatrenia na zníženie rizík (pseudonymizácia, šifrovanie, obmedzenie prístupu…).
 
 DPIA sa robí **pred začatím spracúvania** a v spolupráci so zodpovednou osobou. Ak aj po opatreniach zostáva vysoké riziko, je potrebná predchádzajúca konzultácia s úradom (čl. 36 GDPR).
+
+## Ako to funguje na UK
+
+- Výskum s osobnými údajmi treba **vopred oznámiť zodpovednej osobe UK** (dpo@uniba.sk). Tá podľa interných pokynov UK rozhodne, či je DPIA potrebná.
+- Ak je DPIA potrebná, **so spracúvaním údajov sa nezačína, kým zodpovedná osoba posúdenie neukončí**, vrátane prípadnej konzultácie s úradom.
+- Výsledok tohto sprievodcu je len orientačný a rozhodnutie zodpovednej osoby nenahrádza. Zoznam operácií úradu je v stave z decembra 2023.
+- Etické posúdenie je samostatný proces. Pozri kartu [DPIA a etické posúdenie](../situacie/dpia-a-etika.md).
