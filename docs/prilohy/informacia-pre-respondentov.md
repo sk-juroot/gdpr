@@ -48,6 +48,6 @@ Hotový text dajte účastníkom pred začiatkom zberu (na úvodnej strane dotaz
 
     Vyplnenú informáciu dajte účastníkom pred začiatkom zberu (na úvodnej strane dotazníka, ako list pred rozhovorom) a ponechajte im kópiu.
 
-??? info "Pre zvedavých: čo presne hovoria predpisy"
+??? info "Predpisy a zdroje k tejto téme"
 
     Informačnú povinnosť pri údajoch získaných priamo od človeka upravuje čl. 13 GDPR, pri údajoch získaných inak čl. 14. Informácie musia byť stručné, transparentné, zrozumiteľné a ľahko dostupné, formulované jasne a jednoducho (čl. 12 ods. 1 GDPR).

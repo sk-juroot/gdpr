@@ -53,7 +53,7 @@ Rozhovor, fokusová skupina, pozorovanie, fotka z terénu alebo zvuková nahráv
 
 Ďalšie kontakty: [Komu napísať](../kontakty.md). Ak robíte dotazník, pozrite [Robím dotazník](dotaznik.md).
 
-??? info "Pre zvedavých: čo presne hovoria predpisy"
+??? info "Predpisy a zdroje k tejto téme"
 
     **Pojmy z textu vyššie:**
 
@@ -63,7 +63,7 @@ Rozhovor, fokusová skupina, pozorovanie, fotka z terénu alebo zvuková nahráv
     - *Externá služba so zmluvou* = sprostredkovateľ, čl. 28 GDPR. Bez zmluvy sa na UK nepoužíva.
     - *Citlivé témy* = osobitné kategórie osobných údajov, čl. 9 GDPR.
 
-    **Predpisy a zdroje:**
+    **Zoznam predpisov:**
 
     - Čl. 5, 6, 7, 9, 13, 14, 28 a 89 GDPR.
     - § 78 ods. 7 zákona č. 18/2018 Z. z.: pri vedeckom účele primerané záruky, najmä minimalizácia a pseudonymizácia.

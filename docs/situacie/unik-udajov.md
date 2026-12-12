@@ -46,11 +46,11 @@ Na vytlačenie: [postup pri incidente](../prilohy/postup-pri-incidente.md).
 - **Na podozrivé e‑maily neodpovedajte**, neklikajte na odkazy a neotvárajte prílohy. Podozrivú správu nahláste.
 - **Neriešte to len potichu s kolegami.**
 
-??? info "Pre zvedavých: čo presne hovoria predpisy"
+??? info "Predpisy a zdroje k tejto téme"
 
     **Porušenie ochrany osobných údajov** je bezpečnostný incident, pri ktorom dôjde k strate, zničeniu, zmene alebo neoprávnenému sprístupneniu osobných údajov (čl. 4 bod 12 GDPR). Každé porušenie ochrany osobných údajov je bezpečnostný incident, ale nie každý incident sa týka osobných údajov. Prevádzkovateľ ho dokumentuje (čl. 33 ods. 5), ak pravdepodobne vedie k riziku, ohlasuje ho úradu do 72 hodín (čl. 33) a pri vysokom riziku informuje dotknuté osoby (čl. 34).
 
-    **Predpisy a zdroje:**
+    **Zoznam predpisov:**
 
     - Čl. 4 bod 12, čl. 33 a 34 GDPR.
     - VP UK č. 13/2020 (úlohy zodpovednej osoby pri incidentoch), VP UK č. 41/2023 (informačná bezpečnosť).

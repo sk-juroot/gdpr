@@ -69,7 +69,7 @@ Dotazník v MS Forms alebo Google Forms vyzerá nevinne. Často však zbiera via
 
 Ďalšie kontakty: [Komu napísať](../kontakty.md). Rozhovory a nahrávky majú [vlastnú stránku](rozhovory-a-nahravky.md).
 
-??? info "Pre zvedavých: čo presne hovoria predpisy"
+??? info "Predpisy a zdroje k tejto téme"
 
     **Čo sa tu deje právnicky.** Dotazník, z ktorého sa dá identifikovať človek, je *spracúvanie osobných údajov* (čl. 4 bod 1 a 2 GDPR). Pri výskume univerzity je *prevádzkovateľom*, teda tým, kto za údaje zodpovedá, spravidla Univerzita Komenského. Pri záverečných prácach to verejné predpisy UK výslovne neurčujú, pozri [Kto za údaje zodpovedá?](../sprievodcovia/prevadzkovatel.md)
 
@@ -82,7 +82,7 @@ Dotazník v MS Forms alebo Google Forms vyzerá nevinne. Často však zbiera via
     - *Rizikový projekt* = posúdenie vplyvu na ochranu údajov (DPIA), čl. 35 GDPR.
     - *Služba, s ktorou univerzita nemá zmluvu* = sprostredkovateľ bez zmluvy podľa čl. 28 GDPR.
 
-    **Predpisy a zdroje:**
+    **Zoznam predpisov:**
 
     - Čl. 5, 6, 7, 9, 13, 14 a 89 GDPR (záruky pri výskume).
     - § 78 ods. 7 zákona č. 18/2018 Z. z.: pri vedeckom účele primerané záruky, najmä minimalizácia a pseudonymizácia.

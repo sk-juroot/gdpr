@@ -58,7 +58,7 @@ Vedecký výskum má v zákone určité úľavy: za podmienok zákona sa môžu 
 | Grantové alebo projektové oddelenie | zmluvy s partnermi |
 | Zodpovedná osoba UK, [dpo@uniba.sk](mailto:dpo@uniba.sk) | spoločné prevádzkovanie, partneri mimo EÚ, výnimky |
 
-??? info "Pre zvedavých: čo presne hovoria predpisy"
+??? info "Predpisy a zdroje k tejto téme"
 
     **Pojmy z textu vyššie:**
 
@@ -67,7 +67,7 @@ Vedecký výskum má v zákone určité úľavy: za podmienok zákona sa môžu 
     - *Partner mimo EÚ* = prenos do tretej krajiny, kapitola V GDPR (čl. 44 až 49).
     - *Výnimky pre vedu* = čl. 89 ods. 1 GDPR a § 78 ods. 7 a 8 zákona č. 18/2018 Z. z.: primerané záruky (najmä minimalizácia a pseudonymizácia) a možnosť obmedziť niektoré práva dotknutých osôb.
 
-    **Predpisy a zdroje:**
+    **Zoznam predpisov:**
 
     - Čl. 26, 28, 44 až 49 a 89 GDPR.
     - § 78 ods. 7 a 8 zákona č. 18/2018 Z. z.

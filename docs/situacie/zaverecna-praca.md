@@ -79,7 +79,7 @@ Odškrtnutia slúžia len vám, nikam sa neukladajú.
 | Etická komisia fakulty | ak ju fakulta pri empirických prácach vyžaduje |
 | Zodpovedná osoba UK, [dpo@uniba.sk](mailto:dpo@uniba.sk) | nejasnosti o údajoch, kto za ne zodpovedá; ak sa niečo stratí, pozri [Niečo sa pokazilo](unik-udajov.md) |
 
-??? info "Pre zvedavých: čo presne hovoria predpisy"
+??? info "Predpisy a zdroje k tejto téme"
 
     **Kto je „prevádzkovateľ“.** Kedy je pri študentskom výskume prevádzkovateľom (tým, kto za údaje zodpovedá) univerzita a kedy študent, verejné predpisy UK výslovne neupravujú. Rozhoduje, kto fakticky určuje účel a podstatné prostriedky spracúvania (čl. 4 bod 7 GDPR). Pri nejasnosti sa obráťte na zodpovednú osobu UK.
 
@@ -90,7 +90,7 @@ Odškrtnutia slúžia len vám, nikam sa neukladajú.
     - *Kódy namiesto mien* = pseudonymizácia, čl. 4 bod 5 a čl. 89 GDPR.
     - *Povedzte účastníkom* = informačná povinnosť, čl. 13 GDPR.
 
-    **Predpisy a zdroje:**
+    **Zoznam predpisov:**
 
     - Čl. 5, 6, 9, 13 a 89 GDPR.
     - [VP UK č. 21/2026](https://uniba.sk/fileadmin/ruk/legislativa/2026/VP_2026_21.pdf) o základných náležitostiach záverečných, rigoróznych a habilitačných prác (platný a účinný od 27. 10. 2026, nahradil VP UK č. 32/2023): čl. 8 ods. 3 (odklad fakultou, najviac 36 mesiacov), ods. 4 (odklad na žiadosť, najviac 12 mesiacov), ods. 5 (neverejná dokumentácia, nie do CRZP ani na kontrolu originality), čl. 9 ods. 4 (obmedzenie sprístupňovania), čl. 13 ods. 2 a 4 (označenie AI citovaním).

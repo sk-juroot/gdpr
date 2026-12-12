@@ -16,7 +16,7 @@ Manuál je usporiadaný podľa toho, čo človek ide robiť (*Robím dotazník*,
 - `docs/situacie/` – stránky činností („Čo idem robiť“) a „Niečo sa pokazilo“
 - `docs/sprievodcovia/` – rýchle otázky s interaktívnymi sprievodcami (*Musím od ľudí pýtať súhlas?*, *Je môj projekt rizikový?*, *Kto za údaje zodpovedá?*)
 - `docs/prilohy/` – na stiahnutie: generátor informácie pre účastníkov, kontrolné zoznamy, postup pri incidente
-- `docs/zaklady/` – „Pre zvedavých“: slovník pojmov, zásady, právne základy
+- `docs/zaklady/` – „Predpisy a zdroje“: slovník pojmov, zásady, právne základy
 - `docs/javascripts/wizard.js` – rozhodovacie stromy a ich vykresľovanie (bez závislostí, beží len v prehliadači)
 - `docs/javascripts/generator.js` – generátor informácie pre účastníkov (beží len v prehliadači, nič neodosiela)
 - `zensical.toml` – konfigurácia webu a navigácia
