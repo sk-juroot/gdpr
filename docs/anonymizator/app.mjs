@@ -158,9 +158,33 @@ export function spusti(root, zaklad) {
   const stepsOl = el("ol", { class: "gg-steps", "aria-label": "Postup" });
   const card = el("div", { class: "gg-card ga-card" });
   const live = el("div", { class: "ga-sr", role: "status", "aria-live": "polite" });
-  root.append(stepsOl, card, live);
+  // Prepínač: editor v stránke alebo roztiahnutý na celé okno
+  const maxTlacidlo = el("button", { type: "button", class: "md-button ga-max-tlacidlo", "aria-pressed": "false" });
+  const lista = el("div", { class: "ga-lista" },
+    el("p", { class: "ga-lista-pozn" }, "Toto nie sú oficiálne stránky Univerzity Komenského."), maxTlacidlo);
+  function nastavMax(zap) {
+    root.classList.toggle("ga-max", zap);
+    maxTlacidlo.setAttribute("aria-pressed", String(zap));
+    maxTlacidlo.textContent = zap ? "Zmenšiť späť do stránky" : "Zväčšiť editor na celé okno";
+    maxTlacidlo.title = zap ? "Vrátiť editor do stránky (Esc)" : "Roztiahnuť editor na celú plochu okna";
+    if (zap) root.setAttribute("role", "region"); else root.removeAttribute("role");
+    root.setAttribute("aria-label", "Nástroj na začiernenie údajov");
+    window.dispatchEvent(new Event("resize"));
+    if (!zap) root.scrollIntoView({ block: "start" });
+    oznam(zap ? "Editor je zväčšený na celé okno. Klávesom Esc ho vrátite späť." : "Editor je späť v stránke.");
+  }
+  maxTlacidlo.addEventListener("click", () => nastavMax(!root.classList.contains("ga-max")));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && root.classList.contains("ga-max") && root.isConnected && !e.defaultPrevented) {
+      nastavMax(false);
+      maxTlacidlo.focus();
+    }
+  });
+  root.append(lista, stepsOl, card, live);
 
   function oznam(t) { live.textContent = ""; setTimeout(() => { live.textContent = t; }, 50); }
+  maxTlacidlo.textContent = "Zväčšiť editor na celé okno";
+  maxTlacidlo.title = "Roztiahnuť editor na celú plochu okna";
 
   function vykresliKroky() {
     stepsOl.textContent = "";
@@ -580,7 +604,7 @@ export function spusti(root, zaklad) {
   function nahladPdf(wrap, zmena) {
     const dok = s.dok;
     const strany = [];
-    const box = el("div", { class: "ga-nahlad ga-pdf", role: "region", "aria-label": "Náhľad strán PDF s vyznačenými údajmi" });
+    const box = el("div", { class: "ga-nahlad ga-pdf", role: "region", tabindex: "0", "aria-label": "Náhľad strán PDF s vyznačenými údajmi" });
     wrap.append(box);
     const pozoruj = "IntersectionObserver" in window ? new IntersectionObserver((zaznamy) => {
       for (const z of zaznamy) if (z.isIntersecting) { vykresli(z.target._strana); pozoruj.unobserve(z.target); }

@@ -473,3 +473,25 @@ body[data-gdpr-rola="administrativa"] .md-typeset .gdpr-rola[data-rola="administ
 .ga-zaznam-pozor .ga-zaznam-ikona { color: var(--gw-warn); }
 .ga-zaznam-chyba .ga-zaznam-ikona { color: var(--gw-stop); }
 .ga-zaznam-cas { margin-left: auto; padding-left: .8em; color: var(--md-default-fg-color--light); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* Anonymizátor: prepínač veľkosti editora */
+.ga-lista { display: flex; justify-content: flex-end; align-items: center; gap: 1em; margin: 0 0 .6em; }
+.md-typeset .ga-lista-pozn { display: none; margin: 0 auto 0 0; font-size: .75em; font-weight: 700; color: var(--md-default-fg-color--light); }
+.md-typeset .ga-max .ga-lista-pozn { display: block; }
+.md-typeset .ga-lista .md-button { margin: 0; cursor: pointer; padding: .4em 1em; font-size: .8em; }
+html:has(.gdpr-anonymizator.ga-max) { overflow: hidden; }
+.gdpr-anonymizator.ga-max {
+  position: fixed; inset: 0; z-index: 100; overflow: auto; margin: 0;
+  background: var(--md-default-bg-color); padding: .8em clamp(.8em, 2vw, 2em) 2em;
+}
+.gdpr-anonymizator.ga-max .ga-lista {
+  position: sticky; top: 0; z-index: 2; background: var(--md-default-bg-color);
+  margin: -.8em calc(-1 * clamp(.8em, 2vw, 2em)) .6em; padding: .5em clamp(.8em, 2vw, 2em);
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+}
+.gdpr-anonymizator.ga-max .gg-card { max-width: none; }
+.gdpr-anonymizator.ga-max .ga-nahlad { max-height: calc(100vh - 9rem); }
+@media screen and (min-width: 60em) {
+  .gdpr-anonymizator.ga-max .ga-mriezka { grid-template-columns: minmax(18em, 24em) minmax(0, 1fr); }
+  .gdpr-anonymizator.ga-max .ga-bok { top: 3.5rem; max-height: calc(100vh - 4.5rem); }
+}
