@@ -513,6 +513,16 @@ export async function nacitajPdf(subor) {
   return { typ: "pdf", nazov: subor.name, text, skryte, varovania, pdf, strany };
 }
 
+let meracieCtx = null;
+function sirkaTextu(t) {
+  if (!t) return 0;
+  if (!meracieCtx) {
+    meracieCtx = document.createElement("canvas").getContext("2d");
+    meracieCtx.font = "100px Arial, Helvetica, sans-serif";
+  }
+  return meracieCtx.measureText(t).width;
+}
+
 /**
  * Obdĺžniky na začiernenie na strane (v súradniciach PDF, bod = 1/72 palca,
  * počiatok vľavo hore ako na obrazovke).
@@ -528,17 +538,21 @@ export function obdlznikyStrany(strana, us) {
     for (const u of dotk) {
       const s = Math.max(u.start, it.start) - it.start;
       const k = Math.min(u.end, it.end) - it.start;
-      const x0 = s / it.str.length;
-      const x1 = k / it.str.length;
+      // poloha znakov podľa šírky písmen (nie podľa ich počtu)
+      const celk = sirkaTextu(it.str) || it.str.length;
+      const x0 = (sirkaTextu(it.str.slice(0, s)) || s) / celk;
+      const x1 = (sirkaTextu(it.str.slice(0, k)) || k) / celk;
       if (rot) {
         // otočený text: začierniť celú položku
         const w = Math.max(it.width, vyska);
         out.push({ x: e - vyska, y: strana.vyska - f - w, w: w + 2 * vyska, h: w + 2 * vyska });
         continue;
       }
+      // rezerva pol znaku na každú stranu: radšej začierniť o kúsok viac ako nechať časť písmena
+      const rez = Math.max(1.5, (it.width / it.str.length) * 0.5);
       const x = e + it.width * x0;
       const w = it.width * (x1 - x0);
-      out.push({ x: x - 1.5, y: strana.vyska - f - vyska * 0.95, w: w + 3, h: vyska * 1.3 });
+      out.push({ x: x - rez, y: strana.vyska - f - vyska * 0.95, w: w + 2 * rez, h: vyska * 1.3 });
     }
   }
   return out;

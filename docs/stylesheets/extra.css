@@ -445,3 +445,12 @@ body[data-gdpr-rola="administrativa"] .md-typeset .gdpr-rola[data-rola="administ
 .ga-docx-odkaz { color: #0b4f9c; text-decoration: underline; }
 .ga-docx-strana .ga-n { outline-color: #555; }
 .ga-docx-strana .ga-n.ga-zap { background: #000; color: #fff; outline-color: #000; }
+/* Textová vrstva PDF (na označenie myšou) */
+.ga-textvrstva { position: absolute; inset: 0; overflow: hidden; line-height: 1; }
+.ga-textvrstva span {
+  position: absolute; white-space: pre; color: transparent; transform-origin: 0 0; cursor: text; font-family: sans-serif;
+}
+.ga-textvrstva span::selection { background: rgba(23, 63, 115, .35); color: transparent; }
+.ga-vrstva { pointer-events: none; }
+.ga-vrstva .ga-rect { pointer-events: auto; }
+.ga-kreslenie .ga-vrstva { pointer-events: auto; }

@@ -386,7 +386,7 @@ export function spusti(root, zaklad) {
     vsade.addEventListener("click", () => { if (vyber) { pridajVyraz(vyber.text); poVybere(); } });
 
     const nastroje = el("div", { class: "ga-nastroje" }, pridanie);
-    if (dok.typ !== "pdf") {
+    if (dok.typ !== "pdf" || dok.text.trim()) {
       nastroje.append(el("div", { class: "gg-field" },
         el("p", { class: "ga-box-title" }, "Začierniť označený text"),
         el("p", { class: "gg-hint" }, "Označte v náhľade myšou slovo alebo celú pasáž, ktorú nástroj prehliadol, a zvoľte, či sa má začierniť len tam, alebo všade, kde sa v dokumente opakuje."),
@@ -544,8 +544,9 @@ export function spusti(root, zaklad) {
     for (const st of dok.strany) {
       const platno = el("canvas", { "aria-hidden": "true" });
       const vrstva = el("div", { class: "ga-vrstva" });
-      const obal = el("div", { class: "ga-strana", style: `aspect-ratio: ${st.sirka} / ${st.vyska}` }, platno, vrstva);
-      obal._strana = { st, platno, vrstva, obal, hotovo: false };
+      const textVrstva = el("div", { class: "ga-textvrstva" });
+      const obal = el("div", { class: "ga-strana", style: `aspect-ratio: ${st.sirka} / ${st.vyska}` }, platno, textVrstva, vrstva);
+      obal._strana = { st, platno, vrstva, textVrstva, obal, hotovo: false };
       strany.push(obal._strana);
       box.append(el("p", { class: "ga-cislo-strany" }, "Strana " + st.cislo), obal);
       if (pozoruj) pozoruj.observe(obal); else vykresli(obal._strana);
@@ -558,7 +559,40 @@ export function spusti(root, zaklad) {
       const sirka = x.obal.clientWidth || 700;
       const mierka = Math.min(3, (sirka / x.st.sirka) * (window.devicePixelRatio || 1));
       await F.vykresliStranu(dok, x.st.cislo, mierka, x.platno);
+      textovaVrstva(x);
     }
+
+    // neviditeľný text nad obrázkom strany, aby sa dal označiť myšou
+    function textovaVrstva(x) {
+      const st = x.st;
+      const sirka = x.obal.clientWidth;
+      if (!sirka) return;
+      const k = sirka / st.sirka;
+      x.textVrstva.textContent = "";
+      const kusy = [];
+      for (const it of st.polozky) {
+        const [a, b, c, d, e, f] = it.transform;
+        if (Math.abs(b) > 0.01 || Math.abs(c) > 0.01 || !it.str) continue; // otočený text vynechať
+        const vyska = Math.hypot(c, d) || it.height || 10;
+        const sp = el("span", { "data-o": it.start, style: `left:${e * k}px;top:${(st.vyska - f - vyska * 0.85) * k}px;font-size:${vyska * k}px` }, it.str);
+        x.textVrstva.append(sp);
+        kusy.push([sp, it.width * k]);
+      }
+      for (const [sp, w] of kusy) {
+        const skut = sp.getBoundingClientRect().width;
+        if (skut > 0 && w > 0) sp.style.transform = `scaleX(${w / skut})`;
+      }
+    }
+
+    let casovac = null;
+    const priZmene = () => {
+      clearTimeout(casovac);
+      casovac = setTimeout(() => {
+        if (!box.isConnected) { window.removeEventListener("resize", priZmene); return; }
+        for (const x of strany) if (x.hotovo) textovaVrstva(x);
+      }, 200);
+    };
+    window.addEventListener("resize", priZmene);
 
     function vrstvy() {
       for (const x of strany) {
