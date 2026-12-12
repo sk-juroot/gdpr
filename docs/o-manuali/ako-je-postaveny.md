@@ -30,7 +30,7 @@ Postup je rozdelený podľa času: *skôr než začnete*, *počas*, *keď skonč
 
 ### 4. Právo ako vrstva pre zvedavých
 
-Články, paragrafy a čísla predpisov zostávajú na každej stránke, no v rozbaľovacej časti **Pre zvedavých: čo presne hovoria predpisy**. Pojmy ako *prevádzkovateľ* či *DPIA* sú v texte vysvetlené ľudsky a ich presný význam je v [slovníku pojmov](../zaklady/pojmy.md).
+Články, paragrafy a čísla predpisov zostávajú na každej stránke, no v rozbaľovacej časti **Pre zvedavých: čo presne hovoria predpisy**. Pojmy ako *prevádzkovateľ* či *DPIA* sú v texte vysvetlené bežnými slovami a ich presný význam je v [slovníku pojmov](../zaklady/pojmy.md).
 
 *Zdôvodnenie:* postupné odkrývanie (progressive disclosure) drží hlavný text krátky bez straty presnosti. Vrstvený prístup odporúča aj Európsky výbor pre ochranu údajov pri informovaní ľudí o spracúvaní údajov (usmernenia k transparentnosti WP260 rev.01). Manuál ho uplatňuje sám na sebe.
 

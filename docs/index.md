@@ -1,4 +1,4 @@
-# Ochrana osobných údajov na UK, ľudsky
+# Ochrana osobných údajov na UK
 
 Robíte dotazník, nahrávate seminár, posielate známky alebo chcete niečo vložiť do ChatGPT? Takmer všetko, čo na univerzite robíme, sa dotýka údajov o ľuďoch. Tento manuál vám povie, kedy sa vás pravidlá týkajú a čo konkrétne urobiť, bez toho, aby ste museli poznať zákon.
 
@@ -69,6 +69,6 @@ Krátki sprievodcovia vám po pár otázkach povedia, ako to je vo vašom prípa
 <div id="testovacia-verzia" markdown>
 
 !!! info "Testovacia verzia"
-    Táto verzia manuálu je určená na testovanie v oblasti **informačného dizajnu, UX/UI a informačnej vedy**. Overuje sa na nej štruktúra obsahu, navigácia, rozhodovací sprievodcovia a zrozumiteľnosť textov. Obsah zatiaľ nebol odborne overený a nie je oficiálnym dokumentom Univerzity Komenského. Prečo je manuál postavený takto, vysvetľuje stránka [Ako je manuál postavený](o-manuali/ako-je-postaveny.md).
+    **Tieto stránky nie sú oficiálnymi stránkami Univerzity Komenského.** Slúžia len na výskum v oblasti **informačného dizajnu, UX/UI a informačnej vedy**. Overuje sa na nich štruktúra obsahu, navigácia, rozhodovací sprievodcovia a zrozumiteľnosť textov. Obsah zatiaľ nebol odborne overený a nie je oficiálnym dokumentom univerzity. Prečo je manuál postavený takto, vysvetľuje stránka [Ako je manuál postavený](o-manuali/ako-je-postaveny.md).
 
 </div>
