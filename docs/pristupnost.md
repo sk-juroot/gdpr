@@ -82,4 +82,4 @@ Riadky „Pôvodná paleta“ ukazujú, prečo sa niektoré kombinácie nepouž�
 - Kontrasty vypočítané podľa vzorca relatívnej jasnosti z WCAG 2.2.
 - Automatický test [axe-core](https://github.com/dequelabs/axe-core) (pravidlá WCAG 2.0 – 2.2 A/AA) na všetkých stránkach a v rôznych stavoch sprievodcov, vo svetlej aj tmavej téme: **0 porušení**.
 
-Automatické testy nezachytia všetko. Ak narazíte na problém s prístupnosťou, [nahláste ho na GitHube](https://github.com/sk-juroot/gdpr/issues).
+Automatické testy nezachytia všetko, preto testovanie s používateľmi pokračuje.

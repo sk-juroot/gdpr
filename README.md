@@ -39,7 +39,9 @@ Každý push do vetvy `main` spustí workflow `.github/workflows/docs.yml`, ktor
 
 ## Ako prispieť
 
-Postup je opísaný na stránke [Ako prispieť](docs/prispievanie.md). V skratke: upravte Markdown v `docs/`, overte `zensical build --strict` a otvorte pull request.
+Upravte Markdown v `docs/`, overte `zensical build --strict` a otvorte pull request. Pri tvrdeniach uvádzajte článok GDPR alebo zdroj a nič neformulujte ako záväzné právne stanovisko.
+
+Rozhodovacie stromy sú v `docs/javascripts/wizard.js` (objekt `WIZARDS`, uzly `question`, `checklist`, `result`) a na stránku sa vkladajú cez `<div class="gdpr-wizard" data-wizard="suhlas"></div>`. Generátor informácie pre účastníkov je v `docs/javascripts/generator.js`.
 
 ## Licencia
 
