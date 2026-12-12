@@ -1,42 +1,76 @@
-# Výskumné dáta, zdieľanie a archivácia
+# Zdieľam, zverejňujem alebo archivujem dáta
 
-## Kedy sa vás to týka
+Píšete plán správy dát, posielate dataset partnerovi, ukladáte ho do repozitára alebo riešite, čo s ním po skončení projektu. Otvorená veda a ochrana údajov sa nevylučujú: **tak otvorené, ako je to možné, a tak uzavreté, ako je to nevyhnutné.**
 
-Pripravujete plán správy dát (DMP), zdieľate dáta s partnermi, ukladáte ich do repozitára alebo riešite, čo s nimi po skončení projektu.
+!!! abstract "V skratke"
+    - **V pláne správy dát** opíšte, kde údaje sú, kto k nim má prístup a kedy ich zmažete.
+    - **Partnerovi neposielajte dáta bez zmluvy.** Zmluvu rieši univerzita.
+    - **Do repozitára dávajte len anonymizované dáta**, inak riadený prístup alebo len popis dát (metadáta).
+    - **Po skončení projektu údaje o ľuďoch zmažte alebo anonymizujte.**
 
-## Rýchla kontrola
+## Týka sa ma to?
 
-- Obsahujú dáta osobné údaje, aj pseudonymizované?
-- Zdieľate ich s partnerom mimo UK alebo mimo EÚ?
-- Viete, kde budú dáta uložené po skončení projektu a kedy sa vymažú?
+Áno, ak:
 
-## Čo urobiť
+- vaše dáta obsahujú údaje o ľuďoch, aj keď sú mená nahradené kódmi,
+- ich zdieľate s partnerom mimo UK alebo mimo EÚ,
+- neviete, kde budú dáta po skončení projektu a kedy sa vymažú.
 
-1. **Plán správy dát** popíše, aké osobné údaje máte, kde ich ukladáte, kto má prístup, ako ich pseudonymizujete a anonymizujete a kedy ich vymažete. Projekty UK musia dodržiavať stratégiu uchovávania a zálohovania dát (čl. 4 ods. 8 VP UK č. 19/2025).
-2. **Zdieľanie s partnermi** upravte zmluvou: pri spoločnom určovaní účelu dohodou o spoločnom prevádzkovaní (čl. 26 GDPR), pri spracúvaní na pokyn zmluvou so sprostredkovateľom (čl. 28). UK zverejňuje [dohody o spoločnom prevádzkovaní](https://uniba.sk/ochrana-osobnych-udajov/) aj pri výskumných projektoch.
-3. **Partner mimo EÚ**: prenos vyžaduje záruky podľa kapitoly V GDPR. Konzultujte zodpovednú osobu.
-4. **Repozitáre a otvorená veda**: zverejňujte len anonymizované dáta. Ak sa anonymizovať nedajú, použite riadený prístup alebo zverejnite len metadáta. „Tak otvorené, ako je to možné, a tak uzavreté, ako je to nevyhnutné.“
-5. **Uchovávanie**: osobné údaje z výskumu sa podľa interných pokynov UK uchovávajú do ukončenia výskumu vrátane auditu financovania a vysporiadania záväzkov. Záverečné správy výskumných úloh uchováva univerzita 10 rokov (registratúrny plán UK). Potom osobné údaje vymažte alebo anonymizujte.
+## Krok za krokom
 
-## Výnimky pre vedecký výskum
+### Plán správy dát
 
-Pri vedeckom účele musíte prijať primerané záruky, najmä minimalizáciu a pseudonymizáciu (§ 78 ods. 7 zákona č. 18/2018 Z. z., čl. 89 ods. 1 GDPR). Za podmienok zákona sa niektoré práva dotknutých osôb môžu obmedziť (§ 78 ods. 8). O uplatnení výnimiek sa poraďte so zodpovednou osobou.
+1. **Opíšte, aké údaje o ľuďoch máte**, kde ich ukladáte, kto k nim má prístup, kedy a ako ich pseudonymizujete (nahradíte mená kódmi) a anonymizujete a kedy ich vymažete.
+2. **Dodržte stratégiu uchovávania a zálohovania dát**, ktorú musia projekty UK dodržiavať.
 
-## Čo nerobiť
+### Zdieľanie s partnermi
 
-- Nenechávať dáta po odchode z projektu na súkromných zariadeniach.
-- Neposielať dáta partnerovi bez zmluvy.
-- Nezverejňovať „anonymizované“ dáta bez overenia rizika spätnej identifikácie (pozri [Anonymizácia](anonymizacia.md)).
+3. **Uzavrite zmluvu.** Aká, záleží od toho, kto o čom rozhoduje:
+    - partner spolu s vami určuje, načo a ako sa údaje použijú → **dohoda o spoločnom prevádzkovaní**,
+    - partner len robí niečo na váš pokyn (napríklad analýzu) → **zmluva so sprostredkovateľom**.
 
-## Na koho sa obrátiť
+    Univerzita takéto dohody uzatvára aj pri výskumných projektoch a zverejňuje ich na stránke [ochrany osobných údajov UK](https://uniba.sk/ochrana-osobnych-udajov/). Dohody nepodpisujte sami, riešte ich cez projektové oddelenie a zodpovednú osobu.
+4. **Partner mimo EÚ** si vyžaduje ďalšie záruky. Poraďte sa so zodpovednou osobou.
 
-- **Vedúci projektu** – DMP, prístupové práva.
-- **Grantové alebo projektové oddelenie** – zmluvy s partnermi.
-- **Zodpovedná osoba UK** – spoločné prevádzkovanie, prenosy mimo EÚ, výnimky (pozri [Kontakty](../kontakty.md)).
+### Zverejnenie a repozitáre
 
-## Právny základ
+5. **Zverejňujte len anonymizované dáta.** Ak sa anonymizovať nedajú, použite riadený prístup alebo zverejnite len metadáta. Pred zverejnením overte, či sa ľudia nedajú spätne spoznať, pozri [Chcem, aby sa ľudia v dátach nedali spoznať](anonymizacia.md).
 
-- Čl. 26, 28, 44 až 49 a 89 GDPR.
-- § 78 ods. 7 a 8 zákona č. 18/2018 Z. z.
-- VP UK č. 19/2025, čl. 4 ods. 8.
-- VP UK č. 1/2006, registratúrny plán UK (C I/2).
+### Po skončení projektu
+
+6. **Ako dlho:** na UK sa osobné údaje z výskumu uchovávajú do ukončenia výskumu vrátane auditu financovania a vysporiadania záväzkov. Záverečné správy výskumných úloh univerzita uchováva 10 rokov.
+7. **Potom údaje o ľuďoch vymažte alebo anonymizujte.** Ak ich archivujete, zapíšte si dôvod a ako sú chránené.
+
+## Výnimky pre vedu
+
+Vedecký výskum má v zákone určité úľavy: za podmienok zákona sa môžu obmedziť niektoré práva ľudí, napríklad na výmaz. Výmenou za to musíte údaje chrániť, najmä zbierať len nevyhnutné a nahrádzať mená kódmi. O uplatnení výnimiek sa poraďte so zodpovednou osobou.
+
+## Na čo si dať pozor
+
+- **Po odchode z projektu nenechávajte dáta na súkromných zariadeniach.**
+- **„Anonymizované“ dáta nezverejňujte bez overenia**, že sa ľudia nedajú spätne spoznať.
+
+## Keď si neviete rady
+
+| Komu | S čím |
+|---|---|
+| Vedúci projektu | plán správy dát, prístupové práva |
+| Grantové alebo projektové oddelenie | zmluvy s partnermi |
+| Zodpovedná osoba UK, [dpo@uniba.sk](mailto:dpo@uniba.sk) | spoločné prevádzkovanie, partneri mimo EÚ, výnimky |
+
+??? info "Pre zvedavých: čo presne hovoria predpisy"
+
+    **Pojmy z textu vyššie:**
+
+    - *Dohoda o spoločnom prevádzkovaní* = čl. 26 GDPR (spoloční prevádzkovatelia).
+    - *Zmluva so sprostredkovateľom* = čl. 28 GDPR.
+    - *Partner mimo EÚ* = prenos do tretej krajiny, kapitola V GDPR (čl. 44 až 49).
+    - *Výnimky pre vedu* = čl. 89 ods. 1 GDPR a § 78 ods. 7 a 8 zákona č. 18/2018 Z. z.: primerané záruky (najmä minimalizácia a pseudonymizácia) a možnosť obmedziť niektoré práva dotknutých osôb.
+
+    **Predpisy a zdroje:**
+
+    - Čl. 26, 28, 44 až 49 a 89 GDPR.
+    - § 78 ods. 7 a 8 zákona č. 18/2018 Z. z.
+    - VP UK č. 19/2025, čl. 4 ods. 8 (stratégia uchovávania a zálohovania dát projektu).
+    - VP UK č. 1/2006, registratúrny plán UK (C I/2, záverečné správy výskumných úloh 10 rokov).
+    - Metodické usmernenie UK č. 1/2020 (politika ochrany osobných údajov UK): uchovávanie údajov z výskumu.

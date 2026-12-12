@@ -1,9 +1,11 @@
-# Kto je prevádzkovateľ pri študentskom výskume?
+# Kto za údaje zodpovedá: ja, alebo univerzita?
 
-Prevádzkovateľ zodpovedá za to, že spracúvanie osobných údajov je v súlade s GDPR. Nerozhoduje, či ste študent alebo zamestnanec, ale kto fakticky určuje **účel** a **podstatné prostriedky** spracúvania (čl. 4 bod 7 GDPR, usmernenia EDPB 07/2020).
+Pri výskume niekto musí niesť zodpovednosť za to, že sa s údajmi o ľuďoch zaobchádza správne: že ľudia vedia, čo sa deje, údaje sú v bezpečí a raz sa zmažú. Zákon tomu, kto ju nesie, hovorí **prevádzkovateľ**. Nerozhoduje, či ste študent alebo zamestnanec, ale kto fakticky rozhoduje, **načo** sa údaje zbierajú a **ako** (čl. 4 bod 7 GDPR, usmernenia EDPB 07/2020).
+
+Prečo vás to má zaujímať: podľa toho viete, koho uviesť v informácii pre respondentov, aké nástroje použiť a kto rieši problémy.
 
 <div class="gdpr-wizard" data-wizard="prevadzkovatel">
-  <noscript>Sprievodca vyžaduje JavaScript. Základné informácie nájdete na stránke <a href="../../zaklady/pojmy/">Kľúčové pojmy</a>.</noscript>
+  <noscript>Sprievodca vyžaduje JavaScript. Základné informácie nájdete na stránke <a href="../../zaklady/pojmy/">Slovník pojmov</a>.</noscript>
 </div>
 
 ## Na čo sa pozerať

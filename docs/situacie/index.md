@@ -1,80 +1,98 @@
-# Podľa situácie
+# Čo idem robiť
 
-Každá situačná karta má rovnakú štruktúru: kedy sa vás týka, rýchla kontrola, čo urobiť, čo nerobiť, vzory, na koho sa obrátiť a právny základ.
+Vyberte, čo práve riešite. Každá stránka vám najprv povie, či sa vás to týka, potom čo urobiť krok za krokom a nakoniec, na koho sa obrátiť. Paragrafy sú vždy až na konci, v časti *Pre zvedavých*.
+
+!!! danger "Niečo sa pokazilo?"
+    Stratené zariadenie, zlý adresát, podvodný odkaz: [čo urobiť hneď](unik-udajov.md).
+
+## Zbieram údaje od ľudí
 
 <div class="grid cards" markdown>
 
--   :material-file-document-edit: **Píšem záverečnú prácu**
+-   :material-clipboard-text: **[Robím dotazník](dotaznik.md)**
 
     ---
 
-    Bakalárska, diplomová, rigorózna, dizertačná alebo habilitačná práca s osobnými údajmi.
+    MS Forms, Google Forms, papierový dotazník. Aj „anonymný“ často nie je.
 
-    [:octicons-arrow-right-24: Záverečné práce](zaverecna-praca.md)
-
-
--   :material-clipboard-text: **Robím dotazník alebo rozhovory**
+-   :material-microphone: **[Robím rozhovory, fotím alebo nahrávam ľudí](rozhovory-a-nahravky.md)**
 
     ---
 
-    Zber údajov, nástroje, informovanie respondentov, nahrávky.
+    Rozhovory, fokusové skupiny, pozorovanie, prepisy.
 
-    [:octicons-arrow-right-24: Dotazníky a rozhovory](dotazniky-a-rozhovory.md)
-
--   :material-school: **Učím a hodnotím**
+-   :material-file-document-edit: **[Píšem záverečnú prácu](zaverecna-praca.md)**
 
     ---
 
-    Výsledky, nahrávanie výučby, ospravedlnenky, uchovávanie.
+    Od plánovania po obhajobu, s kontrolným zoznamom pred odovzdaním.
 
-    [:octicons-arrow-right-24: Výučba a hodnotenie](vyucba-a-hodnotenie.md)
-
--   :material-cloud-lock: **Používam cloud alebo AI**
-
-    ---
-
-    ChatGPT EDU, online služby, e‑mail a zariadenia.
-
-    [:octicons-arrow-right-24: Cloud, AI a e‑mail](cloud-ai-email.md)
-
--   :material-incognito: **Chcem dáta anonymizovať**
-
-    ---
-
-    Pseudonymizácia vs. anonymizácia, techniky, riziká.
-
-    [:octicons-arrow-right-24: Anonymizácia](anonymizacia.md)
-
--   :material-alert: **Niečo sa stalo**
-
-    ---
-
-    Stratené zariadenie, zlý adresát, phishing: komu a ako hlásiť.
-
-    [:octicons-arrow-right-24: Únik údajov](unik-udajov.md)
-
--   :material-scale-balance: **Plánujem výskum s ľuďmi**
-
-    ---
-
-    Oznámenie zodpovednej osobe, DPIA, etická komisia.
-
-    [:octicons-arrow-right-24: DPIA a etické posúdenie](dpia-a-etika.md)
-
--   :material-briefcase: **Som na praxi**
+-   :material-briefcase: **[Idem na prax alebo stáž](prax-a-staze.md)**
 
     ---
 
     Mlčanlivosť, správa z praxe, záznam zo stáže.
 
-    [:octicons-arrow-right-24: Prax a stáže](prax-a-staze.md)
+</div>
 
--   :material-database: **Spravujem výskumné dáta**
+## Učím
+
+<div class="grid cards" markdown>
+
+-   :material-school: **[Posielam známky a píšem študentom](znamky-a-komunikacia.md)**
 
     ---
 
-    DMP, zdieľanie s partnermi, repozitáre, uchovávanie.
+    Výsledky, hromadné e‑maily, ospravedlnenky, ako dlho uchovávať písomky.
 
-    [:octicons-arrow-right-24: Výskumné dáta](vyskumne-data.md)
+-   :material-video: **[Nahrávam prednášku alebo online hodinu](nahravanie-vyucby.md)**
+
+    ---
+
+    Kedy smiete nahrávať, čo povedať študentom, text na prvý slajd.
 
 </div>
+
+## Používam nástroje
+
+<div class="grid cards" markdown>
+
+-   :material-robot: **[Chcem použiť ChatGPT alebo inú AI](ai.md)**
+
+    ---
+
+    Čo do AI smiete vložiť a čo nie, a ktorý nástroj zvoliť.
+
+-   :material-cloud-lock: **[Ukladám, zdieľam a posielam súbory](subory-a-email.md)**
+
+    ---
+
+    OneDrive, nové online služby, e‑mail, notebook a USB kľúč.
+
+</div>
+
+## Vediem výskum
+
+<div class="grid cards" markdown>
+
+-   :material-scale-balance: **[Pripravujem výskum s ľuďmi](dpia-a-etika.md)**
+
+    ---
+
+    Etická komisia, zodpovedná osoba UK a posúdenie rizík.
+
+-   :material-database: **[Zdieľam, zverejňujem alebo archivujem dáta](vyskumne-data.md)**
+
+    ---
+
+    Plán správy dát, partneri, repozitáre, ako dlho uchovávať.
+
+-   :material-incognito: **[Chcem, aby sa ľudia v dátach nedali spoznať](anonymizacia.md)**
+
+    ---
+
+    Kódy namiesto mien, zovšeobecnenie, kedy je to naozaj anonymné.
+
+</div>
+
+Nenašli ste svoju situáciu? Skúste [rýchle otázky](../sprievodcovia/index.md) alebo napíšte na [dpo@uniba.sk](mailto:dpo@uniba.sk).

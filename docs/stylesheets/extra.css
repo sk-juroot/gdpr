@@ -127,3 +127,41 @@
   color: inherit;
   text-decoration: underline;
 }
+
+/* Generátor dokumentov */
+.gdpr-generator { margin: 1.5em 0; }
+.gg-form {
+  display: grid;
+  gap: .8em;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 6px;
+  padding: 1.2em 1.4em;
+}
+.gg-row { display: flex; flex-direction: column; gap: .25em; border: 0; padding: 0; margin: 0; }
+.gg-row label, .gg-row legend { font-weight: 600; font-size: .85em; }
+.gg-row input[type="text"] {
+  font: inherit;
+  padding: .45em .6em;
+  border: 1px solid var(--md-default-fg-color--light);
+  border-radius: 4px;
+  background: var(--md-default-bg-color);
+  color: var(--md-default-fg-color);
+}
+.gg-row input[type="text"]:focus { outline: 2px solid var(--md-typeset-a-color); outline-offset: 1px; }
+.gg-row input::placeholder { color: var(--md-default-fg-color--light); opacity: 1; }
+.gg-row .gg-radio { font-weight: 400; display: block; margin: .2em 0; cursor: pointer; }
+.gg-preview {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-left: 4px solid var(--gw-info);
+  border-radius: 6px;
+  padding: 1em 1.4em;
+  background: var(--md-default-bg-color);
+}
+.gg-preview .gg-title { font-weight: 700; }
+
+/* Navigácia: dostatočne veľké ciele aj vo vnorených skupinách (WCAG 2.5.8) */
+.md-nav__link {
+  min-height: 24px;
+  align-items: center;
+}
+.gg-row[hidden] { display: none; }

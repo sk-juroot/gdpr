@@ -1,40 +1,60 @@
-# Odborná prax a stáže
+# Idem na prax alebo stáž
 
-## Kedy sa vás to týka
+Na praxi v škole, nemocnici, sociálnom zariadení, na súde, úrade či vo firme uvidíte veci, ktoré sa o ľuďoch bežne nevedia: diagnózy, spisy, známky, mzdy. S nimi aj zodpovednosť, ktorá trvá aj po skončení praxe.
 
-Ste na praxi alebo stáži v škole, nemocnici, sociálnom zariadení, na súde, úrade alebo vo firme a prichádzate do kontaktu s údajmi klientov, pacientov, žiakov či zamestnancov.
+!!! abstract "V skratke"
+    - **Riaďte sa pravidlami pracoviska**, za údaje tam zodpovedá spravidla ono, nie univerzita.
+    - **Čo ste videli, nechajte tam.** Mlčanlivosť platí aj po praxi a aj na sociálnych sieťach.
+    - **V správe z praxe opisujte činnosti, nie ľudí.**
+    - **Nič nefoťte a neodnášajte si kópie.**
 
-## Rýchla kontrola
+## Týka sa ma to?
 
-- Vidíte zdravotnú dokumentáciu, spisy, hodnotenia žiakov alebo údaje klientov?
-- Chcete do správy z praxe alebo do záverečnej práce použiť konkrétne prípady?
-- Fotíte alebo si robíte poznámky o ľuďoch na pracovisku?
+Áno, ak na praxi:
 
-## Čo urobiť
+- vidíte zdravotnú dokumentáciu, spisy, hodnotenia žiakov alebo údaje klientov,
+- chcete do správy z praxe alebo do záverečnej práce použiť konkrétne prípady,
+- fotíte alebo si robíte poznámky o ľuďoch na pracovisku.
 
-1. **Zistite pravidlá pracoviska.** Za údaje, ktoré na praxi vidíte, zodpovedá spravidla prijímajúca organizácia, nie univerzita. Riaďte sa jej pokynmi a podpíšte mlčanlivosť, ak ju vyžaduje.
-2. **Zachovajte mlčanlivosť** aj po skončení praxe. Platí aj pre rozhovory s kolegami a na sociálnych sieťach.
-3. **V správe z praxe** opisujte činnosti a postupy, nie konkrétnych ľudí. Prípady uvádzajte len anonymizované (bez mien, dátumov, miest a detailov, podľa ktorých by ich niekto spoznal).
-4. **Záznam zo záverečnej stáže** podľa čl. 12 VP UK č. 21/2026 obsahuje vaše meno, prijímajúci subjekt a opis činností. Do opisu nepatria údaje o klientoch.
-5. **Ak chcete prax využiť na výskum** do záverečnej práce, potrebujete súhlas pracoviska a postupujete ako pri výskume (pozri [Dotazníky a rozhovory](dotazniky-a-rozhovory.md) a [DPIA a etické posúdenie](dpia-a-etika.md)).
+## Krok za krokom
 
-## Čo nerobiť
+### Na začiatku praxe
 
-- Nefotiť dokumenty, obrazovky ani ľudí na pracovisku.
-- Neodnášať si kópie dokumentácie, ani „len na štúdium“.
-- Neposielať si údaje z pracoviska na súkromný e‑mail.
+1. **Zistite pravidlá pracoviska.** Za údaje, ktoré tam uvidíte, zodpovedá spravidla prijímajúca organizácia. Riaďte sa jej pokynmi a ak to vyžaduje, podpíšte mlčanlivosť.
 
-## Na koho sa obrátiť
+### Počas praxe
 
-- **Mentor alebo zodpovedná osoba na pracovisku** – pravidlá organizácie.
-- **Garant praxe na fakulte** – správa z praxe, záznam zo stáže.
-- **Zodpovedná osoba UK** – ak si nie ste istí, či môžete údaje použiť v práci (pozri [Kontakty](../kontakty.md)).
+2. **Zachovajte mlčanlivosť** aj v rozhovoroch s kolegami a spolužiakmi a na sociálnych sieťach.
+3. **Nefoťte dokumenty, obrazovky ani ľudí** a neposielajte si údaje z pracoviska na súkromný e‑mail.
 
-## Právny základ
+### Keď píšete správu alebo záznam
 
-- Čl. 5 a 32 ods. 4 GDPR, § 79 zákona č. 18/2018 Z. z. (mlčanlivosť).
-- VP UK č. 21/2026, čl. 12 (záznam zo záverečnej stáže) a čl. 13 ods. 2.
-- Osobitné predpisy o mlčanlivosti v zdravotníctve, školstve a sociálnych službách.
+4. **V správe z praxe opisujte činnosti a postupy, nie konkrétnych ľudí.** Prípady uvádzajte len bez mien, dátumov, miest a detailov, podľa ktorých by ich niekto spoznal.
+5. **Záznam zo záverečnej stáže** obsahuje vaše meno, prijímajúcu organizáciu a opis vašich činností. Údaje o klientoch doň nepatria.
 
-!!! note "Otvorená otázka"
-    Celouniverzitné pravidlá ochrany osobných údajov pre odbornú prax UK verejne nemá. Zmluvy o praxi upravujú fakulty.
+### Ak chcete z praxe urobiť výskum
+
+6. **Potrebujete súhlas pracoviska** a postupujete ako pri každom výskume s ľuďmi. Pozri [Robím dotazník](dotaznik.md), [Robím rozhovory alebo nahrávam ľudí](rozhovory-a-nahravky.md) a [Pripravujem výskum s ľuďmi](dpia-a-etika.md).
+
+## Na čo si dať pozor
+
+- **Kópie dokumentácie si neodnášajte**, ani „len na štúdium“.
+- **„Zaujímavý prípad“ v skupinovom chate** je stále porušenie mlčanlivosti, aj bez mena, ak sa dá spoznať.
+
+## Keď si neviete rady
+
+| Komu | S čím |
+|---|---|
+| Mentor alebo zodpovedná osoba na pracovisku | pravidlá organizácie, čo smiete vidieť a robiť |
+| Garant praxe na fakulte | správa z praxe, záznam zo stáže |
+| Zodpovedná osoba UK, [dpo@uniba.sk](mailto:dpo@uniba.sk) | či môžete údaje z praxe použiť v práci |
+
+??? info "Pre zvedavých: čo presne hovoria predpisy"
+
+    **Kto zodpovedá.** Prevádzkovateľom údajov, ktoré na praxi vidíte, je spravidla prijímajúca organizácia. Celouniverzitné pravidlá ochrany osobných údajov pre odbornú prax UK verejne nemá; zmluvy o praxi upravujú fakulty.
+
+    **Predpisy a zdroje:**
+
+    - Čl. 5 a čl. 32 ods. 4 GDPR (osoby konajúce na pokyn prevádzkovateľa), § 79 zákona č. 18/2018 Z. z. (mlčanlivosť).
+    - VP UK č. 21/2026, čl. 12 (záznam zo záverečnej stáže) a čl. 13 ods. 2.
+    - Osobitné predpisy o mlčanlivosti v zdravotníctve, školstve a sociálnych službách.

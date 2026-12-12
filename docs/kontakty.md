@@ -1,13 +1,21 @@
-# Kontakty a zdroje
+# Komu napísať
 
-## Univerzita Komenského
+| Riešite… | Napíšte |
+|---|---|
+| čokoľvek o údajoch o ľuďoch, nejasnosť, výskum, námietku | zodpovednej osobe UK, [dpo@uniba.sk](mailto:dpo@uniba.sk) |
+| stratené zariadenie, napadnutý účet, podvodný e‑mail | **hneď** dpo@uniba.sk a [cit@rec.uniba.sk](mailto:cit@rec.uniba.sk), volajte CePIT 02/9010 4444, pozri [Niečo sa pokazilo](situacie/unik-udajov.md) |
+| nastavenie Teams, OneDrive, Moodle, nový softvér | CePIT, 02/9010 4444, [cepit@uniba.sk](mailto:cepit@uniba.sk) |
+| etické posúdenie výskumu | [etickej komisii fakulty](#eticke-komisie-fakult) |
+| záverečnú prácu | najprv vedúcemu práce alebo školiteľovi |
+
+## Kontakty na univerzite
 
 - **Zodpovedná osoba (DPO) UK** – [dpo@uniba.sk](mailto:dpo@uniba.sk). Otázky k osobným údajom, hlásenie incidentov, výskum s osobnými údajmi, námietky. Ďalšie informácie a tabuľka účelov spracúvania sú na stránke [Ochrana osobných údajov UK](https://uniba.sk/ochrana-osobnych-udajov/).
 - **Centrum informačných technológií UK (CIT)** – [cit@rec.uniba.sk](mailto:cit@rec.uniba.sk), sekretariát 02/9010 9102. Bezpečnostný incident hláste súčasne DPO aj CIT. Otázky a podnety k informačnej bezpečnosti: [bezpecnost@uniba.sk](mailto:bezpecnost@uniba.sk).
 - **CePIT (IT podpora UK)** – 02/9010 4444, [cepit@uniba.sk](mailto:cepit@uniba.sk) (pondelok až piatok 8:00 – 20:00, víkend 9:00 – 12:00), napríklad pri strate zariadenia, napadnutom účte alebo bežných výpadkoch. Pozri [stránku CePIT](https://uniba.sk/o-univerzite/rektorat-uk/cit/citps/cepit/).
 - **Koordinátor ochrany osobných údajov fakulty** – niektoré fakulty ho zverejňujú (napríklad [RKCMBF](https://frcth.uniba.sk/ochrana-osobnych-udajov/)). Ak ho vaša fakulta nezverejňuje, obráťte sa na sekretariát dekana alebo priamo na dpo@uniba.sk.
 
-### Vnútorné predpisy UK
+## Vnútorné predpisy UK
 
 Ochrana osobných údajov a výskum:
 
@@ -30,7 +38,7 @@ Informačná bezpečnosť:
 
 Všetky predpisy: [Register vnútorných predpisov UK – BOZP a ochrana osobných údajov](https://uniba.sk/o-univerzite/legislativa/vecny-register/d-zamestnanci-uk-a-vnutorna-sprava-uk/6-bozp-a-ochrana-osobnych-udajov/).
 
-### Etické komisie fakúlt
+## Etické komisie fakúlt
 
 Výskum s ľudskými účastníkmi posudzuje etická komisia fakulty alebo súčasti (čl. 4 ods. 9 VP UK č. 19/2025). Etická rada UK rieši porušenia etického kódexu, nie posudzovanie výskumných projektov. Fakulty, ktoré pravidlá zverejňujú:
 
@@ -43,8 +51,8 @@ Výskum s ľudskými účastníkmi posudzuje etická komisia fakulty alebo súč
 
 Ostatné fakulty stránku etickej komisie verejne nezverejňujú; informujte sa na dekanáte.
 
-!!! info "Interné pravidlá"
-    UK vydáva aj interné pokyny k ochrane osobných údajov (napríklad k incidentom, e‑mailu, AI nástrojom či nahrávaniu výučby), ktoré sú zamestnancom a študentom dostupné po prihlásení. Manuál ich pravidlá opisuje vlastnými slovami. Pri rozpore má prednosť platný predpis alebo pokyn UK.
+!!! info "Ďalšie pravidlá UK"
+    Okrem vnútorných predpisov má UK aj podrobnejšie pravidlá k ochrane osobných údajov, napríklad k incidentom, e‑mailu, AI nástrojom či nahrávaniu výučby. Manuál ich opisuje vlastnými slovami. Pri rozpore má prednosť platný predpis alebo pravidlo UK.
 
 ## Právne predpisy
 

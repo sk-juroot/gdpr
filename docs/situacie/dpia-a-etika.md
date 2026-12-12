@@ -1,55 +1,70 @@
-# Posúdenie vplyvu (DPIA) a etické posúdenie
+# Pripravujem výskum s ľuďmi
 
-## Kedy sa vás to týka
+Grant, projekt pracoviska alebo dizertácia, v ktorej budete pracovať s údajmi o ľuďoch. Ešte pred zberom vás čakajú dve rôzne kontroly: **etická komisia** posúdi, či je výskum voči ľuďom férový, a **zodpovedná osoba UK** posúdi, či je bezpečný pre ich údaje. Jedno nenahrádza druhé. Začnite s oboma včas, ideálne už pri písaní projektu.
 
-Pripravujete výskum s ľudskými účastníkmi alebo projekt, ktorý pracuje s osobnými údajmi, najmä citlivými, vo veľkom rozsahu, s novými technológiami alebo so zraniteľnými ľuďmi.
+!!! abstract "V skratke"
+    - **Napíšte na dpo@uniba.sk** skôr, ako začnete zbierať údaje.
+    - **Požiadajte etickú komisiu fakulty** o posúdenie výskumu s ľudskými účastníkmi.
+    - **Ak zodpovedná osoba rozhodne, že treba posúdenie rizík (DPIA), so zberom počkajte**, kým nie je hotové.
+    - **Počítajte s lehotami**, komisie zasadajú v termínoch.
 
-## Dva rôzne procesy
+## Týka sa ma to?
 
-| | DPIA | Etické posúdenie |
+Áno, ak pripravujete výskum s ľudskými účastníkmi alebo projekt, ktorý pracuje s údajmi o ľuďoch. Pozornejší buďte, ak:
+
+- ide o zdravie, genetické či biometrické údaje, najmä vo veľkom rozsahu,
+- sledujete ľudí systematicky (poloha, správanie online),
+- účastníci sú zraniteľní: deti, pacienti, ľudia v závislom postavení,
+- používate nové technológie vrátane AI alebo spájate viacero súborov údajov.
+
+Vtedy je pravdepodobné, že bude treba aj posúdenie rizík. Predbežne si to overte v sprievodcovi [Je môj projekt rizikový?](../sprievodcovia/dpia.md)
+
+## Dve kontroly, dva procesy
+
+| | Posúdenie rizík pre údaje (DPIA) | Etické posúdenie |
 |---|---|---|
-| Čo posudzuje | Riziká pre práva a slobody ľudí pri spracúvaní osobných údajov | Etiku výskumu: dobrovoľnosť, ujma, informovaný súhlas |
-| Kto | Univerzita ako prevádzkovateľ so zodpovednou osobou; vy dodávate podklady | Etická komisia fakulty alebo súčasti |
-| Podľa čoho | Čl. 35 a 36 GDPR | VP UK č. 19/2025 čl. 4 ods. 9 a pravidlá fakulty |
+| Na čo sa pýta | Hrozí ľuďom ujma, ak sa s ich údajmi niečo stane? | Je výskum voči účastníkom férový: dobrovoľnosť, ujma, informovaný súhlas? |
+| Kto rozhoduje | Univerzita so zodpovednou osobou; vy dodávate podklady | Etická komisia fakulty alebo súčasti |
+| Kedy | Ak zodpovedná osoba rozhodne, že je potrebné | Pri výskume s ľudskými účastníkmi |
 
-Jedno nenahrádza druhé. Súhlas etickej komisie neznamená, že spracúvanie je v súlade s GDPR, a naopak.
+Súhlas etickej komisie neznamená, že s údajmi je všetko v poriadku, a naopak.
 
-## Čo urobiť
+## Krok za krokom
 
-1. **Vopred informujte zodpovednú osobu UK** (dpo@uniba.sk) o pripravovanom výskume s osobnými údajmi. Podľa interných pokynov UK uveďte:
+1. **Napíšte zodpovednej osobe UK** ([dpo@uniba.sk](mailto:dpo@uniba.sk)) skôr, ako začnete. Opíšte:
     - koho sa údaje týkajú a ako ich získate,
-    - aké údaje a v akom rozsahu (najmä osobitné kategórie),
-    - ako ich budete spracúvať a chrániť (pseudonymizácia, úložisko, prístup),
+    - aké údaje a v akom rozsahu, najmä ak ide o citlivé témy,
+    - ako ich budete spracúvať a chrániť (kódy namiesto mien, úložisko, kto má prístup),
     - aké technológie použijete a aký je prínos výskumu.
-2. **Zodpovedná osoba rozhodne, či treba DPIA.** Ak áno, **so spracúvaním údajov nezačínajte, kým DPIA nie je ukončená**, vrátane prípadnej konzultácie s úradom. Predbežne si to môžete overiť v [sprievodcovi DPIA](../sprievodcovia/dpia.md).
-3. **Požiadajte etickú komisiu svojej fakulty alebo súčasti** o posúdenie výskumu s ľudskými účastníkmi. Pozri [zoznam etických komisií](../kontakty.md#eticke-komisie-fakult). Počítajte s lehotami (napríklad FSEV do 10 pracovných dní, FiF do 30 dní, PriF termíny 15. marca a 15. septembra).
-4. **Oba procesy začnite včas**, ideálne pri príprave grantovej žiadosti.
+2. **Zodpovedná osoba rozhodne, či treba posúdenie rizík (DPIA).** Ak áno, **so zberom údajov nezačínajte, kým nie je hotové**, vrátane prípadnej konzultácie s Úradom na ochranu osobných údajov SR.
+3. **Požiadajte etickú komisiu svojej fakulty alebo súčasti** o posúdenie. Pozri [zoznam etických komisií](../kontakty.md#eticke-komisie-fakult). Počítajte s lehotami, napríklad FSEV do 10 pracovných dní, FiF do 30 dní, PriF má termíny 15. marca a 15. septembra.
+4. **Pri grantovej žiadosti** riešte oba procesy už pri jej príprave. Pomôže grantové oddelenie fakulty.
+5. **Kým čakáte**, pripravte si [informáciu pre účastníkov](../prilohy/informacia-pre-respondentov.md) a prejdite [kontrolný zoznam pred zberom](../prilohy/kontrolny-zoznam-zber.md).
 
-## Typické prípady, kedy je DPIA pravdepodobná
+## Na čo si dať pozor
 
-- rozsiahle spracúvanie údajov o zdraví, genetických alebo biometrických údajov,
-- systematické monitorovanie ľudí (sledovanie polohy, správania online),
-- zraniteľné osoby (deti, pacienti, ľudia v závislom postavení),
-- nové technológie vrátane AI, kombinovanie viacerých datasetov.
+- **Nezačínajte zber „na skúšku“** pred vyjadrením zodpovednej osoby alebo etickej komisie.
+- **Etická rada UK nie je etická komisia pre výskum.** Rieši porušenia etického kódexu, výskumné projekty neposudzuje.
+- **Citlivé údaje** (zdravie, viera, etnicita…) nespracúvajte bez toho, aby ste mali vyjasnený právny dôvod. Pomôže zodpovedná osoba.
 
-Úrad na ochranu osobných údajov SR vydal [zoznam operácií, ktoré podliehajú DPIA](https://dataprotection.gov.sk/files/metod-urad/3/zoznam_spracovatelskych_operacii_ktore_podliehaju_posudeniu_vplyvu.pdf).
+## Keď si neviete rady
 
-## Čo nerobiť
+| Komu | S čím |
+|---|---|
+| Zodpovedná osoba UK, [dpo@uniba.sk](mailto:dpo@uniba.sk) | posúdenie rizík, údaje o ľuďoch |
+| Etická komisia fakulty | etické posúdenie |
+| Grantové oddelenie fakulty | etická časť projektových žiadostí |
 
-- Nezačínať zber dát „na skúšku“ pred vyjadrením zodpovednej osoby alebo etickej komisie.
-- Nezamieňať Etickú radu UK s etickou komisiou pre výskum. Etická rada UK rieši porušenia etického kódexu, výskumné projekty neposudzuje.
-- Nespracúvať osobitné kategórie údajov bez právneho základu a výnimky podľa čl. 9 ods. 2 GDPR.
+Ďalej pokračujte stránkou [Zdieľam, zverejňujem alebo archivujem dáta](vyskumne-data.md).
 
-## Na koho sa obrátiť
+??? info "Pre zvedavých: čo presne hovoria predpisy"
 
-- **Zodpovedná osoba UK** – DPIA a osobné údaje.
-- **Etická komisia fakulty** – etické posúdenie.
-- **Grantové oddelenie fakulty** – etická časť projektových žiadostí.
+    **DPIA** (posúdenie vplyvu na ochranu údajov) je povinné, ak spracúvanie pravdepodobne povedie k vysokému riziku pre práva a slobody ľudí (čl. 35 GDPR). Ak riziko zostáva vysoké aj po opatreniach, nasleduje predchádzajúca konzultácia s úradom (čl. 36). Úrad zverejnil [zoznam operácií, ktoré podliehajú DPIA](https://dataprotection.gov.sk/files/metod-urad/3/zoznam_spracovatelskych_operacii_ktore_podliehaju_posudeniu_vplyvu.pdf). Osobitné kategórie údajov potrebujú okrem právneho základu aj výnimku podľa čl. 9 ods. 2 GDPR.
 
-## Právny základ
+    **Predpisy a zdroje:**
 
-- Čl. 9, 35, 36 a 89 GDPR.
-- VP UK č. 13/2020 (čl. VIII ods. 1 písm. d): jednotný spôsob DPIA upravuje usmernenie povereného prorektora).
-- VP UK č. 19/2025, čl. 4 ods. 9.
-- Interná politika ochrany osobných údajov UK (metodické usmernenie č. 1/2020, dostupné po prihlásení): povinnosť vopred informovať zodpovednú osobu o výskume.
-- Kódex výskumnej integrity a etiky na Slovensku.
+    - Čl. 9, 35, 36 a 89 GDPR.
+    - VP UK č. 13/2020, čl. VIII ods. 1 písm. d): jednotný spôsob DPIA upravuje usmernenie povereného prorektora.
+    - VP UK č. 19/2025, čl. 4 ods. 9: etické posúdenie výskumu s ľudskými účastníkmi.
+    - Metodické usmernenie UK č. 1/2020 (politika ochrany osobných údajov UK): povinnosť vopred informovať zodpovednú osobu o výskume.
+    - Kódex výskumnej integrity a etiky na Slovensku.

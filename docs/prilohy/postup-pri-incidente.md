@@ -1,6 +1,6 @@
 # Postup pri incidente
 
-Jednostranový prehľad na vytlačenie. Podrobnosti sú na karte [Únik údajov](../situacie/unik-udajov.md).
+Jednostranový prehľad na vytlačenie. Podrobnosti sú na stránke [Niečo sa pokazilo](../situacie/unik-udajov.md).
 
 !!! danger "Stratili sa údaje, išli zlému adresátovi alebo je účet napadnutý?"
     **Nahláste to hneď, aj pri podozrení a aj keď ide o maličkosť.**

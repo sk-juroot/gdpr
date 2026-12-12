@@ -1,9 +1,9 @@
-# Prílohy a vzory
+# Na stiahnutie
 
 Praktické pomôcky, ktoré si môžete vytlačiť alebo skopírovať. Ak má vaša fakulta vlastný vzor (najmä etická komisia), má prednosť pred týmto.
 
 - [Kontrolný zoznam pred zberom dát](kontrolny-zoznam-zber.md) – čo mať vybavené, kým oslovíte prvého respondenta.
-- [Vzor informácie pre účastníkov výskumu](informacia-pre-respondentov.md) – informačná povinnosť podľa čl. 13 GDPR na doplnenie.
-- [Postup pri incidente](postup-pri-incidente.md) – jednostranový prehľad, čo urobiť, keď uniknú údaje.
+- [Vzor informácie pre účastníkov výskumu](informacia-pre-respondentov.md) – text, ktorým ľuďom poviete, čo s ich údajmi urobíte (informačná povinnosť podľa čl. 13 GDPR), s generátorom na vyplnenie.
+- [Postup pri incidente](postup-pri-incidente.md) – jedna strana na vytlačenie: čo urobiť, keď sa niečo pokazí.
 
-Kontrolný zoznam pred odovzdaním záverečnej práce je na karte [Záverečné práce](../situacie/zaverecna-praca.md#kontrolny-zoznam-pred-odovzdanim-prace).
+Kontrolný zoznam pred odovzdaním záverečnej práce je na stránke [Píšem záverečnú prácu](../situacie/zaverecna-praca.md#kontrolny-zoznam-pred-odovzdanim).
