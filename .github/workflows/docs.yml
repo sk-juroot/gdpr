@@ -38,6 +38,8 @@ jobs:
         run: pip install --extra-index-url https://download.pytorch.org/whl/cpu -r skripty/requirements-model.txt
       - name: Jazykový model pre anonymizačný nástroj
         run: skripty/priprav-model.sh site
+      - name: Odtlačky verzií skriptov a štýlov
+        run: python skripty/verzie.py site
       - name: Bezpečnostná politika stránok (CSP)
         run: python skripty/csp.py site
       - uses: actions/upload-pages-artifact@v5
