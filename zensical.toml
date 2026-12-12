@@ -3,9 +3,6 @@
 site_name = "GDPR manuál UK"
 site_description = "Odporúčané postupy pri ochrane osobných údajov pre študentov, vyučujúcich a výskumníkov Univerzity Komenského v Bratislave"
 site_url = "https://sk-juroot.github.io/gdpr/"
-repo_url = "https://github.com/sk-juroot/gdpr"
-repo_name = "sk-juroot/gdpr"
-edit_uri = "edit/main/docs/"
 copyright = "Obsah: CC BY 4.0 · Kód: MIT · Nejde o právne poradenstvo."
 extra_css = ["stylesheets/palette.css", "stylesheets/extra.css"]
 extra_javascript = ["javascripts/wizard.js", "javascripts/generator.js"]
@@ -59,7 +56,6 @@ nav = [
     { "Zásady spracúvania" = "zaklady/zasady.md" },
     { "Právne základy" = "zaklady/pravne-zaklady.md" },
     { "Ako je manuál postavený" = "o-manuali/ako-je-postaveny.md" },
-    { "Ako prispieť" = "prispievanie.md" },
     { "Prístupnosť" = "pristupnost.md" },
   ] },
 ]
@@ -72,7 +68,6 @@ variant = "classic"
 # Bez Google Fonts – nepresúvame IP adresy návštevníkov tretej strane
 font = false
 features = [
-  "content.action.edit",
   "content.footnote.tooltips",
   "content.tooltips",
   "navigation.footer",
