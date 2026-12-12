@@ -438,6 +438,8 @@ export function spusti(root, zaklad) {
       el("p", { class: "gg-hint" }, "Napíšte meno, prezývku, názov obce či firmy. Začierni sa všade v dokumente."),
       el("div", { class: "ga-riadok" }, vyraz, pridaj));
 
+    const nahladWrap = el("div", { class: "ga-nahlad-wrap" });
+
     // označený text v náhľade: začierniť len tento výskyt alebo všade
     const lenTu = el("button", { type: "button", class: "md-button", disabled: true }, "Začierniť len tu");
     const vsade = el("button", { type: "button", class: "md-button", disabled: true }, "Začierniť všade");
@@ -467,23 +469,67 @@ export function spusti(root, zaklad) {
       lenTu.disabled = vsade.disabled = !vyber;
     };
     document.addEventListener("selectionchange", sledujVyber);
-    for (const t of [lenTu, vsade]) t.addEventListener("mousedown", (e) => e.preventDefault());
-    const poVybere = () => { window.getSelection().removeAllRanges(); vyber = null; lenTu.disabled = vsade.disabled = true; };
-    lenTu.addEventListener("click", () => {
+
+    // plávajúca lišta pri označenom texte (aj namiesto kontextového menu)
+    const plLenTu = el("button", { type: "button", class: "ga-pl-tlacidlo" }, "Začierniť len tu");
+    const plVsade = el("button", { type: "button", class: "ga-pl-tlacidlo" }, "Začierniť všade");
+    const plZavri = el("button", { type: "button", class: "ga-pl-tlacidlo ga-pl-zavri", "aria-label": "Zavrieť" }, "×");
+    const plavajuca = el("div", { class: "ga-plavajuca", role: "toolbar", "aria-label": "Označený text", hidden: true }, plLenTu, plVsade, plZavri);
+    const skryListu = () => { plavajuca.hidden = true; };
+    function ukazListu(x, y) {
+      if (!vyber) { skryListu(); return; }
+      const pocet = vsetkyVyskyty(dok.text, vyber.text, "rucne").length;
+      plVsade.textContent = pocet > 1 ? `Začierniť všade (${pocet}×)` : "Začierniť všade";
+      plavajuca.hidden = false;
+      if (x == null) {
+        const sel = window.getSelection();
+        const rr = sel.rangeCount ? [...sel.getRangeAt(0).getClientRects()].filter((r) => r.width || r.height) : [];
+        const r = rr.length ? rr[rr.length - 1] : sel.getRangeAt(0).getBoundingClientRect();
+        x = r.right; y = r.bottom;
+      }
+      const w = plavajuca.offsetWidth, h = plavajuca.offsetHeight;
+      let left = Math.min(Math.max(8, x - w / 2), window.innerWidth - w - 8);
+      let top = y + 8;
+      if (top + h > window.innerHeight - 8) top = Math.max(8, y - h - 28);
+      plavajuca.style.left = left + "px";
+      plavajuca.style.top = top + "px";
+    }
+    nahladWrap.addEventListener("mouseup", () => setTimeout(() => (vyber ? ukazListu() : skryListu()), 0));
+    nahladWrap.addEventListener("keyup", (e) => { if (e.shiftKey || e.key === "Shift") setTimeout(() => (vyber ? ukazListu() : skryListu()), 0); });
+    nahladWrap.addEventListener("contextmenu", (e) => {
+      if (!vyber) return; // bez označenia ostáva bežné menu prehliadača
+      e.preventDefault();
+      ukazListu(e.clientX, e.clientY - 8);
+      plLenTu.focus();
+    });
+    document.addEventListener("selectionchange", () => { if (!vyber && !plavajuca.contains(document.activeElement)) skryListu(); });
+    nahladWrap.addEventListener("scroll", skryListu, true);
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && plavajuca.isConnected && !plavajuca.hidden) { e.preventDefault(); e.stopPropagation(); skryListu(); }
+    }, true);
+    plZavri.addEventListener("click", () => { window.getSelection().removeAllRanges(); skryListu(); });
+
+    for (const t of [lenTu, vsade, plLenTu, plVsade, plZavri]) t.addEventListener("mousedown", (e) => e.preventDefault());
+    const poVybere = () => { window.getSelection().removeAllRanges(); vyber = null; lenTu.disabled = vsade.disabled = true; skryListu(); };
+    const zacierniLenTu = () => {
       if (!vyber) return;
       pridajNalezy([{ start: vyber.start, end: vyber.end, text: vyber.text, kat: "rucne", zdroj: "ručne" }], false);
       oznam("Začiernené: „" + vyber.text + "“ (len tento výskyt).");
       zapis(`Ručne začiernené len na jednom mieste: „${vyber.text.length > 60 ? vyber.text.slice(0, 60) + "…" : vyber.text}“.`);
       poVybere();
       obnovZoznam(); nahlad.obnov(); obnovZhrnutie();
-    });
-    vsade.addEventListener("click", () => { if (vyber) { pridajVyraz(vyber.text); poVybere(); } });
+    };
+    const zacierniVsade = () => { if (vyber) { pridajVyraz(vyber.text); poVybere(); } };
+    lenTu.addEventListener("click", zacierniLenTu);
+    vsade.addEventListener("click", zacierniVsade);
+    plLenTu.addEventListener("click", zacierniLenTu);
+    plVsade.addEventListener("click", zacierniVsade);
 
     const nastroje = el("div", { class: "ga-nastroje" }, pridanie);
     if (dok.typ !== "pdf" || dok.text.trim()) {
       nastroje.append(el("div", { class: "gg-field" },
         el("p", { class: "ga-box-title" }, "Začierniť označený text"),
-        el("p", { class: "gg-hint" }, "Označte v náhľade myšou slovo alebo celú pasáž, ktorú nástroj prehliadol, a zvoľte, či sa má začierniť len tam, alebo všade, kde sa v dokumente opakuje."),
+        el("p", { class: "gg-hint" }, "Označte v náhľade myšou slovo alebo celú pasáž, ktorú nástroj prehliadol. Pri označení sa zobrazí lišta, kde zvolíte, či sa má začierniť len tam, alebo všade, kde sa v dokumente opakuje. Tie isté tlačidlá sú aj tu."),
         el("div", { class: "ga-riadok" }, lenTu, vsade)));
     }
 
@@ -544,7 +590,6 @@ export function spusti(root, zaklad) {
       }
     }
 
-    const nahladWrap = el("div", { class: "ga-nahlad-wrap" });
     nahlad = dok.typ === "pdf" ? nahladPdf(nahladWrap, (k) => { if (k) obnovZoznam(); obnovZhrnutie(); }) : nahladText(nahladWrap, (n) => {
       // klik na označenie v náhľade prepne len tento jeden výskyt
       n.zap = !n.zap;
@@ -574,7 +619,7 @@ export function spusti(root, zaklad) {
           el("p", { class: "gg-preview-label", id: uid("nahlad") }, "Náhľad dokumentu"),
           el("p", { class: "gg-hint ga-legenda" }, el("span", { class: "ga-n ga-zap" }, "takto"), " sa začierni, ", el("span", { class: "ga-n" }, "takto"), " ostane. Kliknutím na označenie prepnete len tento výskyt.")),
         nahladWrap));
-    card.append(info, mriezka, el("div", { class: "gg-nav" }, spat, dalej));
+    card.append(info, mriezka, el("div", { class: "gg-nav" }, spat, dalej), plavajuca);
     // v zväčšenom režime ide zhrnutie a upozornenia do bočného panela
     rozlozenie = (max) => { if (max) bok.prepend(info); else card.insertBefore(info, mriezka); };
     rozlozenie(root.classList.contains("ga-max"));
