@@ -195,6 +195,14 @@
       nahrDo: "prepis", nahrDatum: iso(new Date(today.getFullYear(), today.getMonth() + 3, today.getDate())),
       dobaDo: "vyskum", dobaDatum: iso(inYear), zaklad: "verejny"
     };
+    // Študentom (zvolená rola v manuáli) predvyplniť záverečnú prácu;
+    // odpoveď sa dá kedykoľvek zmeniť.
+    var rola = window.GDPR_ROLA && window.GDPR_ROLA.get();
+    if (rola === "studenti") {
+      this.s.zaverecna = "ano";
+      this.s.pristup = ["ja", "veduci"];
+      this.s.dobaDo = "obhajoba";
+    }
     this.build();
   }
 

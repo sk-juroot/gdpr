@@ -36,6 +36,11 @@ Na praxi v škole, nemocnici, sociálnom zariadení, na súde, úrade či vo fir
 
 6. **Potrebujete súhlas pracoviska** a postupujete ako pri každom výskume s ľuďmi. Pozri [Robím dotazník](dotaznik.md), [Robím rozhovory, fotím alebo nahrávam ľudí](rozhovory-a-nahravky.md) a [Pripravujem výskum s ľuďmi](dpia-a-etika.md).
 
+### Ak prax vediete alebo hodnotíte
+
+7. <span class="gdpr-rola" data-rola="vyucujuci">Ak učíte</span> **Ako garant praxe alebo vedúci práce** si všimnite, či správa z praxe alebo práca neobsahuje mená, prípady či dokumenty, podľa ktorých sa dajú spoznať klienti, pacienti alebo žiaci. Ak áno, vráťte ju študentovi na úpravu a ďalej ju neposielajte.
+8. <span class="gdpr-rola" data-rola="vyucujuci">Ak učíte</span> **Zmluvy o praxi** a pravidlá pre prácu s údajmi na pracovisku riešte cez fakultu, nie individuálnou dohodou študenta.
+
 ## Na čo si dať pozor
 
 - **Kópie dokumentácie si neodnášajte**, ani „len na štúdium“.

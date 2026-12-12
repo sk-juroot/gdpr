@@ -23,6 +23,8 @@ Manuál nenahrádza školenia, ktoré na UK absolvujete. Pripomína to, čo sa v
 - [Ukladám, zdieľam a posielam súbory](../situacie/subory-a-email.md) a [Chcem použiť ChatGPT alebo inú AI](../situacie/ai.md)
 - [Niečo sa pokazilo](../situacie/unik-udajov.md)
 
+Kde sa postup líši podľa roly, si v záložkách vyberte *Pracujem v administratíve*, napríklad pri [AI](../situacie/ai.md#ak-pracujete-v-administrative). Manuál si voľbu zapamätá.
+
 ## Platí pre každého
 
 1. **Mlčanlivosť** o osobných údajoch, ku ktorým sa v práci dostanete. Trvá aj po skončení pracovného pomeru.

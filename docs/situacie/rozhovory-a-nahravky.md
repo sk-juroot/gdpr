@@ -20,7 +20,9 @@ Rozhovor, fokusová skupina, pozorovanie, fotka z terénu alebo zvuková nahráv
 2. **Pripravte pre účastníkov informáciu**: kto ste, načo je rozhovor, čo sa nahráva, kto nahrávku uvidí, kedy ju zmažete a na koho sa obrátiť. Pomôže [vzor informácie pre účastníkov](../prilohy/informacia-pre-respondentov.md). Ak má fakulta vlastný vzor, použite ten.
 3. **Pripravte súhlas s účasťou.** Pri výskume s ľuďmi je to etická požiadavka: účasť je dobrovoľná a človek môže kedykoľvek skončiť. Súhlas so spracúvaním osobných údajov je iná vec a pri výskume UK sa spravidla nepoužíva, pozri [Musím od ľudí pýtať súhlas?](../sprievodcovia/suhlas.md)
 4. **Pri citlivých témach a zraniteľných ľuďoch** sa spýtajte etickej komisie fakulty a overte, či [nejde o rizikový projekt](../sprievodcovia/dpia.md). Pri deťoch potrebujete aj súhlas zákonného zástupcu s účasťou.
-5. **Robíte výskum v projekte alebo tíme?** Pred začatím o ňom napíšte na [dpo@uniba.sk](mailto:dpo@uniba.sk). Pomôže [kontrolný zoznam pred zberom](../prilohy/kontrolny-zoznam-zber.md).
+5. <span id="komu-dat-vediet-vopred"></span>**Dajte vedieť, komu treba.** Komu, to závisí od toho, kto ste:
+
+    --8<-- "roly/komu-dat-vediet-vopred.md"
 
 ### Počas rozhovorov a nahrávania
 
@@ -48,7 +50,7 @@ Rozhovor, fokusová skupina, pozorovanie, fotka z terénu alebo zvuková nahráv
 
 | Komu | S čím |
 |---|---|
-| Vedúci práce, školiteľ, vedúci projektu | čo nahrávať, ako dlho nahrávky držať |
+| Vedúci práce alebo školiteľ (ak študujete), vedúci projektu (ak robíte výskum) | čo nahrávať, ako dlho nahrávky držať |
 | Etická komisia fakulty | citlivé témy, deti, závislé osoby |
 | Zodpovedná osoba UK, [dpo@uniba.sk](mailto:dpo@uniba.sk) | nástroj na prepis, citlivé údaje, nejasnosti |
 

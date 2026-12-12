@@ -9,6 +9,15 @@ Výskum s ľuďmi v poradí, v akom sa deje:
 
 Pomôcky: [kontrolný zoznam pred zberom](../prilohy/kontrolny-zoznam-zber.md) a [vzor informácie pre účastníkov](../prilohy/informacia-pre-respondentov.md).
 
+## Kde to máte inak ako študenti
+
+- **Oznámenie výskumu:** výskumný tím informuje zodpovednú osobu UK vopred, pri každom výskume s osobnými údajmi. Pri bakalárskych a diplomových prácach začínajú študenti u vedúceho práce. [Komu dať vedieť vopred](../situacie/dotaznik.md#komu-dat-vediet-vopred)
+- **Doktorandi** postupujú ako výskumníci: za údaje z dizertácie zodpovedá univerzita. [Kto za údaje zodpovedá?](../sprievodcovia/prevadzkovatel.md)
+- **AI vo výskume** opíšte pri oznámení výskumu ako novú technológiu. [Pre výskumníkov](../situacie/ai.md#ak-robite-vyskum)
+- **Nahrávanie výučby na výskum** je samostatné spracúvanie, nie bežné nahrávanie hodiny. [Smiem nahrávať výučbu?](../situacie/nahravanie-vyucby.md#smiem-to-nahravat)
+
+Na stránkach, kde sa postup líši, si v záložkách vyberte *Robím výskum*. Manuál si voľbu zapamätá.
+
 ## Rýchle odpovede
 
 ??? question "Potrebujem od účastníkov súhlas so spracúvaním osobných údajov?"

@@ -7,7 +7,7 @@ Vyberte, čo idete robiť, a manuál vám povie, či sa vás pravidlá týkajú 
 
 ## Čo idete robiť?
 
-Krátke odpovede podľa toho, kto ste: [študenti](roly/studenti.md) · [vyučujúci](roly/vyucujuci.md) · [výskumníci](roly/vyskumnici.md) · [administratíva](roly/administrativa.md).
+Krátke odpovede a rozdiely v postupoch podľa toho, kto ste: [študenti](roly/studenti.md) · [vyučujúci](roly/vyucujuci.md) · [výskumníci](roly/vyskumnici.md) · [administratíva](roly/administrativa.md).
 { .gdpr-roles-static }
 
 <div class="grid" markdown>
@@ -21,7 +21,7 @@ Krátke odpovede podľa toho, kto ste: [študenti](roly/studenti.md) · [vyučuj
 - [Píšem záverečnú prácu](situacie/zaverecna-praca.md)
 - [Idem na prax alebo stáž](situacie/prax-a-staze.md)
 
-**Učím**
+**Na výučbe**
 
 - [Posielam známky a píšem študentom](situacie/znamky-a-komunikacia.md)
 - [Nahrávam prednášku alebo online hodinu](situacie/nahravanie-vyucby.md)

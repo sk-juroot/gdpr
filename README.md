@@ -15,10 +15,11 @@ Manuál je usporiadaný podľa toho, čo človek ide robiť (*Robím dotazník*,
 - `docs/` – stránky manuálu v Markdowne
 - `docs/situacie/` – stránky činností („Čo idem robiť“) a „Niečo sa pokazilo“
 - `docs/sprievodcovia/` – rýchle otázky s interaktívnymi sprievodcami (*Musím od ľudí pýtať súhlas?*, *Je môj projekt rizikový?*, *Kto za údaje zodpovedá?*)
-- `docs/roly/` – stránky pre študentov, vyučujúcich, výskumníkov a administratívu (v navigácii pod Úvodom, na úvode ako filter `docs/javascripts/uvod.js`)
+- `docs/roly/` – stránky pre študentov, vyučujúcich, výskumníkov a administratívu s časťou „Kde to máte inak“ (v navigácii pod Úvodom, na úvode ako filter `docs/javascripts/uvod.js`)
+- `docs/javascripts/rola.js` – zvolená rola čitateľa: záložky rolí, štítky „Ak učíte“ a pamätanie roly v lokálnom úložisku prehliadača
 - `docs/prilohy/` – vzory a pomôcky: generátor informácie pre účastníkov, kontrolné zoznamy, postup pri incidente, lehoty
 - `docs/zaklady/` – „Pomoc a predpisy“: predpisy UK a zákony, slovník pojmov, zásady, právne základy
-- `includes/` – jeden zdroj opakovaných textov: `skratky.md` (vysvetlenia skratiek, pripájajú sa ku každej stránke), `incident-teraz.md`, `predpisy/*.md` (často citované predpisy); vkladajú sa riadkom `--8<-- "súbor.md"`
+- `includes/` – jeden zdroj opakovaných textov: `skratky.md` (vysvetlenia skratiek, pripájajú sa ku každej stránke), `incident-teraz.md`, `predpisy/*.md` (často citované predpisy), `roly/*.md` (rovnaké rozdiely podľa roly na viacerých stránkach); vkladajú sa riadkom `--8<-- "súbor.md"`
 - `docs/javascripts/wizard.js` – rozhodovacie stromy a ich vykresľovanie (bez závislostí, beží len v prehliadači)
 - `docs/javascripts/generator.js` – generátor informácie pre účastníkov (beží len v prehliadači, nič neodosiela)
 - `zensical.toml` – konfigurácia webu a navigácia
@@ -42,6 +43,25 @@ Každý push do vetvy `main` spustí workflow `.github/workflows/docs.yml`, ktor
 ## Ako prispieť
 
 Upravte Markdown v `docs/`, overte `zensical build --strict` a otvorte pull request. Text, ktorý sa opakuje na viacerých stránkach, upravujte v `includes/`. Po porovnaní obsahu s aktuálnym znením predpisov zmeňte dátum `extra.overene` v `zensical.toml`; zobrazuje sa pod každou stránkou. Pri tvrdeniach uvádzajte článok GDPR alebo zdroj a nič neformulujte ako záväzné právne stanovisko.
+
+### Rozdiely podľa roly
+
+Roly sú štyri a ich názvy sa nemenia: *Som študent/ka*, *Učím*, *Robím výskum*, *Pracujem v administratíve*. Pravidlá a zdôvodnenie sú na stránke [Ako je manuál postavený](docs/o-manuali/ako-je-postaveny.md#ako-pisat-rozdiely-podla-roly). Stručne:
+
+- Čo platí pre všetkých, píšte raz a bez označenia.
+- Jednotlivý krok len pre jednu rolu označte štítkom na začiatku kroku:
+
+    ```html
+    <span class="gdpr-rola" data-rola="vyucujuci">Ak učíte</span>
+    ```
+
+    Hodnoty `data-rola`: `studenti` („Ak študujete“), `vyucujuci` („Ak učíte“), `vyskumnici` („Ak robíte výskum“), `administrativa` („Ak pracujete v administratíve“).
+- Celý odlišný postup dajte do záložiek, ktorých názvy sú presne názvy rolí (`=== "Učím"`). Prvá záložka je rola, pre ktorú je stránka napísaná predovšetkým. Nič nekopírujte do dvoch záložiek.
+- Kotvu vnútri záložky urobte nadpisom s `{ #kotva }` alebo prázdnym `<span id="kotva"></span>`; odkaz na ňu záložku otvorí.
+- V sprievodcovi otázka „Kto ste?“ dostane `rola: true` a možnosti `rola: "studenti"` atď. (preskočí sa, ak je rola známa); poznámka vo výsledku môže mať `ifRole: ["vyucujuci"]`.
+- Novú rozdielnu vec doplňte aj na stránku roly do časti „Kde to máte inak“.
+
+### Sprievodcovia a generátor
 
 Rozhodovacie stromy sú v `docs/javascripts/wizard.js` (objekt `WIZARDS`, uzly `question`, `checklist`, `result`) a na stránku sa vkladajú cez `<div class="gdpr-wizard" data-wizard="suhlas"></div>`. Generátor informácie pre účastníkov je v `docs/javascripts/generator.js`.
 

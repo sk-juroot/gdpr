@@ -6,7 +6,13 @@
  *   checklist – zoznam kritérií (zaškrtávacie políčka); `route` určuje
  *               ďalší uzol podľa počtu zaškrtnutých položiek
  *   result    – výsledok; `notes` sa zobrazia len pri splnení podmienky `if`
- *               (odpoveď na otázku) alebo `ifChecked` (zaškrtnutá položka)
+ *               (odpoveď na otázku), `ifChecked` (zaškrtnutá položka)
+ *               alebo `ifRole` (zoznam rolí, napr. ["vyucujuci"])
+ *
+ * Otázka s `rola: true` sa pýta, kto ste; jej možnosti majú `rola`
+ * (studenti, vyucujuci, vyskumnici, administrativa). Ak si čitateľ rolu
+ * už zvolil (rola.js), otázka sa preskočí a odpoveď je vidieť v priebehu,
+ * kde sa dá cez „Späť“ zmeniť.
  *
  * Na stránku sa sprievodca vloží cez:
  *   <div class="gdpr-wizard" data-wizard="suhlas"></div>
@@ -22,8 +28,28 @@
     /* ------------------------------------------------------------------ */
     nahravanie: {
       title: "Smiem nahrávať výučbu?",
-      start: "co",
+      start: "kto",
       nodes: {
+        kto: {
+          type: "question",
+          rola: true,
+          text: "Kto ste?",
+          help: "Pravidlá pre vyučujúcich a pre študentov sú iné. Ak ste si rolu už vybrali, táto otázka sa preskočí.",
+          options: [
+            { label: "Učím", rola: "vyucujuci", next: "co" },
+            { label: "Som študent/ka", rola: "studenti", next: "student" },
+            { label: "Robím výskum a chcem nahrávať výučbu na výskum", rola: "vyskumnici", next: "r_iny" }
+          ]
+        },
+        student: {
+          type: "question",
+          text: "O čo ide?",
+          options: [
+            { label: "Chcem si prednášku alebo seminár nahrať sám/sama", next: "r_st_ja" },
+            { label: "Nahráva vyučujúci a ja som na hodine", next: "r_st_nahravany" },
+            { label: "Mám nahrávku z výučby a chcem ju niekomu poslať alebo zverejniť", next: "r_st_sirit" }
+          ]
+        },
         co: {
           type: "question",
           text: "Čo chcete nahrávať?",
@@ -58,6 +84,42 @@
             "<p><strong>Po nahratí:</strong> uložte záznam na Stream, SharePoint alebo do Moodle s prístupom len pre študentov predmetu, zakážte sťahovanie a po uplynutí doby ho vymažte.</p>",
           refs: ["§ 140 ods. 11 zákona č. 300/2025 Z. z.", "čl. 13 GDPR", "<a href='#krok-za-krokom'>Postup krok za krokom</a>"]
         },
+        r_st_ja: {
+          type: "result",
+          level: "warn",
+          title: "Len so súhlasom vyučujúceho",
+          body:
+            "<p>Na nahrávke je výklad vyučujúceho aj hlasy spolužiakov. Preto sa vyučujúceho vopred opýtajte a nahrávajte len vtedy, keď súhlasí.</p>" +
+            "<ul><li>Nahrávku používajte len na vlastné štúdium.</li>" +
+            "<li>Nezverejňujte ju a neposielajte ďalej, ani do skupinového chatu.</li>" +
+            "<li>Nevkladajte ju do AI nástrojov na prepis či zhrnutie, ak sú na nej hlasy alebo tváre spolužiakov.</li>" +
+            "<li>Keď ju už nepotrebujete, zmažte ju.</li></ul>" +
+            "<p>Ak nahrávku potrebujete pre zdravotné znevýhodnenie alebo iné špecifické potreby, dohodnite sa s vyučujúcim alebo s koordinátorom pre študentov so špecifickými potrebami na fakulte.</p>",
+          refs: ["čl. 5 ods. 1 písm. b) a c) GDPR", "§ 12 Občianskeho zákonníka", "<a href='../ai/'>Chcem použiť ChatGPT alebo inú AI</a>"]
+        },
+        r_st_nahravany: {
+          type: "result",
+          level: "info",
+          title: "Vyučujúci smie výučbu nahrávať, vy máte svoje možnosti",
+          body:
+            "<p>Ak je nahrávka nevyhnutná na štúdium, vyučujúci na ňu váš súhlas nepotrebuje. Pred spustením vám však musí povedať, načo nahráva, kto záznam uvidí a kedy ho zmaže.</p>" +
+            "<ul><li><strong>Kameru zapnutú mať nemusíte</strong>, mikrofón len keď hovoríte.</li>" +
+            "<li>Ak chcete hovoriť o hodnotení, zdraví alebo osobnej situácii, požiadajte o prerušenie nahrávania alebo o konzultáciu mimo záznamu.</li>" +
+            "<li><strong>Namietať</strong> proti nahrávaniu môžete na dpo@uniba.sk.</li>" +
+            "<li>Záznam, ku ktorému dostanete prístup, nesťahujte obchádzaním nastavení, neposielajte ďalej a nezverejňujte.</li></ul>",
+          refs: ["§ 140 ods. 11 zákona č. 300/2025 Z. z.", "čl. 13 a 21 GDPR", "<a href='#krok-za-krokom'>Postup krok za krokom</a>"]
+        },
+        r_st_sirit: {
+          type: "result",
+          level: "stop",
+          title: "Nahrávky z výučby neposielajte ďalej ani nezverejňujte",
+          body:
+            "<p>Záznam z výučby je určený len pre študentov predmetu. Sú na ňom vyučujúci aj spolužiaci, ktorí s ďalším šírením nerátali.</p>" +
+            "<ul><li>Nezverejňujte ho na YouTube, sociálnych sieťach ani v otvorených skupinách.</li>" +
+            "<li>Spolužiakovi, ktorý predmet má, pošlite odkaz na záznam v Moodle alebo na Streame, nie stiahnutý súbor.</li>" +
+            "<li>Ak záznam niekto zverejnil, povedzte to vyučujúcemu alebo napíšte na dpo@uniba.sk.</li></ul>",
+          refs: ["čl. 5 ods. 1 písm. b) GDPR", "<a href='../unik-udajov/'>Niečo sa pokazilo</a>"]
+        },
         r_online: {
           type: "result",
           level: "warn",
@@ -83,6 +145,14 @@
           body:
             "<p>Nahrávku z výučby možno použiť na iný účel než výučbu len po schválení zodpovednou osobou UK (dpo@uniba.sk). Nezverejňujte ju na YouTube, sociálnych sieťach ani inde mimo prostredia UK.</p>" +
             "<p>Ak chcete natočiť propagačné video, pripravte ho ako samostatnú dobrovoľnú aktivitu, pri ktorej sa ľudia môžu rozhodnúť, či v ňom budú. Pozri <a href='../../sprievodcovia/suhlas/'>Musím od ľudí pýtať súhlas?</a></p>",
+          notes: [
+            {
+              ifRole: ["vyskumnici"],
+              level: "info",
+              html:
+                "<strong>Výučbu chcete skúmať?</strong> Nahrávanie na výskum je samostatné spracúvanie: študenti musia dostať informáciu o výskume a účasť musí byť dobrovoľná. Pozri <a href='../rozhovory-a-nahravky/'>Robím rozhovory, fotím alebo nahrávam ľudí</a>."
+            }
+          ],
           refs: ["čl. 5 ods. 1 písm. b) GDPR", "<a href='../../kontakty/'>Komu napísať</a>"]
         }
       }
@@ -134,13 +204,13 @@
               ifChecked: { tyka: [5] },
               level: "warn",
               html:
-                "<strong>Citlivé témy.</strong> Odpovede o zdraví, viere, politike, sexualite či etnicite zákon chráni prísnejšie. Pred zberom sa spýtajte etickej komisie fakulty a overte, či nejde o <a href='../../sprievodcovia/dpia/'>rizikový projekt</a>. Ak ste výskumný tím, napíšte vopred na dpo@uniba.sk."
+                "<strong>Citlivé témy.</strong> Odpovede o zdraví, viere, politike, sexualite či etnicite zákon chráni prísnejšie. Pred zberom sa spýtajte etickej komisie fakulty a overte, či nejde o <a href='../../sprievodcovia/dpia/'>rizikový projekt</a>. Komu ešte dať vedieť, závisí od toho, kto ste: <a href='#komu-dat-vediet-vopred'>pozrite krok 7</a>."
             },
             {
               ifChecked: { tyka: [6] },
               level: "warn",
               html:
-                "<strong>Deti a ľudia, ktorí od vás závisia.</strong> Pri deťoch potrebujete aj súhlas rodiča alebo iného zákonného zástupcu s účasťou. Pri vlastných žiakoch či podriadených dbajte, aby odmietnutie naozaj nemalo následky. Spýtajte sa etickej komisie fakulty."
+                "<strong>Deti a ľudia, ktorí od vás závisia.</strong> Pri deťoch potrebujete aj súhlas rodiča alebo iného zákonného zástupcu s účasťou. Pri vlastných študentoch, žiakoch či podriadených dbajte, aby odmietnutie naozaj nemalo následky a aby ste nevideli, kto čo odpovedal. Spýtajte sa etickej komisie fakulty."
             },
             {
               ifChecked: { tyka: [3, 4] },
@@ -237,6 +307,12 @@
             "<li>Používajte univerzitné systémy (AIS, e‑learning) a neexportujte údaje zbytočne.</li></ul>",
           notes: [
             {
+              ifRole: ["administrativa"],
+              level: "info",
+              html:
+                "<strong>Pri agende fakulty</strong> (štúdium, personalistika, štipendiá) ľudí informujte odkazom na <a href='https://uniba.sk/ochrana-osobnych-udajov/' target='_blank' rel='noopener'>ochranu osobných údajov UK</a>. Súhlas do formulárov nepridávajte, ak údaje vyžaduje zákon."
+            },
+            {
               if: { osobitne: 0 },
               level: "warn",
               html:
@@ -278,6 +354,18 @@
             "<li>Popíšte nakladanie s údajmi v pláne správy dát.</li></ul>",
           notes: [
             {
+              ifRole: ["studenti"],
+              level: "info",
+              html:
+                "<strong>Pri záverečnej práci</strong> postup dohodnite s vedúcim práce a použite vzor informovaného súhlasu fakulty, ak ho má. V informácii pre účastníkov uveďte aj vedúceho práce. Pozri <a href='../../situacie/zaverecna-praca/'>Píšem záverečnú prácu</a>."
+            },
+            {
+              ifRole: ["vyucujuci"],
+              level: "warn",
+              html:
+                "<strong>Účastníci sú vaši študenti?</strong> Sú od vás závislí. Povedzte, že účasť nemá vplyv na hodnotenie, zbierajte odpovede tak, aby ste nevideli, kto čo odpovedal, a spýtajte sa etickej komisie fakulty."
+            },
+            {
               if: { osobitne: 0 },
               level: "warn",
               html:
@@ -302,6 +390,12 @@
             "<li><strong>Nájdite iný dôvod:</strong> ak je aktivita nevyhnutnou súčasťou výučby, môže ísť o úlohu univerzity vo verejnom záujme. Overte to so zodpovednou osobou.</li></ol>",
           notes: [
             {
+              ifRole: ["vyucujuci"],
+              level: "info",
+              html:
+                "<strong>Ak ide o vašich študentov:</strong> súhlas od študentov predmetu, ktorý vyučujete, je platný len vtedy, keď odmietnutie naozaj nemá vplyv na hodnotenie a ponúknete rovnocennú alternatívu."
+            },
+            {
               if: { osobitne: 0 },
               level: "stop",
               html:
@@ -323,6 +417,12 @@
             "<li><strong>preukázateľný:</strong> uchovajte si záznam o udelení súhlasu.</li></ul>" +
             "<p>Odvolanie súhlasu musí byť rovnako jednoduché ako jeho udelenie.</p>",
           notes: [
+            {
+              ifRole: ["vyucujuci"],
+              level: "info",
+              html:
+                "<strong>Ak súhlas žiadate od vlastných študentov</strong>, napíšte výslovne, že odmietnutie nemá vplyv na hodnotenie, a dajte možnosť povedať nie tak, aby to ostatní nevideli."
+            },
             {
               if: { osobitne: 0 },
               level: "warn",
@@ -776,6 +876,7 @@
   };
 
   Wizard.prototype.activeNotes = function (node) {
+    var self = this;
     var a = this.answers();
     var checked = {};
     this.history.forEach(function (h) { if (h.checked) checked[h.id] = h.checked; });
@@ -787,13 +888,37 @@
           return (checked[k] || []).some(function (i) { return n.ifChecked[k].indexOf(i) !== -1; });
         });
       }
+      if (ok && n.ifRole) ok = n.ifRole.indexOf(self.role()) !== -1;
       return ok;
     });
+  };
+
+  // Rola: odpoveď na otázku `rola: true`, inak rola zvolená v manuáli
+  Wizard.prototype.role = function () {
+    var self = this, r = null;
+    this.history.forEach(function (h) {
+      var n = self.def.nodes[h.id];
+      if (n.rola && n.options[h.answer] && n.options[h.answer].rola) r = n.options[h.answer].rola;
+    });
+    if (!r && window.GDPR_ROLA) r = window.GDPR_ROLA.get();
+    return r;
   };
 
   Wizard.prototype.render = function (focus) {
     var self = this;
     var node = this.def.nodes[this.current];
+
+    // Otázku „Kto ste?“ preskočiť, ak je rola známa (nie pri návrate cez Späť)
+    if (node.type === "question" && node.rola && !this.restore && window.GDPR_ROLA) {
+      var known = window.GDPR_ROLA.get();
+      for (var oi = 0; oi < node.options.length; oi++) {
+        if (node.options[oi].rola && node.options[oi].rola === known) {
+          this.history.push({ id: this.current, answer: oi, label: node.options[oi].label + " (zvolená rola)" });
+          this.current = node.options[oi].next;
+          return this.render(focus);
+        }
+      }
+    }
     var root = this.root;
     root.innerHTML = "";
 
@@ -829,7 +954,10 @@
         var opts = el("div", { class: "gw-options", role: "group", "aria-labelledby": qid });
         node.options.forEach(function (o, i) {
           var b = el("button", { type: "button", class: "md-button gw-option" }, o.label);
-          b.addEventListener("click", function () { self.go(o.next, i, o.label); });
+          b.addEventListener("click", function () {
+            if (node.rola && o.rola && window.GDPR_ROLA) window.GDPR_ROLA.set(o.rola);
+            self.go(o.next, i, o.label);
+          });
           opts.appendChild(b);
         });
         card.appendChild(opts);

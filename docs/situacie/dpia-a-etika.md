@@ -2,6 +2,8 @@
 
 Grant, projekt pracoviska alebo dizertácia, v ktorej budete pracovať s údajmi o ľuďoch. Ešte pred zberom vás čakajú dve rôzne kontroly: **etická komisia** posúdi, či je výskum voči ľuďom férový, a **zodpovedná osoba UK** posúdi, či je bezpečný pre ich údaje. Jedno nenahrádza druhé. Začnite s oboma včas, ideálne už pri písaní projektu.
 
+<span class="gdpr-rola" data-rola="studenti">Ak študujete</span> Pri bakalárskej alebo diplomovej práci začnite u vedúceho práce. Postup je na stránke [Píšem záverečnú prácu](zaverecna-praca.md) a v časti [Komu dať vedieť vopred](dotaznik.md#komu-dat-vediet-vopred). Táto stránka platí pre vás celá, ak píšete dizertáciu alebo zbierate údaje v projekte.
+
 !!! abstract "V skratke"
     - **Napíšte na dpo@uniba.sk** skôr, ako začnete zbierať údaje.
     - **Požiadajte etickú komisiu fakulty** o posúdenie výskumu s ľudskými účastníkmi.

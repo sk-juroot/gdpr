@@ -288,3 +288,40 @@
 
 /* WCAG 2.5.8: dostatočná cieľová plocha odkazov v bočnej navigácii */
 .md-nav__link { min-height: 24px; }
+
+/* Rozdiely podľa roly (rola.js) */
+/* Štítok pri kroku, ktorý platí len pre jednu rolu */
+.md-typeset .gdpr-rola {
+  display: inline-block;
+  margin-right: .35em;
+  padding: 0 .5em;
+  border: 1px solid var(--md-typeset-a-color);
+  border-radius: 1em;
+  font-size: .75em;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+  vertical-align: .08em;
+  color: var(--md-typeset-a-color);
+}
+/* Štítok zvolenej roly je plný */
+body[data-gdpr-rola="studenti"] .md-typeset .gdpr-rola[data-rola="studenti"],
+body[data-gdpr-rola="vyucujuci"] .md-typeset .gdpr-rola[data-rola="vyucujuci"],
+body[data-gdpr-rola="vyskumnici"] .md-typeset .gdpr-rola[data-rola="vyskumnici"],
+body[data-gdpr-rola="administrativa"] .md-typeset .gdpr-rola[data-rola="administrativa"] {
+  border-color: var(--md-primary-fg-color);
+  background-color: var(--md-primary-fg-color);
+  color: #ffffff;
+}
+/* Prepínač roly: záložky, ktorých názvy sú roly */
+.md-typeset .gdpr-role-tabs > .tabbed-labels > .gdpr-role-caption {
+  align-self: center;
+  flex-shrink: 0;
+  padding: 0 .6em 0 0;
+  font-size: .7rem;
+  color: var(--md-default-fg-color--light);
+}
+.md-typeset .gdpr-role-tabs {
+  border-left: 3px solid var(--md-typeset-a-color);
+  padding-left: .8em;
+}
