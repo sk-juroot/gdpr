@@ -12,6 +12,8 @@ const CACHE = "gdpr-anonymizator-model-v1";
 
 let ZAKLAD = "";
 let stav = null; // { session, tokenizer, ort, id2label }
+let slov = 0;
+export function posledneSlov() { return slov; }
 
 export function nastavZaklad(url) { ZAKLAD = url; }
 
@@ -43,12 +45,12 @@ export async function zmazUlozeny() {
   if ("caches" in window) await caches.delete(CACHE);
 }
 
-async function stiahni(url, priebeh) {
+async function stiahni(url, priebeh, zPamateFn) {
   let c = null;
   try { c = "caches" in window ? await caches.open(CACHE) : null; } catch (e) { c = null; }
   if (c) {
     const ulozene = await c.match(url);
-    if (ulozene) return new Uint8Array(await ulozene.arrayBuffer());
+    if (ulozene) { zPamateFn && zPamateFn(); return new Uint8Array(await ulozene.arrayBuffer()); }
   }
   const r = await fetch(url);
   if (!r.ok) throw new Error("Súbor modelu sa nepodarilo stiahnuť (" + r.status + ").");
@@ -77,7 +79,7 @@ async function stiahni(url, priebeh) {
  * @param {(mam:number, spolu:number)=>void} priebeh
  */
 export async function nacitaj(info, priebeh) {
-  if (stav) return stav;
+  if (stav) return Object.assign(stav, { zPamate: true });
   const ort = await import(ZAKLAD + "ort/ort.wasm.min.mjs");
   ort.env.wasm.wasmPaths = new URL(ZAKLAD + "ort/", location.href).href;
   ort.env.wasm.numThreads = 1;
@@ -86,10 +88,11 @@ export async function nacitaj(info, priebeh) {
   const [tokJson, tokCfg, cfg] = await Promise.all(
     ["tokenizer.json", "tokenizer_config.json", "config.json"].map((f) => fetch(ZAKLAD + "model/" + f).then((r) => r.json())));
   const tokenizer = new Tokenizer(tokJson, tokCfg);
-  const data = await stiahni(ZAKLAD + "model/" + info.subor, priebeh);
+  let zPamate = false;
+  const data = await stiahni(ZAKLAD + "model/" + info.subor, priebeh, () => { zPamate = true; });
   const session = await ort.InferenceSession.create(data, { executionProviders: ["wasm"], graphOptimizationLevel: "all" });
   stav = { ort, session, tokenizer, id2label: cfg.id2label, bos: tokenizer.token_to_id("<s>"), eos: tokenizer.token_to_id("</s>") };
-  return stav;
+  return Object.assign({}, stav, { zPamate });
 }
 
 const TYPY = { PER: "osoba", OSOBA: "osoba", LOC: "miesto", LOKALITA: "miesto", ORG: "organizacia", "ORGANIZÁCIA": "organizacia" };
@@ -115,6 +118,7 @@ export async function hladaj(text, priebeh) {
     const medzera = m.index > 0 && /\s/.test(text[m.index - 1]);
     slova.push({ s: m[0], start: m.index, end: m.index + m[0].length, medzera });
   }
+  slov = slova.length;
   const MAX = 500;
   const out = [];
   let i = 0;

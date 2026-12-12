@@ -454,3 +454,22 @@ body[data-gdpr-rola="administrativa"] .md-typeset .gdpr-rola[data-rola="administ
 .ga-vrstva { pointer-events: none; }
 .ga-vrstva .ga-rect { pointer-events: auto; }
 .ga-kreslenie .ga-vrstva { pointer-events: auto; }
+/* Nenápadný ukazovateľ priebehu a záznam krokov */
+.ga-pruh { height: 4px; border-radius: 2px; background: var(--md-default-fg-color--lightest); overflow: hidden; margin: .6em 0 .3em; max-width: 28em; }
+.ga-pruh > span { display: block; height: 100%; width: 0; background: var(--md-typeset-a-color); transition: width .2s linear; }
+@media (prefers-reduced-motion: reduce) { .ga-pruh > span { transition: none; } }
+.md-typeset .ga-stav { margin: 0; font-variant-numeric: tabular-nums; }
+.md-typeset details.ga-zaznam {
+  margin: 1.2em 0 0; border: 0; border-top: 1px solid var(--md-default-fg-color--lightest); box-shadow: none; background: none; padding: .4em 0 0; font-size: .8em;
+}
+.md-typeset details.ga-zaznam > summary {
+  cursor: pointer; color: var(--md-default-fg-color--light); font-weight: 600; padding: .2em 0; background: none; border: 0; min-height: 24px;
+}
+.md-typeset details.ga-zaznam > summary::before, .md-typeset details.ga-zaznam > summary::after { display: none; }
+.md-typeset details.ga-zaznam > summary::-webkit-details-marker { display: inline; }
+.md-typeset ol.ga-zaznam-zoznam { list-style: none; margin: .4em 0 0; padding: 0; }
+.md-typeset ol.ga-zaznam-zoznam li { display: flex; gap: .5em; align-items: baseline; margin: 0 0 .35em; }
+.ga-zaznam-ikona { flex-shrink: 0; width: 1.2em; text-align: center; font-weight: 700; color: var(--gw-ok); }
+.ga-zaznam-pozor .ga-zaznam-ikona { color: var(--gw-warn); }
+.ga-zaznam-chyba .ga-zaznam-ikona { color: var(--gw-stop); }
+.ga-zaznam-cas { margin-left: auto; padding-left: .8em; color: var(--md-default-fg-color--light); font-variant-numeric: tabular-nums; white-space: nowrap; }

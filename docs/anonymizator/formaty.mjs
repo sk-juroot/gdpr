@@ -193,10 +193,11 @@ export async function nacitajDocx(subor) {
   // text na vyhľadávanie: odstavce zo všetkých obsahových častí
   // (zmazaný text zo sledovaných zmien sa do textu nedáva, pri uložení sa vymaže)
   const segmenty = [];
+  let pocetZmazanych = 0;
   let text = "";
   for (const n of casti) {
     const d = dom[n];
-    for (const del of vsetky(d, W, "del").concat(vsetky(d, W, "moveFrom"))) odstran(del);
+    for (const del of vsetky(d, W, "del").concat(vsetky(d, W, "moveFrom"))) { odstran(del); pocetZmazanych++; }
     const uzly = [];
     const prechod = (e) => {
       for (let c = e.firstChild; c; c = c.nextSibling) {
@@ -226,7 +227,7 @@ export async function nacitajDocx(subor) {
     text += "\n\n";
   }
 
-  return { typ: "docx", nazov: subor.name, text, skryte, varovania, zip, dom, segmenty, maObrazky: media.length > 0 };
+  return { typ: "docx", nazov: subor.name, text, skryte, varovania, zip, dom, segmenty, maObrazky: media.length > 0, pocetZmazanych };
 }
 
 function ciel(relsCesta, target) {
@@ -266,9 +267,11 @@ const PRAZDNY_PNG = Uint8Array.from(atob("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAA
 export async function ulozDocx(dok, us, volby) {
   const zip = dok.zip;
   const zmazane = new Set();
-  const zmaz = (n) => { if (zip.file(n)) { zip.remove(n); zmazane.add(n); } };
+  const zmaz = (n) => { if (zip.file(n)) { zip.remove(n); zmazane.add(n); if (st) st.casti.push(n); } };
 
   // 1. text
+  const st = { useky: us.length, behy: 0, vlozky: 0, komentare: 0, objekty: 0, obrazky: 0, prekreslene: 0, casti: [], odkazy: 0, nastavenia: [] };
+  for (const sg of dok.segmenty) if (sg.nastav && us.some((u) => u.start < sg.end && sg.start < u.end)) st.behy++;
   nahradVSegmentoch(dok.segmenty, us);
   const hodnoty = (volby.hodnoty || []).filter((h) => h && h.length > 2).sort((a, b) => b.length - a.length);
   const zacierni = (s) => {
@@ -282,22 +285,23 @@ export async function ulozDocx(dok, us, volby) {
 
   // 2. čistenie obsahových častí
   for (const [n, d] of Object.entries(dok.dom)) {
-    for (const e of vsetky(d, W, "ins").concat(vsetky(d, W, "moveTo"))) rozbal(e);
+    for (const e of vsetky(d, W, "ins").concat(vsetky(d, W, "moveTo"))) { rozbal(e); st.vlozky++; }
     for (const meno of ["rPrChange", "pPrChange", "sectPrChange", "tblPrChange", "trPrChange", "tcPrChange",
       "tblGridChange", "numberingChange", "cellIns", "cellDel", "cellMerge", "moveFromRangeStart", "moveFromRangeEnd",
       "moveToRangeStart", "moveToRangeEnd", "commentRangeStart", "commentRangeEnd", "customXmlInsRangeStart",
       "customXmlInsRangeEnd", "customXmlDelRangeStart", "customXmlDelRangeEnd", "proofErr"]) {
       for (const e of vsetky(d, W, meno)) odstran(e);
     }
+    st.komentare += vsetky(d, W, "commentReference").length;
     for (const e of vsetky(d, W, "commentReference").concat(vsetky(d, W, "annotationRef"))) {
       const beh = e.parentNode;
       odstran(e);
       if (beh && beh.localName === "r" && !Array.from(beh.childNodes).some((c) => c.nodeType === 1 && c.localName !== "rPr")) odstran(beh);
     }
     // vložené objekty (OLE) sa odstránia celé
-    for (const e of vsetky(d, W, "object")) odstran(e);
+    for (const e of vsetky(d, W, "object")) { odstran(e); st.objekty++; }
     if (volby.bezObrazkov) {
-      for (const e of vsetky(d, W, "drawing").concat(vsetky(d, W, "pict"))) odstran(e);
+      for (const e of vsetky(d, W, "drawing").concat(vsetky(d, W, "pict"))) { odstran(e); st.obrazky++; }
     }
     // popisy obrázkov (alternatívny text) môžu obsahovať mená
     for (const e of Array.from(d.getElementsByTagName("*"))) {
@@ -347,6 +351,7 @@ export async function ulozDocx(dok, us, volby) {
     for (const meno of ["rsids", "attachedTemplate", "docVars", "mailMerge", "trackRevisions", "documentProtection", "writeProtection"]) {
       for (const e of vsetky(d, W, meno)) {
         const rid = e.getAttributeNS(R, "id");
+        st.nastavenia.push(meno);
         if (rid) (zmazaneRelId["word/_rels/settings.xml.rels"] = zmazaneRelId["word/_rels/settings.xml.rels"] || new Set()).add(rid);
         odstran(e);
       }
@@ -363,7 +368,7 @@ export async function ulozDocx(dok, us, volby) {
     const typ = /\.png$/i.test(n) ? "image/png" : "image/jpeg";
     const blob = new Blob([await zip.file(n).async("uint8array")], { type: typ });
     const cisty = await vycistiObrazok(blob, typ);
-    if (cisty) zip.file(n, new Uint8Array(await cisty.arrayBuffer()));
+    if (cisty) { zip.file(n, new Uint8Array(await cisty.arrayBuffer())); st.prekreslene++; }
   }
   if (volby.bezObrazkov) {
     for (const n of Object.keys(zip.files).filter((x) => /^word\/media\//.test(x) && !/\.(jpe?g|png)$/i.test(x))) zip.file(n, PRAZDNY_PNG);
@@ -382,7 +387,7 @@ export async function ulozDocx(dok, us, volby) {
         let dek = t;
         try { dek = decodeURIComponent(t); } catch (e) { /* nič */ }
         const nove = zacierni(dek);
-        if (nove !== dek || /^file:|^[a-z]:\\|^\\\\/i.test(t)) r.setAttribute("Target", "#");
+        if (nove !== dek || /^file:|^[a-z]:\\|^\\\\/i.test(t)) { r.setAttribute("Target", "#"); st.odkazy++; }
         // cesta k šablóne alebo zdroju dát na disku prezrádza meno používateľa
         if (/attachedTemplate|mailMergeSource|dataSource/i.test(r.getAttribute("Type") || "")) odstran(r);
       }
@@ -402,11 +407,26 @@ export async function ulozDocx(dok, us, volby) {
   const datum = new Date(Date.UTC(2000, 0, 1));
   for (const f of Object.values(zip.files)) f.date = datum;
 
-  return zip.generateAsync({
+  const blob = await zip.generateAsync({
     type: "blob",
     compression: "DEFLATE",
     mimeType: "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
   });
+  const kom = st.casti.filter((n) => /comments|people/.test(n)).length;
+  const zaznam = [
+    `Text: nahradené úseky ${st.useky} v ${st.behy} behoch textu (telo, hlavičky, päty, poznámky).`,
+    dok.pocetZmazanych ? `Sledované zmeny: natrvalo vymazaný zmazaný text (${dok.pocetZmazanych}×), vložený text prijatý (${st.vlozky}×).` : (st.vlozky ? `Sledované zmeny: vložený text prijatý (${st.vlozky}×).` : null),
+    kom || st.komentare ? `Komentáre: odstránené (${st.komentare} odkazov v texte, ${kom} súborov s komentármi a autormi).` : null,
+    "Vlastnosti dokumentu (autor, upravil, názov, organizácia) vyprázdnené, dátumy v archíve nastavené na 1. 1. 2000.",
+    st.nastavenia.length ? `Nastavenia: odstránené ${Array.from(new Set(st.nastavenia)).join(", ")}.` : null,
+    st.casti.filter((n) => /embeddings|customXml|custom\.xml|thumbnail/.test(n)).length ? `Odstránené vložené súbory a skryté časti: ${st.casti.filter((n) => /embeddings|customXml|custom\.xml|thumbnail/.test(n)).length}.` : null,
+    st.prekreslene ? `Obrázky prekreslené bez skrytých údajov (EXIF, poloha): ${st.prekreslene}.` : null,
+    st.obrazky ? `Obrázky odstránené z textu: ${st.obrazky}.` : null,
+    st.objekty ? `Vložené objekty (OLE) odstránené: ${st.objekty}.` : null,
+    st.odkazy ? `Vyčistené odkazy (obsahovali začiernený údaj alebo cestu na disk): ${st.odkazy}.` : null
+  ].filter(Boolean);
+  blob.zaznam = zaznam;
+  return blob;
 }
 
 /* ------------------------------------------------------------------ */
@@ -591,7 +611,13 @@ export async function ulozPdf(dok, us, priebeh) {
     obrazky.push({ data: new Uint8Array(await blob.arrayBuffer()), px: platno.width, py: platno.height, sirka: s.sirka, vyska: s.vyska });
   }
   platno.width = platno.height = 0;
-  return new Blob([zostavPdf(obrazky)], { type: "application/pdf" });
+  const blob = new Blob([zostavPdf(obrazky)], { type: "application/pdf" });
+  const oblasti = dok.strany.reduce((a, x) => a + obdlznikyStrany(x, us).length + x.obdlzniky.length, 0);
+  blob.zaznam = [
+    `Strany vykreslené ako obrázok (144 dpi): ${dok.strany.length}. Začiernené oblasti vpálené priamo do obrázka: ${oblasti}.`,
+    "Nové PDF bez textovej vrstvy, metadát, komentárov, záložiek, príloh a formulárových polí."
+  ];
+  return blob;
 }
 
 /** Minimálny PDF z obrázkov JPEG – bez metadát. */
@@ -636,4 +662,56 @@ function zostavPdf(strany) {
   let o = 0;
   for (const c of casti) { out.set(c, o); o += c.length; }
   return out;
+}
+
+/**
+ * Overí uložený súbor: znova ho prečíta a zistí, či v ňom neostal
+ * niektorý zo začiernených údajov a či nemá skryté údaje.
+ * @returns {Promise<{ok:boolean, spravy:string[]}>}
+ */
+export async function overVysledok(typ, blob, hodnoty) {
+  const spravy = [];
+  let text = "";
+  let ok = true;
+  if (typ === "pdf") {
+    const pdfjs = await nacitajPdfjs();
+    const pdf = await pdfjs.getDocument({ data: new Uint8Array(await blob.arrayBuffer()), isEvalSupported: false }).promise;
+    let znakov = 0;
+    for (let p = 1; p <= pdf.numPages; p++) {
+      const tc = await (await pdf.getPage(p)).getTextContent();
+      znakov += tc.items.reduce((a, it) => a + (it.str || "").trim().length, 0);
+    }
+    const meta = await pdf.getMetadata();
+    const info = Object.entries(meta.info || {}).filter(([k, v]) => typeof v === "string" && v.trim() && !/^PDFFormatVersion$/.test(k));
+    if (znakov === 0) spravy.push(`Uložené PDF neobsahuje žiadny text, ktorý by sa dal skopírovať alebo vyhľadať (${pdf.numPages} ${pdf.numPages === 1 ? "strana" : "strany"}).`);
+    else { ok = false; spravy.push(`Pozor: uložené PDF obsahuje ${znakov} znakov textu.`); }
+    if (!info.length && !meta.metadata) spravy.push("Uložené PDF nemá metadáta (autor, názov, program).");
+    else { ok = false; spravy.push("Pozor: uložené PDF má metadáta: " + info.map(([k]) => k).join(", ")); }
+    return { ok, spravy };
+  }
+  if (typ === "docx") {
+    const subor = new File([blob], "kontrola.docx");
+    const d = await nacitajDocx(subor);
+    text = d.text;
+    const zostalo = d.skryte.filter((x) => !/identifikátory relácií/.test(x));
+    if (zostalo.length) { ok = false; spravy.push("Pozor: v súbore ostali skryté údaje: " + zostalo.join(", ") + "."); }
+    else spravy.push("Uložený Word nemá autora, komentáre, sledované zmeny ani ďalšie skryté vlastnosti.");
+    const nazvy = Object.keys(d.zip.files);
+    if (nazvy.some((n) => /comments|people\.xml|customXml|embeddings/.test(n))) { ok = false; spravy.push("Pozor: v balíku ostali súbory s komentármi alebo vloženými dátami."); }
+    // surový obsah všetkých XML častí (aj mimo viditeľného textu)
+    let surovy = "";
+    for (const n of nazvy) if (/\.(xml|rels)$/.test(n)) surovy += "\n" + (await d.zip.file(n).async("string"));
+    text += "\n" + surovy.replace(/<[^>]+>/g, " ");
+  } else {
+    text = await blob.text();
+  }
+  const male = text.toLowerCase();
+  const nasla = hodnoty.filter((h) => h.trim().length >= 3 && male.includes(h.trim().toLowerCase()));
+  if (nasla.length) {
+    ok = false;
+    spravy.push("Pozor: v uloženom súbore sa ešte nachádza: " + nasla.slice(0, 5).map((h) => "„" + h + "“").join(", ") + (nasla.length > 5 ? " a ďalšie" : "") + ".");
+  } else if (hodnoty.length) {
+    spravy.push(`Žiadny z ${hodnoty.length} začiernených údajov sa v uloženom súbore už nenachádza (kontrolovaný bol aj skrytý obsah súboru).`);
+  }
+  return { ok, spravy };
 }
