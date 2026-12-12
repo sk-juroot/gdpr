@@ -7,7 +7,7 @@ repo_url = "https://github.com/sk-juroot/gdpr"
 repo_name = "sk-juroot/gdpr"
 edit_uri = "edit/main/docs/"
 copyright = "Obsah: CC BY 4.0 · Kód: MIT · Nejde o právne poradenstvo."
-extra_css = ["stylesheets/extra.css"]
+extra_css = ["stylesheets/palette.css", "stylesheets/extra.css"]
 extra_javascript = ["javascripts/wizard.js"]
 
 nav = [
@@ -29,11 +29,16 @@ nav = [
   ] },
   { "Kontakty a zdroje" = "kontakty.md" },
   { "Ako prispieť" = "prispievanie.md" },
+  { "Prístupnosť" = "pristupnost.md" },
 ]
 
 [project.theme]
 language = "sk"
 custom_dir = "overrides"
+# Klasický vzhľad (inšpirovaný pôvodným Material for MkDocs)
+variant = "classic"
+# Bez Google Fonts – nepresúvame IP adresy návštevníkov tretej strane
+font = false
 features = [
   "content.action.edit",
   "content.footnote.tooltips",
@@ -52,18 +57,24 @@ features = [
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme)"
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/sun-moon"
 toggle.name = "Prepnúť na svetlý režim"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme: light)"
 scheme = "default"
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/sun"
 toggle.name = "Prepnúť na tmavý režim"
 
 [[project.theme.palette]]
 media = "(prefers-color-scheme: dark)"
 scheme = "slate"
+primary = "custom"
+accent = "custom"
 toggle.icon = "lucide/moon"
 toggle.name = "Podľa systému"
 

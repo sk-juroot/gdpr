@@ -4,7 +4,7 @@
 }
 .gw-card {
   border: 1px solid var(--md-default-fg-color--lightest);
-  border-left: 4px solid var(--md-primary-fg-color);
+  border-left: 4px solid var(--gw-info);
   border-radius: 6px;
   padding: 1.2em 1.4em;
   background: var(--md-default-bg-color);
@@ -12,7 +12,7 @@
 }
 .gw-step {
   margin: 0 0 .3em;
-  font-size: .7rem;
+  font-size: .75rem;
   font-weight: 700;
   letter-spacing: .05em;
   text-transform: uppercase;
@@ -63,7 +63,7 @@
   width: 1.1em;
   height: 1.1em;
   flex-shrink: 0;
-  accent-color: var(--md-primary-fg-color);
+  accent-color: var(--md-typeset-a-color);
 }
 .gw-check label { cursor: pointer; }
 .gw-nav {
@@ -89,10 +89,10 @@
 .gw-trail-a { display: block; font-weight: 600; }
 
 /* výsledky */
-.gw-result.gw-ok   { border-left-color: #2e7d32; }
-.gw-result.gw-info { border-left-color: #1565c0; }
-.gw-result.gw-warn { border-left-color: #ef6c00; }
-.gw-result.gw-stop { border-left-color: #c62828; }
+.gw-result.gw-ok   { border-left-color: var(--gw-ok); }
+.gw-result.gw-info { border-left-color: var(--gw-info); }
+.gw-result.gw-warn { border-left-color: var(--gw-warn); }
+.gw-result.gw-stop { border-left-color: var(--gw-stop); }
 .gw-note {
   margin: .8em 0;
   padding: .6em .9em;
@@ -100,9 +100,10 @@
   border-left: 4px solid;
   font-size: .9em;
 }
-.gw-note.gw-warn { border-color: #ef6c00; background: rgba(239,108,0,.08); }
-.gw-note.gw-stop { border-color: #c62828; background: rgba(198,40,40,.08); }
-.gw-note.gw-info { border-color: #1565c0; background: rgba(21,101,192,.08); }
+.gw-note.gw-ok   { border-color: var(--gw-ok);   background: var(--gw-ok-bg); }
+.gw-note.gw-warn { border-color: var(--gw-warn); background: var(--gw-warn-bg); }
+.gw-note.gw-stop { border-color: var(--gw-stop); background: var(--gw-stop-bg); }
+.gw-note.gw-info { border-color: var(--gw-info); background: var(--gw-info-bg); }
 .gw-refs { font-size: .85em; }
 .gw-disclaimer {
   font-size: .8em;
@@ -113,8 +114,8 @@
 
 /* Pruh s upozornením na vývojovú verziu */
 .md-banner {
-  background-color: #b71c1c;
-  color: #fff;
+  background-color: var(--gdpr-banner-bg);
+  color: var(--gdpr-banner-fg);
 }
 .md-banner__inner {
   font-size: .75rem;
