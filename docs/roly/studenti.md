@@ -1,5 +1,8 @@
 # Odporúčania pre študentov
 
+!!! tip "Podrobný postup"
+    Kompletný postup a kontrolný zoznam pred odovzdaním nájdete na karte [Záverečné práce](../situacie/zaverecna-praca.md).
+
 ## Záverečná práca s dotazníkom alebo rozhovormi
 
 - **Prekonzultujte zber údajov so školiteľom** ešte pred jeho začatím. Ak ide o citlivé témy (zdravie, etnicita, sexualita, deti), zistite, či je potrebné stanovisko etickej komisie fakulty.

@@ -22,6 +22,10 @@ nav = [
     { "Vyučujúci" = "roly/vyucujuci.md" },
     { "Výskumníci" = "roly/vyskumnici.md" },
   ] },
+  { "Podľa situácie" = [
+    "situacie/index.md",
+    { "Záverečná práca" = "situacie/zaverecna-praca.md" },
+  ] },
   { "Sprievodcovia" = [
     "sprievodcovia/index.md",
     { "Potrebujem súhlas?" = "sprievodcovia/suhlas.md" },
