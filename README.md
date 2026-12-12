@@ -65,6 +65,14 @@ Roly sú štyri a ich názvy sa nemenia: *Som študent/ka*, *Učím*, *Robím v�
 
 Rozhodovacie stromy sú v `docs/javascripts/wizard.js` (objekt `WIZARDS`, uzly `question`, `checklist`, `result`) a na stránku sa vkladajú cez `<div class="gdpr-wizard" data-wizard="suhlas"></div>`. Generátor informácie pre účastníkov je v `docs/javascripts/generator.js`.
 
+### Nástroj na začiernenie údajov
+
+Nástroj je v `docs/anonymizator/` (`detekcia.mjs` vzory a slovník, `mena.mjs` krstné mená, `formaty.mjs` Word/PDF/text, `model.mjs` jazykový model, `app.mjs` rozhranie) a na stránku sa vkladá cez `<div class="gdpr-anonymizator"></div>`. Knižnice PDF.js, JSZip a Tokenizers.js sú v `docs/anonymizator/lib/`, nič sa nenačítava z iných serverov.
+
+Voliteľný jazykový model (SlovakBERT NER, ~130 MB) a ONNX Runtime Web nie sú v repozitári. Pri nasadení ich pripraví `skripty/priprav-model.sh` (prevod do ONNX a 8‑bitová kompresia cez `skripty/model_onnx.py`, nástroje v `skripty/requirements-model.txt`). Bez neho funguje základ bez modelu a tlačidlo modelu sa nezobrazí.
+
+Po zostavení `skripty/csp.py site` doplní do všetkých stránok bezpečnostnú politiku obsahu, ktorá zakazuje načítať alebo odoslať čokoľvek mimo adresy webu.
+
 ## Licencia
 
 - Obsah manuálu: [CC BY 4.0](LICENSE-CONTENT.md)
