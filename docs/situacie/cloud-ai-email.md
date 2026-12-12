@@ -15,9 +15,12 @@ Ukladáte, zdieľate alebo spracúvate údaje o ľuďoch v online službách: ú
 
 - **Do AI nástrojov nevkladajte osobné ani citlivé údaje.** Výslovne to uvádza Manuál pre využívanie UI (VP UK č. 12/2024, príloha č. 2, bod 9).
 - **ChatGPT EDU v licencii UK nie je určený na osobné údaje.** Podľa interných pokynov UK doň nepatria interné dokumenty, exporty z AIS2, SAP či iných systémov UK, zoznamy študentov alebo zamestnancov, práce či dotazníky s identifikovateľnými osobami, komunikácia, fotografie ani videá. Výstup AI nesmie byť podkladom rozhodnutia o konkrétnom človeku.
+- **Microsoft Copilot s univerzitným účtom** odporúča CIT ako bezpečnejšiu voľbu. Prihláste sa pracovným kontom UK (cez Microsoft 365 alebo copilot.microsoft.com). V tejto verzii sa vaše vstupy ani súbory z OneDrive a SharePointu nepoužívajú na trénovanie modelov. Bez prihlásenia alebo so súkromným účtom tieto záruky neplatia. Ani Copilot s účtom UK však nie je dôvod vkladať doň osobné údaje: pravidlo z bodu 9 platí aj tu.
+- **Nástroje, ktoré CIT neodporúča**: DeepSeek (údaje sa ukladajú na serveroch v Číne a zbiera ich vo veľkom rozsahu), Character.AI a akékoľvek AI nástroje bez zrozumiteľných podmienok ochrany údajov. Vyhýbajte sa aj AI doplnkom do prehliadača a podvodným „AI aplikáciám“ mimo oficiálnych stránok.
+- **Bezplatné verzie** ChatGPT, Gemini a podobných nástrojov môžu vaše vstupy použiť na vývoj modelov. Ak ich používate, vypnite históriu konverzácií a nevkladajte nič interné.
 - **Čo do AI vložiť môžete:** vlastné údaje, verejné informácie, anonymizované alebo syntetické (vymyslené) údaje.
 - **Použitie AI v študijných a vedeckých prácach** označte citovaním (VP UK č. 2/2024 a čl. 13 ods. 4 VP UK č. 21/2026).
-- Licencia UK ani to, že nástroj používa celá katedra, ešte neznamená, že je schválený na osobné údaje. Zoznam schválených AI nástrojov UK verejne nemá; pri pochybnosti sa obráťte na zodpovednú osobu.
+- Licencia UK ani to, že nástroj používa celá katedra, ešte neznamená, že je schválený na osobné údaje. Zoznam AI nástrojov schválených na osobné údaje UK verejne nemá. Pri pochybnosti o bezpečnosti nástroja sa obráťte na CePIT, pri osobných údajoch na zodpovednú osobu.
 
 ## Cloud a online služby
 
@@ -46,4 +49,5 @@ Ukladáte, zdieľate alebo spracúvate údaje o ľuďoch v online službách: ú
 - Čl. 28, 32 a 44 až 49 GDPR.
 - VP UK č. 2/2024 a VP UK č. 12/2024 (príloha č. 2, bod 9).
 - Príkaz rektora UK č. 4/2024, VP UK č. 2/2011 (čl. 22, 23, 27), VP UK č. 41/2023.
+- Vzdelávacie materiály CIT „AI bezpečne a s rozumom“ (2026, dostupné po prihlásení).
 - Interné pokyny UK pre používateľov ChatGPT EDU (2026), k bezpečnému používaniu e‑mailu, IT vybavenia a k preverovaniu sprostredkovateľov (2024), dostupné po prihlásení.

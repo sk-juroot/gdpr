@@ -23,7 +23,7 @@ Ak ste aspoň raz odpovedali **áno**, zbierate osobné údaje, aj keď dotazní
     - **informovaný súhlas s účasťou vo výskume** je etická požiadavka (dobrovoľnosť, možnosť odstúpiť),
     - **súhlas so spracúvaním osobných údajov** podľa čl. 6 ods. 1 písm. a) a čl. 7 GDPR treba len vtedy, ak je súhlas zvoleným právnym základom; pri výskume UK sa spravidla opiera o verejný záujem (pozri [Právne základy](../zaklady/pravne-zaklady.md)),
     - **informácia pre dotknutú osobu** podľa čl. 13 a 14 GDPR je povinná vždy.
-4. **Použite vzor svojej fakulty**, ak ho má (napríklad PriF, FSEV, FM, FiF má kontrolný zoznam pre informovaný súhlas). Pozri [Kontakty a zdroje](../kontakty.md#eticke-komisie-fakult). Celouniverzitný vzor UK verejne nie je.
+4. **Použite vzor svojej fakulty**, ak ho má (napríklad PriF, FSEV, FM, FiF má kontrolný zoznam pre informovaný súhlas). Pozri [Kontakty a zdroje](../kontakty.md#eticke-komisie-fakult). Celouniverzitný vzor UK verejne nie je; pomôže [vzor informácie pre účastníkov](../prilohy/informacia-pre-respondentov.md) a [kontrolný zoznam pred zberom dát](../prilohy/kontrolny-zoznam-zber.md).
 5. **Pri citlivých témach a zraniteľných skupinách** si overte etické posúdenie a [potrebu DPIA](../sprievodcovia/dpia.md). Pri maloletých potrebujete aj súhlas zákonného zástupcu s účasťou.
 6. **Nahrávky rozhovorov** ukladajte na univerzitné úložisko, čo najskôr ich prepíšte s pseudonymami (R01, R02…) a nahrávku po kontrole prepisu vymažte, ak ju už nepotrebujete.
 7. **Prepis ručne alebo nástrojom UK.** Externé prepisovacie a AI služby sú sprostredkovatelia a bez zmluvy s UK sa nesmú použiť na osobné údaje. Pozri [Cloud, AI a e‑mail](cloud-ai-email.md).

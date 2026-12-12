@@ -39,6 +39,12 @@ nav = [
     { "Potrebujem súhlas?" = "sprievodcovia/suhlas.md" },
     { "Potrebujem DPIA?" = "sprievodcovia/dpia.md" },
   ] },
+  { "Prílohy" = [
+    "prilohy/index.md",
+    { "Kontrolný zoznam pred zberom" = "prilohy/kontrolny-zoznam-zber.md" },
+    { "Informácia pre respondentov" = "prilohy/informacia-pre-respondentov.md" },
+    { "Postup pri incidente" = "prilohy/postup-pri-incidente.md" },
+  ] },
   { "Kontakty a zdroje" = "kontakty.md" },
   { "Ako prispieť" = "prispievanie.md" },
   { "Prístupnosť" = "pristupnost.md" },
