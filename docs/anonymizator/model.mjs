@@ -178,7 +178,12 @@ export async function hladaj(text, priebeh) {
     priebeh && priebeh(i / slova.length);
     await new Promise((ok) => setTimeout(ok, 0)); // nechať stránku dýchať
   }
-  for (const n of out) n.text = text.slice(n.start, n.end);
+  for (const n of out) {
+    // bez interpunkcie na okrajoch (napr. „. Jana Kováčová“)
+    while (n.start < n.end && /[^\p{L}\p{N}]/u.test(text[n.start])) n.start++;
+    while (n.end > n.start && /[^\p{L}\p{N}.]/u.test(text[n.end - 1])) n.end--;
+    n.text = text.slice(n.start, n.end);
+  }
   // jednopísmenové a čisto interpunkčné nálezy zahodiť
   return out.filter((n) => /\p{L}{2,}/u.test(n.text));
 }
