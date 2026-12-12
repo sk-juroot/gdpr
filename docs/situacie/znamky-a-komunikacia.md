@@ -73,4 +73,4 @@ Nahrávanie prednášok a seminárov má [vlastnú stránku](nahravanie-vyucby.m
     - § 78 ods. 3 zákona č. 18/2018 Z. z. (zverejnenie údajov zamestnanca).
     - VP UK č. 1/2006, registratúrny plán UK: D IV/4 hodnotenia 10 rokov, D IV/6 písomné práce 3 roky.
     - Príkaz rektora UK č. 4/2024 (zákaz verejných tímov v Teams, zákaz presmerovania e‑mailu), VP UK č. 2/2011 čl. 27.
-    - VP UK č. 12/2024, príloha č. 2, bod 9 (AI).
+    --8<-- "predpisy/vp-12-2024-ai.md"

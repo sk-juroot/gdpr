@@ -3,9 +3,9 @@
 Jednostranový prehľad na vytlačenie. Podrobnosti sú na stránke [Niečo sa pokazilo](../situacie/unik-udajov.md).
 
 !!! danger "Stratili sa údaje, išli zlému adresátovi alebo je účet napadnutý?"
-    **Nahláste to hneď, aj pri podozrení a aj keď ide o maličkosť.**
+    --8<-- "incident-teraz.md"
 
-## 1. Nahláste
+## 1. Komu dať vedieť
 
 | Komu | Kontakt | Kedy |
 |---|---|---|
@@ -26,10 +26,6 @@ Jednostranový prehľad na vytlačenie. Podrobnosti sú na stránke [Niečo sa p
 - zrušte zdieľanie súboru alebo odkazu,
 - požiadajte nesprávneho adresáta o vymazanie,
 - zmeňte heslo a odhláste sa zo všetkých zariadení.
-
-## 4. Nemažte
-
-E‑maily, podozrivé správy a záznamy nechajte. Sú potrebné na posúdenie.
 
 ## Čo urobí univerzita
 

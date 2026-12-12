@@ -3,15 +3,11 @@
 Stratili ste notebook alebo USB kľúč? Poslali ste tabuľku so známkami nesprávnym ľuďom? Klikli ste na podvodný odkaz alebo zdieľali priečinok pre kohokoľvek? **Stáva sa to. Dôležité je ozvať sa hneď**, nie riešiť to potichu.
 
 !!! danger "Teraz hneď"
-    1. **Napíšte na [dpo@uniba.sk](mailto:dpo@uniba.sk) a zároveň na [cit@rec.uniba.sk](mailto:cit@rec.uniba.sk)** (sekretariát CIT 02/9010 9102).
-    2. **Stratené zariadenie alebo napadnutý účet?** Volajte aj **CePIT 02/9010 4444**.
-    3. **Nič nemažte**, ani e‑maily či podozrivé správy.
-
-    Ozvite sa aj pri podozrení a aj pri maličkosti. Či ide o vážny problém, posúdi univerzita, nie vy.
+    --8<-- "incident-teraz.md"
 
 ## Krok za krokom
 
-1. **Nahláste to bez odkladu** zodpovednej osobe (dpo@uniba.sk) a Centru informačných technológií (cit@rec.uniba.sk). Pri strate zariadenia alebo napadnutom účte volajte aj CePIT 02/9010 4444.
+1. **Nahláste to bez odkladu** na kontakty v rámčeku vyššie.
 2. **Opíšte, čo sa stalo**: kedy, aké údaje, koľkých ľudí sa to týka, kto ich mohol vidieť, čo ste už urobili.
 3. **Obmedzte škodu, ak sa dá**: zrušte zdieľanie, požiadajte nesprávneho adresáta o vymazanie, zmeňte heslo.
 4. **Povedzte to nadriadenému alebo vedúcemu práce.**

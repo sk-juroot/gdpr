@@ -76,10 +76,12 @@ Riadky „Pôvodná paleta“ ukazujú, prečo sa niektoré kombinácie nepouž�
 - **Bez externých písiem** – web nenačítava Google Fonts, aby sa IP adresy návštevníkov neposielali tretej strane, a používa systémové písma.
 - **Sprievodcovia** sa dajú ovládať klávesnicou, po každom kroku sa zameranie presunie na novú otázku a výsledok sa oznamuje čítačkám obrazovky (`aria-live`).
 - Téma sa riadi nastavením systému a dá sa prepnúť ikonou v hlavičke.
+- **Kontrolné zoznamy** sa dajú odškrtávať myšou aj klávesnicou a každé políčko má názov podľa textu položky.
+- **Sprievodcovia ukazujú, koľko krokov zostáva** („Krok 2 z 4“), a bez JavaScriptu zobrazia stručné zhrnutie rozhodovania.
 
 ## Ako sme to overili
 
 - Kontrasty vypočítané podľa vzorca relatívnej jasnosti z WCAG 2.2.
-- Automatický test [axe-core](https://github.com/dequelabs/axe-core) (pravidlá WCAG 2.0 – 2.2 A/AA) na všetkých stránkach a v rôznych stavoch sprievodcov, vo svetlej aj tmavej téme: **0 porušení**.
+- Automatický test [axe-core](https://github.com/dequelabs/axe-core) (pravidlá WCAG 2.0 – 2.2 A/AA) na všetkých stránkach a v rôznych stavoch sprievodcov a filtra na úvode. Posledný test (december 2026) našiel jediný typ nálezu: odkaz v bočnej navigácii, ktorý je pri istej polohe posúvania čiastočne zakrytý okrajom panela (kritérium 2.5.8). Chýbajúce popisy zaškrtávacích políčok v kontrolných zoznamoch sú opravené.
 
 Automatické testy nezachytia všetko, preto testovanie s používateľmi pokračuje.

@@ -1,0 +1,1 @@
+- § 9 zákona č. 211/2000 Z. z. o slobodnom prístupe k informáciám.

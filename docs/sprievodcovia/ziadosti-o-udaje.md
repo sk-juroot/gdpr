@@ -76,6 +76,6 @@ Volá rodič, píše exekútor, prišla žiadosť z polície, novinár sa pýta 
 
     - Čl. 6, 12 ods. 3 a čl. 15 až 22 GDPR.
     - § 79 ods. 3 zákona č. 18/2018 Z. z. (mlčanlivosť neplatí voči súdu a orgánom činným v trestnom konaní).
-    - § 9 zákona č. 211/2000 Z. z. o slobodnom prístupe k informáciám.
+    --8<-- "predpisy/infozakon.md"
     - VP UK č. 2/2011, čl. 27 ods. 4 písm. b) (neposkytovať údaje o študentoch a zamestnancoch tretím osobám).
     - [Práva dotknutej osoby na UK](https://uniba.sk/o-univerzite/uradna-vyveska/ochrana-osobnych-udajov/prava-dotknutej-osoby-pri-spracuvani-osobnych-udajov/).

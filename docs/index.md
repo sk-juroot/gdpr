@@ -7,6 +7,9 @@ Vyberte, čo idete robiť, a manuál vám povie, či sa vás pravidlá týkajú 
 
 ## Čo idete robiť?
 
+Krátke odpovede podľa toho, kto ste: [študenti](roly/studenti.md) · [vyučujúci](roly/vyucujuci.md) · [výskumníci](roly/vyskumnici.md) · [administratíva](roly/administrativa.md).
+{ .gdpr-roles-static }
+
 <div class="grid" markdown>
 
 <div markdown>
@@ -68,10 +71,6 @@ Krátki sprievodcovia vám po pár otázkach povedia, ako to je vo vašom prípa
 3. **Držte údaje v univerzitných nástrojoch**, nie na súkromných diskoch a v osobných cloudoch.
 4. **Vopred si určte, kedy údaje zmažete**, a potom to urobte.
 5. **Keď sa niečo pokazí, ozvite sa hneď.** Univerzita má na ohlásenie úradu len 72 hodín.
-
-## Podľa toho, kto ste
-
-[Som študent/ka](roly/studenti.md){ .md-button } [Učím](roly/vyucujuci.md){ .md-button } [Robím výskum](roly/vyskumnici.md){ .md-button } [Pracujem v administratíve](roly/administrativa.md){ .md-button }
 
 !!! warning "Toto nie je právne stanovisko"
     Manuál slúži na orientáciu a vzdelávanie. Pri konkrétnych a sporných situáciách sa obráťte na [zodpovednú osobu UK](kontakty.md) (dpo@uniba.sk) a riaďte sa platnými vnútornými predpismi univerzity. Presné znenie zákonov a predpisov nájdete v časti [Predpisy a zdroje](zaklady/index.md).

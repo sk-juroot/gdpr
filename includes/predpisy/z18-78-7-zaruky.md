@@ -1,0 +1,1 @@
+- § 78 ods. 7 zákona č. 18/2018 Z. z.: pri vedeckom účele primerané záruky, najmä minimalizácia a pseudonymizácia.

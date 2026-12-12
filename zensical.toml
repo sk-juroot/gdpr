@@ -4,11 +4,19 @@ site_name = "GDPR manuál UK"
 site_description = "Odporúčané postupy pri ochrane osobných údajov pre študentov, vyučujúcich a výskumníkov Univerzity Komenského v Bratislave"
 site_url = "https://sk-juroot.github.io/gdpr/"
 copyright = "Obsah: CC BY 4.0 · Kód: MIT · Nejde o právne poradenstvo."
+# Dátum, ku ktorému bol obsah naposledy porovnaný s predpismi (zobrazuje sa pod každou stránkou)
+extra = { overene = "12. 12. 2026", overene_voci = "GDPR, zákonom č. 18/2018 Z. z., zákonom č. 300/2025 Z. z. a predpismi UK" }
 extra_css = ["stylesheets/palette.css", "stylesheets/extra.css"]
-extra_javascript = ["javascripts/wizard.js", "javascripts/generator.js"]
+extra_javascript = ["javascripts/wizard.js", "javascripts/generator.js", "javascripts/uvod.js", "javascripts/zoznamy.js"]
 
 nav = [
-  { "Úvod" = "index.md" },
+  { "Úvod" = [
+    "index.md",
+    { "Som študent/ka" = "roly/studenti.md" },
+    { "Učím" = "roly/vyucujuci.md" },
+    { "Robím výskum" = "roly/vyskumnici.md" },
+    { "Pracujem v administratíve" = "roly/administrativa.md" },
+  ] },
   { "Čo idem robiť" = [
     "situacie/index.md",
     { "Zbieram údaje od ľudí" = [
@@ -37,31 +45,28 @@ nav = [
       { "Spravujem systémy, kamery a vstupy" = "situacie/systemy-a-kamery.md" },
       { "Fotím podujatie alebo posielam newsletter" = "situacie/podujatia.md" },
     ] },
-    { "Podľa toho, kto som" = [
-      { "Som študent/ka" = "roly/studenti.md" },
-      { "Učím" = "roly/vyucujuci.md" },
-      { "Robím výskum" = "roly/vyskumnici.md" },
-      { "Pracujem v administratíve" = "roly/administrativa.md" },
-    ] },
   ] },
   { "Niečo sa pokazilo" = "situacie/unik-udajov.md" },
-  { "Rýchle otázky" = [
+  { "Rýchle otázky a vzory" = [
     "sprievodcovia/index.md",
-    { "Musím od ľudí pýtať súhlas?" = "sprievodcovia/suhlas.md" },
-    { "Je môj projekt rizikový?" = "sprievodcovia/dpia.md" },
-    { "Kto za údaje zodpovedá: ja, alebo univerzita?" = "sprievodcovia/prevadzkovatel.md" },
-    { "Niekto chce údaje o človeku. Smiem ich dať?" = "sprievodcovia/ziadosti-o-udaje.md" },
+    { "Rýchle otázky" = [
+      { "Musím od ľudí pýtať súhlas?" = "sprievodcovia/suhlas.md" },
+      { "Je môj projekt rizikový?" = "sprievodcovia/dpia.md" },
+      { "Kto za údaje zodpovedá: ja, alebo univerzita?" = "sprievodcovia/prevadzkovatel.md" },
+      { "Niekto chce údaje o človeku. Smiem ich dať?" = "sprievodcovia/ziadosti-o-udaje.md" },
+    ] },
+    { "Vzory a pomôcky" = [
+      "prilohy/index.md",
+      { "Informácia pre účastníkov (generátor)" = "prilohy/informacia-pre-respondentov.md" },
+      { "Kontrolný zoznam pred zberom" = "prilohy/kontrolny-zoznam-zber.md" },
+      { "Postup pri incidente na vytlačenie" = "prilohy/postup-pri-incidente.md" },
+      { "Ako dlho uchovávať dokumenty" = "prilohy/lehoty-uchovavania.md" },
+    ] },
   ] },
-  { "Vzory a pomôcky" = [
-    "prilohy/index.md",
-    { "Informácia pre účastníkov (generátor)" = "prilohy/informacia-pre-respondentov.md" },
-    { "Kontrolný zoznam pred zberom" = "prilohy/kontrolny-zoznam-zber.md" },
-    { "Postup pri incidente" = "prilohy/postup-pri-incidente.md" },
-    { "Ako dlho uchovávať dokumenty" = "prilohy/lehoty-uchovavania.md" },
-  ] },
-  { "Komu napísať" = "kontakty.md" },
-  { "Predpisy a zdroje" = [
+  { "Pomoc a predpisy" = [
     "zaklady/index.md",
+    { "Komu napísať" = "kontakty.md" },
+    { "Predpisy UK a zákony" = "zaklady/predpisy.md" },
     { "Slovník pojmov" = "zaklady/pojmy.md" },
     { "Zásady spracúvania" = "zaklady/zasady.md" },
     { "Právne základy" = "zaklady/pravne-zaklady.md" },
@@ -131,3 +136,7 @@ pymdownx.emoji.emoji_index = "zensical.extensions.emoji.twemoji"
 pymdownx.superfences = {}
 pymdownx.tabbed.alternate_style = true
 pymdownx.tasklist.custom_checkbox = true
+# Jeden zdroj opakovaných textov a skratiek (adresár includes/ mimo webu)
+pymdownx.snippets.base_path = ["includes"]
+pymdownx.snippets.auto_append = ["skratky.md"]
+pymdownx.snippets.check_paths = true

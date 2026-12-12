@@ -268,7 +268,7 @@
         r_vyskum: {
           type: "result",
           level: "info",
-          title: "Vo výskume spravidla verejný záujem + etický informovaný súhlas",
+          title: "Súhlas s účasťou áno, súhlas so spracúvaním údajov spravidla nie",
           body:
             "<p><strong>Súhlas so spracúvaním údajov spravidla nepotrebujete.</strong> Výskum je úlohou verejnej vysokej školy vo verejnom záujme a UK ho tak aj uvádza. Súhlas podľa GDPR je možný, ale keď ho človek odvolá, jeho údaje už nesmiete použiť. Ak ho chcete zvoliť, poraďte sa so zodpovednou osobou.</p>" +
             "<p><strong>Súhlas s účasťou vo výskume</strong> však získajte vždy, keď sa výskumu zúčastňujú ľudia. Je to požiadavka výskumnej etiky.</p>" +

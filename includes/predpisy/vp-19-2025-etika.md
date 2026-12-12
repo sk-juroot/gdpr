@@ -1,0 +1,1 @@
+- VP UK č. 19/2025, čl. 4 ods. 9: etické posúdenie výskumu s ľudskými účastníkmi.

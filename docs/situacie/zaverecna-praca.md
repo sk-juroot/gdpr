@@ -9,6 +9,8 @@ Bakalárka, diplomovka, rigorózna, dizertačná alebo habilitačná práca. Ak 
     - **AI v práci označte citovaním** a osobné údaje do nej nevkladajte.
     - **Po obhajobe zmažte**, čo už nepotrebujete.
 
+**Kde práve ste?** [Plánujem](#ked-planujete) · [Zbieram dáta](#ked-zbierate-data) · [Píšem](#ked-pisete) · [Niečo sa nedá zverejniť](#ked-praca-obsahuje-nieco-co-nemozno-zverejnit) · [Mám hotovú prácu](#kontrolny-zoznam-pred-odovzdanim) · [Po obhajobe](#po-obhajobe)
+
 ## Týka sa ma to?
 
 Prejdite si otázky. Ak je aspoň jedna odpoveď **áno**, prejdite postup nižšie s vedúcim práce ešte pred zberom dát.

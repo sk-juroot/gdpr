@@ -8,6 +8,8 @@ Dotazník v MS Forms alebo Google Forms vyzerá nevinne. Často však zbiera via
     - **Na úvod napíšte, kto ste a čo s odpoveďami urobíte.** To platí vždy.
     - **Odpovede nevkladajte do ChatGPT ani inej AI**, ani do univerzitnej verzie.
 
+**Kde práve ste?** [Pripravujem dotazník](#skor-nez-dotaznik-rozoslete) · [Zbieram odpovede](#kym-zbierate-odpovede) · [Vyhodnocujem](#ked-vyhodnocujete)
+
 ## Týka sa ma to? { #je-moj-dotaznik-naozaj-anonymny }
 
 Inak povedané: je môj dotazník naozaj anonymný?
@@ -87,8 +89,8 @@ Inak povedané: je môj dotazník naozaj anonymný?
     **Zoznam predpisov:**
 
     - Čl. 5, 6, 7, 9, 13, 14 a 89 GDPR (záruky pri výskume).
-    - § 78 ods. 7 zákona č. 18/2018 Z. z.: pri vedeckom účele primerané záruky, najmä minimalizácia a pseudonymizácia.
+    --8<-- "predpisy/z18-78-7-zaruky.md"
     - [Tabuľka účelov spracúvania UK](https://uniba.sk/ochrana-osobnych-udajov/), účel Vedecký výskum: verejný záujem, čl. 9 ods. 2 písm. j) GDPR, zber cez MS Forms a Google Forms.
-    - VP UK č. 19/2025, čl. 4 ods. 9: etické posúdenie výskumu s ľudskými účastníkmi.
-    - VP UK č. 12/2024, príloha č. 2, bod 9: do AI nevkladať osobné údaje. Pravidlá UK pre používanie ChatGPT EDU (2026).
+    --8<-- "predpisy/vp-19-2025-etika.md"
+    --8<-- "predpisy/vp-12-2024-ai.md"
     - Metodické usmernenie UK č. 1/2020 (politika ochrany osobných údajov UK): výskumný tím vopred informuje zodpovednú osobu.
