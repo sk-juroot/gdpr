@@ -1,6 +1,6 @@
 # Posielam známky a píšem študentom
 
-Výsledky písomky, hromadný e‑mail skupine, ospravedlnenka s lekárskou správou, archív starých testov. Každodenná agenda vyučujúceho, pri ktorej sa ľahko stane, že niekto uvidí, čo nemal.
+Výsledky písomky, hromadný e‑mail skupine, ospravedlnenka s lekárskou správou, archív starých testov. Každodenná agenda vyučujúceho, pri ktorej sa ľahko stane, že niekto uvidí, čo nemal. Študenti v časti [Krok za krokom](#krok-za-krokom) nájdu, čo môžu od vyučujúcich čakať a čo urobiť, keď niečo nesedí.
 
 !!! abstract "V skratke"
     - **Známky dávajte každému zvlášť** v AIS2 alebo Moodle, nie zoznam s menami.
@@ -19,41 +19,59 @@ Výsledky písomky, hromadný e‑mail skupine, ospravedlnenka s lekárskou spr�
 
 ## Krok za krokom
 
-### Výsledky a známky
+=== "Učím"
 
-1. **Výsledky zverejňujte bez mien**, najlepšie každému zvlášť v AIS2 alebo v Moodle.
-2. **Ak musíte zverejniť zoznam**, použite namiesto mena časť identifikačného čísla.
-3. **Zoznamy študentov nezdieľajte** s ďalšími ľuďmi, ak to nie je nevyhnutné.
+    ### Výsledky a známky { #ak-ucite }
 
-### E‑maily a komunikácia
+    1. **Výsledky zverejňujte bez mien**, najlepšie každému zvlášť v AIS2 alebo v Moodle.
+    2. **Ak musíte zverejniť zoznam**, použite namiesto mena časť identifikačného čísla.
+    3. **Zoznamy študentov nezdieľajte** s ďalšími ľuďmi, ak to nie je nevyhnutné.
 
-4. **Používajte univerzitný e‑mail a nástroje UK**, nie súkromné účty ani komunikátory.
-5. **Hromadné e‑maily posielajte cez skrytú kópiu (BCC)** alebo distribučný zoznam.
-6. **Známky a zoznamy študentov neposielajte na súkromný e‑mail** a univerzitnú poštu si nepresmerovávajte.
+    ### E‑maily a komunikácia
 
-### Ospravedlnenky a zdravie
+    4. **Používajte univerzitný e‑mail a nástroje UK**, nie súkromné účty ani komunikátory.
+    5. **Hromadné e‑maily posielajte cez skrytú kópiu (BCC)** alebo distribučný zoznam.
+    6. **Známky a zoznamy študentov neposielajte na súkromný e‑mail** a univerzitnú poštu si nepresmerovávajte.
 
-7. **Lekárske potvrdenia a údaje o špecifických potrebách** držte len po nevyhnutnú dobu a tak, aby k nim mal prístup len ten, kto musí. Na výučbu stačí vedieť, že ospravedlnenie bolo uznané.
+    ### Ospravedlnenky a zdravie
 
-### Uchovávanie
+    7. **Lekárske potvrdenia a údaje o špecifických potrebách** držte len po nevyhnutnú dobu a tak, aby k nim mal prístup len ten, kto musí. Na výučbu stačí vedieť, že ospravedlnenie bolo uznané.
 
-8. **Písomné práce študentov uchovávajte 3 roky, hodnotenia skúšok 10 rokov.** Tak to určuje registratúrny plán UK. Ďalšie lehoty sú v tabuľke [Ako dlho uchovávať dokumenty](../prilohy/lehoty-uchovavania.md).
+    ### Uchovávanie
+
+    8. **Písomné práce študentov uchovávajte 3 roky, hodnotenia skúšok 10 rokov.** Tak to určuje registratúrny plán UK. Ďalšie lehoty sú v tabuľke [Ako dlho uchovávať dokumenty](../prilohy/lehoty-uchovavania.md).
+
+=== "Som študent/ka"
+
+    ### Čo môžete čakať { #ak-studujete }
+
+    - **Výsledky** dostanete v AIS2 alebo Moodle, prípadne v zozname bez mien, napríklad s časťou identifikačného čísla.
+    - **Hromadné e‑maily** prichádzajú so skrytými adresami alebo cez distribučný zoznam.
+    - **Rodičom ani známym** univerzita o vašom štúdiu nič nepovie, ak na to nemajú vaše písomné splnomocnenie.
+
+    ### Čo urobiť vy
+
+    1. **Ospravedlnenie:** vyučujúcemu stačí vedieť, že absencia je ospravedlnená. Diagnózu mu písať nemusíte. Ak fakulta vyžaduje lekárske potvrdenie, odovzdajte ho podľa jej pokynov.
+    2. **Špecifické potreby:** vyučujúci potrebuje vedieť, aké úpravy máte dostať, nie aká je diagnóza.
+    3. **Vidíte výsledky s menami alebo vám prišla cudzia tabuľka so známkami?** Ďalej ju neposielajte, upozornite vyučujúceho a pri väčšom úniku napíšte na [dpo@uniba.sk](mailto:dpo@uniba.sk). Pozri [Niečo sa pokazilo](unik-udajov.md).
+    4. **Kontakty spolužiakov:** zdieľať ich v skupinovom chate môžete, ak ich spolužiaci sami poskytli na tento účel. Zoznamy študentov z AIS2 ďalej neposielajte.
 
 ## Na čo si dať pozor
 
-- **Do AI nevkladajte práce, mená ani hodnotenia študentov**, ani do ChatGPT EDU v licencii UK. Pozri [Chcem použiť ChatGPT alebo inú AI](ai.md).
-- **Nezakladajte verejné tímy v MS Teams.** Univerzita to zakazuje.
-- **Rodič sa pýta na známky alebo dochádzku?** Bez súhlasu študenta mu nič nepovedzte. Pozri [Niekto chce údaje o človeku. Smiem ich dať?](../sprievodcovia/ziadosti-o-udaje.md).
+- <span class="gdpr-rola" data-rola="vyucujuci">Ak učíte</span> **Do AI nevkladajte práce, mená ani hodnotenia študentov**, ani do ChatGPT EDU v licencii UK. Pozri [Chcem použiť ChatGPT alebo inú AI](ai.md).
+- <span class="gdpr-rola" data-rola="vyucujuci">Ak učíte</span> **Nezakladajte verejné tímy v MS Teams.** Univerzita to zakazuje.
+- <span class="gdpr-rola" data-rola="vyucujuci">Ak učíte</span> **Rodič sa pýta na známky alebo dochádzku?** Bez súhlasu študenta mu nič nepovedzte. Pozri [Niekto chce údaje o človeku. Smiem ich dať?](../sprievodcovia/ziadosti-o-udaje.md).
 - **Tabuľka so známkami poslaná celej skupine** je incident. Ak sa to stane, pozrite [Niečo sa pokazilo](unik-udajov.md).
 
 ## Môj kontakt na webe fakulty
 
-Univerzita môže zverejniť váš titul, meno, priezvisko, pracovné zaradenie, útvar, miesto výkonu práce, pracovný telefón a e‑mail, ak to súvisí s vašou prácou. Súhlas na to nepotrebuje.
+<span class="gdpr-rola" data-rola="vyucujuci">Ak učíte</span> Univerzita môže zverejniť váš titul, meno, priezvisko, pracovné zaradenie, útvar, miesto výkonu práce, pracovný telefón a e‑mail, ak to súvisí s vašou prácou. Súhlas na to nepotrebuje.
 
 ## Keď si neviete rady
 
 | Komu | S čím |
 |---|---|
+| Vyučujúci predmetu (ak študujete) | výsledky, ospravedlnenia, chybne poslaný e‑mail |
 | Študijné oddelenie fakulty | AIS2, ospravedlnenia, uchovávanie dokumentov |
 | CePIT | nastavenie Teams a Moodle |
 | Zodpovedná osoba UK, [dpo@uniba.sk](mailto:dpo@uniba.sk) | nezvyčajné situácie, námietky študentov |

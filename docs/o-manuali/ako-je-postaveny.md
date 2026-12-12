@@ -8,7 +8,7 @@ Prvá verzia manuálu bola usporiadaná tak, ako je usporiadaný zákon: pojmy, 
 
 Nová verzia preto vychádza z toho, **čo človek ide robiť**, a právnu presnosť necháva ako vrstvu pre tých, ktorí ju potrebujú.
 
-## Päť rozhodnutí
+## Šesť rozhodnutí
 
 ### 1. Vstup cez činnosť, nie cez pojem
 
@@ -38,6 +38,16 @@ Postup je rozdelený podľa času: *skôr než začnete*, *počas*, *keď skonč
 
 Rozhodovací sprievodcovia sa volajú podľa otázky používateľa, nie podľa článku GDPR: *Musím od ľudí pýtať súhlas?*, *Je môj projekt rizikový?*, *Kto za údaje zodpovedá: ja, alebo univerzita?* A objavujú sa priamo v krokoch činností, kde sú potrebné, nielen v samostatnej sekcii.
 
+### 6. Rozdiely podľa roly tam, kde platia
+
+Tá istá činnosť má pre rôznych ľudí iný postup. Pri nahrávaní výučby vyučujúci nahráva a informuje, študent je na nahrávke alebo si chce hodinu nahrať sám a smie to len so súhlasom vyučujúceho. Pri dotazníku študent začína u vedúceho práce, výskumník u zodpovednej osoby UK. Manuál preto rozlišuje tri úrovne:
+
+1. **Čo platí pre všetkých, sa píše raz a bez označenia.** Bez štítku znamená „platí pre každého“.
+2. **Jednotlivý krok, ktorý platí len pre jednu rolu, má štítok** „Ak študujete“, „Ak učíte“, „Ak robíte výskum“ alebo „Ak pracujete v administratíve“. Čitateľ ho vidí vždy, a keď si rolu zvolil, štítok jeho roly je zvýraznený.
+3. **Keď sa celý postup rozchádza** (iný človek koná, iné kroky), sú verzie v záložkách pomenovaných rolami: *Som študent/ka*, *Učím*, *Robím výskum*, *Pracujem v administratíve*. Zvolená rola sa pamätá, takže na ďalšej stránke sa otvorí jej záložka. Rolu si čitateľ zvolí filtrom na úvode, kliknutím na záložku alebo v sprievodcovi.
+
+*Zdôvodnenie:* rozdiel je viditeľný priamo pri kroku, na ktorý sa vzťahuje (princíp blízkosti), nie v samostatnej sekcii na konci stránky. Záložky skryjú verzie, ktoré čitateľ nepotrebuje, a znížia kognitívnu záťaž bez toho, aby vznikli dve kópie stránky; spoločný text zostáva jeden. Pamätanie roly (personalizácia na strane čitateľa, nie profil) odstraňuje opakované rozhodovanie. Názvy rolí sú všade rovnaké, aby ich čitateľ spoznal podľa slov (konzistentnosť, informačná stopa). Skrývanie má aj riziko: čitateľ nemusí vedieť, že iná rola má iný postup. Preto záložky zostávajú viditeľné, štítky sa nikdy neskrývajú a stránky rolí uvádzajú, *kde to máte inak*.
+
 ## Mapa obsahu
 
 | Sekcia | Čo v nej je | Pre koho |
@@ -48,7 +58,7 @@ Rozhodovací sprievodcovia sa volajú podľa otázky používateľa, nie podľa 
 | **Rýchle otázky a vzory** | Interaktívni sprievodcovia, generátor, kontrolné zoznamy, lehoty | Kto má konkrétnu pochybnosť alebo už vie, čo potrebuje |
 | **Pomoc a predpisy** | Kontakty, predpisy UK a zákony, pojmy, zásady, právne základy, o manuáli | Kto hľadá kontakt alebo presné znenie |
 
-Roly nie sú samostatnou vetvou navigácie. Na úvode fungujú ako filter, ktorý zúži zoznam činností, a stránky rolí pridávajú krátke odpovede na bežné otázky. Obsah sa tak neopakuje na viacerých miestach a čitateľ si nemusí vyberať medzi rovnocennými cestami k tej istej stránke.
+Roly nie sú samostatnou vetvou navigácie. Na úvode fungujú ako filter, ktorý zúži zoznam činností a zapamätá si rolu pre záložky na ďalších stránkach. Stránky rolí pridávajú krátke odpovede na bežné otázky a zoznam miest, kde má rola iný postup. Obsah sa tak neopakuje na viacerých miestach a čitateľ si nemusí vyberať medzi rovnocennými cestami k tej istej stránke.
 
 Administratívni zamestnanci (študijné a personálne oddelenia, učtárne, podateľne, IT, vrátnice) sú sekundárni adresáti. Majú skupinu činností *Vybavujem agendu* a stránku *Pracujem v administratíve*. Stránky, ktoré slúžia obom skupinám, sú zaradené tam, kde ich nájdu aj študenti a učitelia: sprievodca *Niekto chce údaje o človeku* medzi rýchlymi otázkami a tabuľka lehôt uchovávania medzi vzormi.
 
@@ -56,7 +66,8 @@ Administratívni zamestnanci (študijné a personálne oddelenia, učtárne, pod
 
 - **Jeden zdroj pre opakované texty.** Postup „Teraz hneď“ pri incidente, často citované predpisy a vysvetlenia skratiek (DPIA, AIS2, CePIT…) sú uložené raz a vkladajú sa do stránok automaticky. Pri zmene predpisu sa opravujú na jednom mieste.
 - **Dátum porovnania s predpismi** je pod každou stránkou. Hovorí, ku ktorému dňu bol obsah porovnaný so znením predpisov, nie že ho odborne posúdila zodpovedná osoba UK.
-- **Jednotné pomenovania.** Každá stránka a každý sprievodca má jeden názov, rovnaký v navigácii, na úvode, v odkazoch aj v nadpise.
+- **Jednotné pomenovania.** Každá stránka a každý sprievodca má jeden názov, rovnaký v navigácii, na úvode, v odkazoch aj v nadpise. Rovnako roly: tie isté štyri názvy na úvode, v záložkách, v sprievodcoch aj na stránkach rolí.
+- **Rozdiely podľa roly bez zdvojenia.** Text, ktorý sa podľa roly líši na viacerých stránkach rovnako (napríklad komu dať vedieť pred zberom dát), je uložený raz a vkladá sa.
 
 ## Šablóna stránky činnosti
 
@@ -65,8 +76,21 @@ Administratívni zamestnanci (študijné a personálne oddelenia, učtárne, pod
 3. **Týka sa ma to?**: samokontrola s konkrétnymi otázkami.
 4. **Krok za krokom**: skôr než začnete, počas, keď skončíte.
 5. **Na čo si dať pozor**: čomu sa vyhnúť a prečo.
+
+    V krokoch 2 až 5 platí pravidlo rolí: spoločný text bez označenia, jednotlivý odlišný krok so štítkom roly, celý odlišný postup v záložkách rolí. Prvá záložka je rola, pre ktorú je stránka napísaná predovšetkým.
 6. **Keď si neviete rady**: komu napísať a s čím.
 7. **Predpisy a zdroje k tejto téme**: právny rámec, články, predpisy UK.
+
+## Ako písať rozdiely podľa roly
+
+- **Najprv overte, či rozdiel naozaj existuje.** Rola nie je dôvod na nový text. Rozdiel je vtedy, keď iný človek koná, platí iné pravidlo alebo sa obracia na niekoho iného.
+- **Nič nekopírujte do dvoch záložiek.** Čo platí pre obe roly, patrí nad záložky alebo pod ne.
+- **Záložky len s názvami rolí** (*Som študent/ka*, *Učím*, *Robím výskum*, *Pracujem v administratíve*), presne v tomto znení. Iný názov záložky manuál za prepínač roly nepovažuje.
+- **Do záložiek dávajte len roly, ktorých sa stránka týka.** Ak sa rola v záložkách nenachádza, platí pre ňu spoločný text.
+- **Štítok je celá podmienka, nie dekorácia**: „Ak učíte“, nie „Učiteľ“. Píše sa na začiatok kroku, aby ho čitateľ videl skôr, než krok začne čítať.
+- **V sprievodcoch** sa rola pýta otázkou „Kto ste?“, len keď od nej závisí ďalšia otázka; ak si ju čitateľ už zvolil, otázka sa preskočí. Drobné rozdiely vo výsledku patria do poznámok podmienených rolou.
+- **Na stránke roly** pribudne riadok v časti *Kde to máte inak* s odkazom priamo na príslušnú záložku.
+- **Presnosť:** ak verejné pravidlá UK pre niektorú rolu nič neurčujú, nedomýšľajte ich. Napíšte, na koho sa obrátiť.
 
 ## Jazykové pravidlá
 

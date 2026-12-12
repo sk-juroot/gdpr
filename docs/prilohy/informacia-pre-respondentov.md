@@ -5,7 +5,9 @@ hide:
 
 # Informácia pre účastníkov výskumu
 
-Ľuďom, od ktorých zbierate údaje, musíte vždy povedať, kto ste, načo ich údaje potrebujete, kto ich uvidí a ako dlho ich necháte. Platí to aj vtedy, keď od nich nepotrebujete súhlas. Odpovedzte na pár otázok v štyroch krokoch a text sa vpravo poskladá sám. Miesta, ktoré ešte chýbajú, sú v náhľade zvýraznené. Ak má vaša fakulta alebo etická komisia vlastný vzor, použite ten.
+Ľuďom, od ktorých zbierate údaje, musíte vždy povedať, kto ste, načo ich údaje potrebujete, kto ich uvidí a ako dlho ich necháte. Platí to aj vtedy, keď od nich nepotrebujete súhlas. Odpovedzte na pár otázok v štyroch krokoch a text sa vpravo poskladá sám. Miesta, ktoré ešte chýbajú, sú v náhľade zvýraznené. Ak má vaša fakulta alebo etická komisia vlastný vzor, použite ten. Ak ste si na úvode vybrali *Som študent/ka*, generátor rovno počíta so záverečnou prácou; odpoveď môžete zmeniť.
+
+<span class="gdpr-rola" data-rola="vyucujuci">Ak učíte</span> Pri záverečnej práci nechajte text vyplniť študenta a pred zberom ho skontrolujte.
 
 !!! warning "Pred použitím"
     Výsledok je pomôcka, nie schválený dokument UK. Pri citlivých údajoch, výskume s partnermi alebo prenose mimo EÚ ho prekonzultujte so zodpovednou osobou UK.

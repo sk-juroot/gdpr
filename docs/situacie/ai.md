@@ -20,8 +20,6 @@ Zhrnúť prepis rozhovoru, opraviť text, vyhodnotiť odpovede z dotazníka, pre
 
 Výstup AI nesmie byť podkladom rozhodnutia o konkrétnom človeku, napríklad o známke.
 
-**Nástroje, ktoré z kamery alebo hlasu odhadujú emócie študentov** (napríklad pri online skúške), sú vo vzdelávaní zakázané.
-
 ## Ktorý nástroj
 
 **Microsoft Copilot s univerzitným účtom** odporúča Centrum informačných technológií UK ako bezpečnejšiu voľbu. Prihláste sa pracovným kontom UK cez Microsoft 365 alebo copilot.microsoft.com. Vaše vstupy ani súbory z OneDrive a SharePointu sa v tejto verzii nepoužívajú na trénovanie modelov. Bez prihlásenia alebo so súkromným účtom tieto záruky neplatia. Ani tu však nevkladajte údaje o ľuďoch.
@@ -34,6 +32,30 @@ Výstup AI nesmie byť podkladom rozhodnutia o konkrétnom človeku, napríklad 
 
 !!! note "Licencia nie je povolenie"
     To, že univerzita má na nástroj licenciu alebo ho používa celá katedra, ešte neznamená, že je schválený na osobné údaje. Zoznam AI nástrojov schválených na osobné údaje UK verejne nemá.
+
+## Čo to znamená pre vás
+
+=== "Som študent/ka"
+
+    - <span id="ak-studujete"></span>**Vlastný text, poznámky a zdroje** do AI vložiť môžete. Použitie AI v seminárnej či záverečnej práci označte citovaním a riaďte sa pokynmi vyučujúceho a fakulty.
+    - **Prepisy rozhovorov, odpovede z dotazníka a nahrávky** s ľuďmi, ktorých sa dá spoznať, do AI nevkladajte. Najprv ich anonymizujte.
+    - **Nahrávky z výučby a fotky spolužiakov** do AI nástrojov na prepis či zhrnutie nepatria.
+
+=== "Učím"
+
+    - <span id="ak-ucite"></span>**Práce, mená a hodnotenia študentov** do AI nevkladajte, ani na kontrolu, preklad či návrh hodnotenia. Platí to aj pre ChatGPT EDU v licencii UK a pre služby, ktoré hľadajú text vytvorený pomocou AI, ak s nimi univerzita nemá zmluvu.
+    - **O známke rozhodujete vy.** Výstup AI nesmie byť podkladom rozhodnutia o konkrétnom študentovi.
+    - **Nástroje, ktoré z kamery alebo hlasu odhadujú emócie študentov** (napríklad pri online skúške), sú vo vzdelávaní zakázané.
+
+=== "Robím výskum"
+
+    - <span id="ak-robite-vyskum"></span>**Prepisy, odpovede a nahrávky** s identifikovateľnými ľuďmi do AI nevkladajte, ani na analýzu či prepis, kým nie sú anonymizované.
+    - **AI ako súčasť výskumu** (napríklad automatické kódovanie rozhovorov alebo analýza videí) je nová technológia. Opíšte ju zodpovednej osobe UK pri oznámení výskumu, pozri [Je môj projekt rizikový?](../sprievodcovia/dpia.md)
+
+=== "Pracujem v administratíve"
+
+    - <span id="ak-pracujete-v-administrative"></span>**Exporty z AIS2, SAP či iných systémov UK, zoznamy, spisy a e‑maily** s údajmi o ľuďoch do AI nevkladajte, ani na preformulovanie či zhrnutie.
+    - **Interné dokumenty** do ChatGPT EDU nepatria vôbec. Na texty bez údajov o ľuďoch použite Copilot s univerzitným účtom.
 
 ## Krok za krokom
 

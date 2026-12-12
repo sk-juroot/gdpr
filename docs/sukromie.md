@@ -3,7 +3,7 @@
 Manuál o vás nič nezbiera.
 
 - **Žiadne cookies, analytika ani reklama.** Stránky nenačítavajú nič z iných domén, ani písma.
-- **Svetlý alebo tmavý režim** si prehliadač pamätá v lokálnom úložisku vášho zariadenia. Nikam sa neodosiela a môžete ho kedykoľvek vymazať v nastaveniach prehliadača.
+- **Svetlý alebo tmavý režim a zvolenú rolu** (Som študent/ka, Učím, Robím výskum, Pracujem v administratíve) si prehliadač pamätá v lokálnom úložisku vášho zariadenia, aby vám stránky ukázali najprv pokyny pre vašu rolu. Nikam sa to neodosiela. Rolu zrušíte tlačidlom *Všetko* na úvode, všetko spolu v nastaveniach prehliadača.
 - **Sprievodcovia, kontrolné zoznamy a generátor** bežia len vo vašom prehliadači. Odpovede ani vyplnené texty sa nikam neodosielajú a po zatvorení stránky zmiznú.
 - **Poskytovateľ webhostingu** môže pri každom zobrazení stránky zaznamenať technické údaje (IP adresu, čas, prehliadač) v serverových záznamoch, ako to robí každý webový server. Manuál k nim nemá prístup a nepoužíva ich.
 

@@ -1,6 +1,6 @@
 # Čo idem robiť
 
-Vyberte, čo práve riešite. Každá stránka vám najprv povie, či sa vás to týka, potom čo urobiť krok za krokom a nakoniec, na koho sa obrátiť. Paragrafy sú vždy až na konci, v časti *Predpisy a zdroje k tejto téme* na konci stránky.
+Vyberte, čo práve riešite. Každá stránka vám najprv povie, či sa vás to týka, potom čo urobiť krok za krokom a nakoniec, na koho sa obrátiť. Kde sa postup líši podľa toho, či študujete, učíte, robíte výskum alebo pracujete v administratíve, vyberiete si svoju rolu v záložkách a manuál si ju zapamätá. Paragrafy sú vždy až na konci, v časti *Predpisy a zdroje k tejto téme* na konci stránky.
 
 !!! danger "Niečo sa pokazilo?"
     Stratené zariadenie, zlý adresát, podvodný odkaz: [čo urobiť hneď](unik-udajov.md).
@@ -35,7 +35,7 @@ Vyberte, čo práve riešite. Každá stránka vám najprv povie, či sa vás to
 
 </div>
 
-## Učím
+## Na výučbe
 
 <div class="grid cards" markdown>
 
@@ -49,7 +49,7 @@ Vyberte, čo práve riešite. Každá stránka vám najprv povie, či sa vás to
 
     ---
 
-    Kedy smiete nahrávať, čo povedať študentom, text na prvý slajd.
+    Kedy smie nahrávať vyučujúci a kedy študent, text na prvý slajd.
 
 </div>
 

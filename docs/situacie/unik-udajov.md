@@ -10,7 +10,7 @@ Stratili ste notebook alebo USB kľúč? Poslali ste tabuľku so známkami nespr
 1. **Nahláste to bez odkladu** na kontakty v rámčeku vyššie.
 2. **Opíšte, čo sa stalo**: kedy, aké údaje, koľkých ľudí sa to týka, kto ich mohol vidieť, čo ste už urobili.
 3. **Obmedzte škodu, ak sa dá**: zrušte zdieľanie, požiadajte nesprávneho adresáta o vymazanie, zmeňte heslo.
-4. **Povedzte to nadriadenému alebo vedúcemu práce.**
+4. **Povedzte to tomu, kto vašu prácu vedie**: zamestnanci nadriadenému, študenti vedúcemu práce alebo vyučujúcemu, v projekte vedúcemu projektu.
 5. **Nič nemažte** (e‑maily, záznamy, podozrivé správy). Môžu byť potrebné na posúdenie.
 
 Na vytlačenie: [postup pri incidente](../prilohy/postup-pri-incidente.md).

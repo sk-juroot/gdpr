@@ -42,9 +42,11 @@ Inak povedané: je môj dotazník naozaj anonymný?
 
 5. **Pozrite sa, či má vaša fakulta vlastný vzor.** Napríklad PriF, FSEV a FM majú vzory, FiF má kontrolný zoznam pre informovaný súhlas. Fakultný vzor má prednosť. Zoznam je v časti [Komu napísať](../kontakty.md#eticke-komisie-fakult).
 
-6. **Pri citlivých témach a zraniteľných ľuďoch spomaľte.** Ak sa pýtate na zdravie, vieru, politiku, sexualitu či etnicitu, alebo odpovedajú deti, pacienti či vaši žiaci, spýtajte sa etickej komisie fakulty a overte, či [nejde o rizikový projekt](../sprievodcovia/dpia.md). Pri deťoch potrebujete aj súhlas zákonného zástupcu s účasťou.
+6. **Pri citlivých témach a zraniteľných ľuďoch spomaľte.** Ak sa pýtate na zdravie, vieru, politiku, sexualitu či etnicitu, alebo odpovedajú deti, pacienti či ľudia, ktorí od vás závisia (vaši študenti, žiaci, podriadení), spýtajte sa etickej komisie fakulty a overte, či [nejde o rizikový projekt](../sprievodcovia/dpia.md). Pri deťoch potrebujete aj súhlas zákonného zástupcu s účasťou.
 
-7. **Robíte výskum v projekte alebo tíme?** Pred začatím o ňom napíšte na [dpo@uniba.sk](mailto:dpo@uniba.sk). Pomôže [kontrolný zoznam pred zberom](../prilohy/kontrolny-zoznam-zber.md).
+7. <span id="komu-dat-vediet-vopred"></span>**Dajte vedieť, komu treba.** Komu, to závisí od toho, kto ste:
+
+    --8<-- "roly/komu-dat-vediet-vopred.md"
 
 ### Kým zbierate odpovede
 
@@ -67,7 +69,7 @@ Inak povedané: je môj dotazník naozaj anonymný?
 
 | Komu | S čím |
 |---|---|
-| Vedúci práce, školiteľ, vedúci projektu | ktoré otázky dotazník potrebuje a ktoré nie |
+| Vedúci práce alebo školiteľ (ak študujete), vedúci projektu (ak robíte výskum) | ktoré otázky dotazník potrebuje a ktoré nie |
 | Etická komisia fakulty | citlivé témy, deti, závislé osoby |
 | Zodpovedná osoba UK, [dpo@uniba.sk](mailto:dpo@uniba.sk) | výber nástroja, citlivé údaje, právny dôvod, nejasnosti |
 

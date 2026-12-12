@@ -14,7 +14,7 @@ Krátki sprievodcovia vám po pár otázkach povedia, ako to je vo vašom prípa
 
     ---
 
-    Prednášky, semináre, online hodiny. S textom na prvý slajd.
+    Pre vyučujúcich aj študentov. S textom na prvý slajd.
 
 -   :material-shield-search: **[Je môj projekt rizikový?](dpia.md)**
 

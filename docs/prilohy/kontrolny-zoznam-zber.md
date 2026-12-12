@@ -1,6 +1,6 @@
 # Kontrolný zoznam pred zberom dát
 
-Prejdite si ho so školiteľom alebo vedúcim projektu ešte pred oslovením prvého respondenta. Odškrtnutia sa nikam neukladajú.
+Prejdite si ho s vedúcim práce, školiteľom alebo vedúcim projektu ešte pred oslovením prvého respondenta. Položky so štítkom platia len pre danú rolu, ostatné pre všetkých. Odškrtnutia sa nikam neukladajú.
 
 ## Rozsah a účel
 
@@ -12,7 +12,9 @@ Prejdite si ho so školiteľom alebo vedúcim projektu ešte pred oslovením prv
 ## Povolenia a posúdenia
 
 - [ ] Viem, či moja fakulta vyžaduje etické posúdenie, a ak áno, mám ho.
-- [ ] Výskumný projekt s osobnými údajmi je oznámený zodpovednej osobe UK (pri projektoch a výskumných tímoch).
+- [ ] <span class="gdpr-rola" data-rola="studenti">Ak študujete</span> Plán zberu dát mám odsúhlasený s vedúcim práce.
+- [ ] <span class="gdpr-rola" data-rola="vyskumnici">Ak robíte výskum</span> Výskum s osobnými údajmi je vopred oznámený zodpovednej osobe UK.
+- [ ] <span class="gdpr-rola" data-rola="vyucujuci">Ak učíte</span> Ak sa pýtam vlastných študentov, účasť nemá vplyv na hodnotenie a nevidím, kto čo odpovedal.
 - [ ] Viem, či treba DPIA ([sprievodca](../sprievodcovia/dpia.md)), a ak áno, je ukončená.
 - [ ] Ak zbieram údaje v inej organizácii (škola, nemocnica, firma), mám jej súhlas.
 
@@ -34,5 +36,5 @@ Prejdite si ho so školiteľom alebo vedúcim projektu ešte pred oslovením prv
 ## Po zbere
 
 - [ ] Viem, kedy vymažem nahrávky a kľúč pseudonymov.
-- [ ] Viem, čo sa stane s dátami po obhajobe alebo konci projektu.
+- [ ] Viem, čo sa stane s dátami po obhajobe (ak študujete) alebo po konci projektu (ak robíte výskum).
 - [ ] Viem, komu hlásiť stratu alebo únik údajov ([postup](postup-pri-incidente.md)).

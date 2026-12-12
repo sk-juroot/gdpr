@@ -56,6 +56,9 @@ Požiadavky: bežný text aspoň **4,5 : 1** (kritérium 1.4.3), ovládacie prvk
 | Tmavá | Tlačidlo pri prejdení (tmavý na červenej) | `#242424` | `#F09A9A` | 7.24:1 | 4.5:1 (text 1.4.3) | ✅ AA aj AAA |
 | Tmavá | Rámik zamerania (focus) voči pozadiu | `#8DB4F0` | `#242424` | 7.33:1 | 3:1 (UI 1.4.11) | ✅ AA |
 | Tmavá | Okraj karty pri prejdení | `#8F99A6` | `#242424` | 5.38:1 | 3:1 (UI 1.4.11) | ✅ AA |
+| Svetlá | Štítok roly (obrys) | `#173F73` | `#FFFFFF` | 10.53:1 | 4.5:1 (text 1.4.3) | ✅ AA aj AAA |
+| Svetlá aj tmavá | Štítok zvolenej roly (biely na modrej) | `#FFFFFF` | `#173F73` | 10.53:1 | 4.5:1 (text 1.4.3) | ✅ AA aj AAA |
+| Tmavá | Štítok roly (obrys) | `#8DB4F0` | `#242424` | 7.33:1 | 4.5:1 (text 1.4.3) | ✅ AA aj AAA |
 | Tmavá | Sprievodca – výsledok OK | `#7BC47F` | `#242424` | 7.42:1 | 3:1 (UI 1.4.11) | ✅ AA |
 | Tmavá | Sprievodca – výsledok Pozor | `#E0A050` | `#242424` | 6.88:1 | 3:1 (UI 1.4.11) | ✅ AA |
 | Tmavá | Sprievodca – výsledok Dôležité | `#F09A9A` | `#242424` | 7.24:1 | 3:1 (UI 1.4.11) | ✅ AA |
@@ -76,6 +79,7 @@ Riadky „Pôvodná paleta“ ukazujú, prečo sa niektoré kombinácie nepouž�
 - **Bez externých písiem** – web nenačítava Google Fonts, aby sa IP adresy návštevníkov neposielali tretej strane, a používa systémové písma.
 - **Sprievodcovia** sa dajú ovládať klávesnicou, po každom kroku sa zameranie presunie na novú otázku a výsledok sa oznamuje čítačkám obrazovky (`aria-live`).
 - Téma sa riadi nastavením systému a dá sa prepnúť ikonou v hlavičke.
+- **Rozdiely podľa roly** nie sú vyjadrené len farbou: štítok pri kroku je text („Ak učíte“) a záložky rolí sú bežné prepínače, ktoré sa dajú ovládať klávesnicou. Zvolená rola sa na ďalších stránkach otvorí sama, ostatné záložky zostávajú jedným kliknutím dostupné.
 - **Kontrolné zoznamy** sa dajú odškrtávať myšou aj klávesnicou a každé políčko má názov podľa textu položky.
 - **Sprievodcovia ukazujú, koľko krokov zostáva** („Krok 2 z 4“), a bez JavaScriptu zobrazia stručné zhrnutie rozhodovania.
 
