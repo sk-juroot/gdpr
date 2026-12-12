@@ -16,6 +16,8 @@ Je to bezpečnostný incident, pri ktorom dôjde k strate, zničeniu, zmene aleb
 4. **Informujte nadriadeného alebo vedúceho práce.**
 5. **Nič nemažte** (e‑maily, logy, podozrivé správy). Môžu byť potrebné na posúdenie.
 
+Na vytlačenie: [postup pri incidente](../prilohy/postup-pri-incidente.md).
+
 ## Čo sa deje potom
 
 - Zodpovedná osoba incident posúdi a zdokumentuje (čl. 33 ods. 5 GDPR).
