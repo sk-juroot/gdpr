@@ -159,16 +159,40 @@ export function spusti(root, zaklad) {
   const card = el("div", { class: "gg-card ga-card" });
   const live = el("div", { class: "ga-sr", role: "status", "aria-live": "polite" });
   // Prepínač: editor v stránke alebo roztiahnutý na celé okno
-  const maxTlacidlo = el("button", { type: "button", class: "md-button ga-max-tlacidlo", "aria-pressed": "false" });
+  const SVG = "http://www.w3.org/2000/svg";
+  function ikona(d) {
+    const svg = document.createElementNS(SVG, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("aria-hidden", "true"); svg.setAttribute("class", "ga-ikona");
+    const path = document.createElementNS(SVG, "path");
+    path.setAttribute("d", d);
+    svg.append(path);
+    return svg;
+  }
+  const IKONA_ZVACSI = "M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5";
+  const IKONA_ZMENSI = "M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5";
+  const maxTlacidlo = el("button", { type: "button", class: "ga-max-tlacidlo", "aria-pressed": "false" });
+  const nazovSuboru = el("span", { class: "ga-lista-subor" });
   const lista = el("div", { class: "ga-lista" },
-    el("p", { class: "ga-lista-pozn" }, "Toto nie sú oficiálne stránky Univerzity Komenského."), maxTlacidlo);
+    el("div", { class: "ga-lista-titul" },
+      el("span", { class: "ga-lista-nazov" }, "Začiernenie údajov"), nazovSuboru,
+      el("span", { class: "ga-lista-pozn" }, "Toto nie sú oficiálne stránky Univerzity Komenského.")),
+    maxTlacidlo);
+  let rozlozenie = null; // krok si môže presunúť časti podľa režimu
+  function popisTlacidla(zap) {
+    maxTlacidlo.textContent = "";
+    maxTlacidlo.append(ikona(zap ? IKONA_ZMENSI : IKONA_ZVACSI), el("span", null, zap ? "Zmenšiť do stránky" : "Celé okno"));
+    maxTlacidlo.title = zap ? "Vrátiť editor do stránky (Esc)" : "Roztiahnuť editor na celú plochu okna";
+    maxTlacidlo.setAttribute("aria-label", zap ? "Zmenšiť editor späť do stránky" : "Zväčšiť editor na celé okno");
+  }
   function nastavMax(zap) {
     root.classList.toggle("ga-max", zap);
     maxTlacidlo.setAttribute("aria-pressed", String(zap));
-    maxTlacidlo.textContent = zap ? "Zmenšiť späť do stránky" : "Zväčšiť editor na celé okno";
-    maxTlacidlo.title = zap ? "Vrátiť editor do stránky (Esc)" : "Roztiahnuť editor na celú plochu okna";
+    popisTlacidla(zap);
+    // v zväčšenom režime sú kroky v hornej lište
+    if (zap) lista.insertBefore(stepsOl, maxTlacidlo); else root.insertBefore(stepsOl, card);
     if (zap) root.setAttribute("role", "region"); else root.removeAttribute("role");
     root.setAttribute("aria-label", "Nástroj na začiernenie údajov");
+    if (rozlozenie) rozlozenie(zap);
     window.dispatchEvent(new Event("resize"));
     if (!zap) root.scrollIntoView({ block: "start" });
     oznam(zap ? "Editor je zväčšený na celé okno. Klávesom Esc ho vrátite späť." : "Editor je späť v stránke.");
@@ -183,8 +207,7 @@ export function spusti(root, zaklad) {
   root.append(lista, stepsOl, card, live);
 
   function oznam(t) { live.textContent = ""; setTimeout(() => { live.textContent = t; }, 50); }
-  maxTlacidlo.textContent = "Zväčšiť editor na celé okno";
-  maxTlacidlo.title = "Roztiahnuť editor na celú plochu okna";
+  popisTlacidla(false);
 
   function vykresliKroky() {
     stepsOl.textContent = "";
@@ -198,6 +221,8 @@ export function spusti(root, zaklad) {
 
   function chod(k, fokus = true) {
     s.krok = k;
+    rozlozenie = null;
+    nazovSuboru.textContent = s.subor ? s.subor.name : s.vlozenyText ? "vložený text" : "";
     vykresliKroky();
     card.textContent = "";
     [vstup, kontrola, hotovo][k]();
@@ -537,15 +562,22 @@ export function spusti(root, zaklad) {
     const dalej = el("button", { type: "button", class: "md-button md-button--primary" }, "Pokračovať na uloženie");
     dalej.addEventListener("click", () => { document.removeEventListener("selectionchange", sledujVyber); chod(2); });
 
-    card.append(...[h, zhrnutie, skryte, ...varovania, modelBox, panelZaznamu(false)].filter(Boolean),
-      el("div", { class: "ga-mriezka" },
-        el("div", { class: "ga-bok" }, nastroje, el("h3", { class: "ga-nadpis-zoznamu" }, "Nájdené údaje"),
-          el("p", { class: "gg-hint" }, "Zrušte začiarknutie pri tom, čo osobný údaj nie je: platí pre všetky výskyty. Jednotlivý výskyt prepnete kliknutím v náhľade."), zoznam),
-        el("div", { class: "ga-hlavny" },
+    const info = el("div", { class: "ga-info" }, ...[h, zhrnutie, skryte, ...varovania, modelBox, panelZaznamu(false)].filter(Boolean));
+    const bok = el("div", { class: "ga-bok" },
+      el("section", { class: "ga-bok-sekcia ga-bok-nastroje", "aria-label": "Nástroje na začiernenie" }, nastroje),
+      el("section", { class: "ga-bok-sekcia", "aria-labelledby": "ga-nadpis-zoznamu" },
+        el("h3", { class: "ga-nadpis-zoznamu", id: "ga-nadpis-zoznamu" }, "Nájdené údaje"),
+        el("p", { class: "gg-hint" }, "Zrušte začiarknutie pri tom, čo osobný údaj nie je: platí pre všetky výskyty. Jednotlivý výskyt prepnete kliknutím v náhľade."), zoznam));
+    const mriezka = el("div", { class: "ga-mriezka" }, bok,
+      el("div", { class: "ga-hlavny" },
+        el("div", { class: "ga-nahlad-hlava" },
           el("p", { class: "gg-preview-label", id: uid("nahlad") }, "Náhľad dokumentu"),
-          el("p", { class: "gg-hint ga-legenda" }, el("span", { class: "ga-n ga-zap" }, "takto"), " sa začierni, ", el("span", { class: "ga-n" }, "takto"), " ostane. Kliknutím na označenie prepnete len tento jeden výskyt."),
-          nahladWrap)),
-      el("div", { class: "gg-nav" }, spat, dalej));
+          el("p", { class: "gg-hint ga-legenda" }, el("span", { class: "ga-n ga-zap" }, "takto"), " sa začierni, ", el("span", { class: "ga-n" }, "takto"), " ostane. Kliknutím na označenie prepnete len tento výskyt.")),
+        nahladWrap));
+    card.append(info, mriezka, el("div", { class: "gg-nav" }, spat, dalej));
+    // v zväčšenom režime ide zhrnutie a upozornenia do bočného panela
+    rozlozenie = (max) => { if (max) bok.prepend(info); else card.insertBefore(info, mriezka); };
+    rozlozenie(root.classList.contains("ga-max"));
   }
 
   function nahladText(wrap, prepni) {

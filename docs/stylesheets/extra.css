@@ -474,24 +474,105 @@ body[data-gdpr-rola="administrativa"] .md-typeset .gdpr-rola[data-rola="administ
 .ga-zaznam-chyba .ga-zaznam-ikona { color: var(--gw-stop); }
 .ga-zaznam-cas { margin-left: auto; padding-left: .8em; color: var(--md-default-fg-color--light); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-/* Anonymizátor: prepínač veľkosti editora */
+/* Anonymizátor: lišta a režim „celé okno“ */
 .ga-lista { display: flex; justify-content: flex-end; align-items: center; gap: 1em; margin: 0 0 .6em; }
-.md-typeset .ga-lista-pozn { display: none; margin: 0 auto 0 0; font-size: .75em; font-weight: 700; color: var(--md-default-fg-color--light); }
-.md-typeset .ga-max .ga-lista-pozn { display: block; }
-.md-typeset .ga-lista .md-button { margin: 0; cursor: pointer; padding: .4em 1em; font-size: .8em; }
+.ga-lista-titul { display: none; }
+.md-typeset button.ga-max-tlacidlo {
+  display: inline-flex; align-items: center; gap: .45em; min-height: 2.2em; padding: .3em .8em;
+  font: inherit; font-size: .75em; font-weight: 700; color: var(--md-typeset-a-color);
+  background: var(--md-default-bg-color); border: 1px solid var(--md-default-fg-color--lighter); border-radius: 4px; cursor: pointer;
+}
+.md-typeset button.ga-max-tlacidlo:hover { border-color: var(--md-typeset-a-color); background: var(--md-default-fg-color--lightest); }
+.md-typeset button.ga-max-tlacidlo:focus-visible { outline: 3px solid var(--md-typeset-a-color); outline-offset: 2px; }
+.ga-ikona { width: 1.15em; height: 1.15em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+.ga-nahlad-hlava { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2em 1em; }
+.md-typeset .ga-nahlad-hlava p { margin-top: 0; }
+.ga-info > :last-child { margin-bottom: 1.2em; }
+
 html:has(.gdpr-anonymizator.ga-max) { overflow: hidden; }
 .gdpr-anonymizator.ga-max {
-  position: fixed; inset: 0; z-index: 100; overflow: auto; margin: 0;
-  background: var(--md-default-bg-color); padding: .8em clamp(.8em, 2vw, 2em) 2em;
+  position: fixed; inset: 0; z-index: 100; margin: 0;
+  display: flex; flex-direction: column; overflow: hidden;
+  background: var(--md-default-bg-color); font-size: .8rem;
 }
+/* horná lišta: názov, kroky, prepínač */
 .gdpr-anonymizator.ga-max .ga-lista {
-  position: sticky; top: 0; z-index: 2; background: var(--md-default-bg-color);
-  margin: -.8em calc(-1 * clamp(.8em, 2vw, 2em)) .6em; padding: .5em clamp(.8em, 2vw, 2em);
+  flex: none; margin: 0; padding: .45em 1em; gap: 1.5em; justify-content: space-between;
+  background: var(--md-default-bg-color); border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .06);
+}
+.ga-max .ga-lista-titul { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.ga-lista-nazov { font-weight: 700; font-size: .95em; color: var(--md-default-fg-color); }
+.ga-lista-subor { font-size: .8em; color: var(--md-default-fg-color--light); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 28em; }
+.ga-lista-pozn { font-size: .7em; color: var(--md-default-fg-color--light); }
+.md-typeset .ga-max .ga-lista ol.gg-steps { margin: 0; flex-wrap: nowrap; font-size: .9em; gap: 1.2em; }
+.md-typeset .ga-max .ga-lista .gg-steps li { white-space: nowrap; }
+/* pracovná plocha */
+.gdpr-anonymizator.ga-max .gg-card {
+  flex: 1; min-height: 0; display: flex; flex-direction: column;
+  border: 0; border-radius: 0; box-shadow: none; padding: 0; background: var(--md-default-fg-color--lightest);
+}
+.gdpr-anonymizator.ga-max .gg-card > * { flex: none; }
+.gdpr-anonymizator.ga-max .gg-nav {
+  margin: 0; padding: .5em 1em; background: var(--md-default-bg-color);
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+}
+.md-typeset .ga-max .gg-nav .md-button { padding: .4em 1.2em; font-size: .95em; }
+/* kroky 1 a 3: obsah uprostred plochy */
+.gdpr-anonymizator.ga-max .gg-card:not(:has(.ga-mriezka)) { overflow: auto; padding: 2em 1em; background: var(--md-default-bg-color); }
+.gdpr-anonymizator.ga-max .gg-card:not(:has(.ga-mriezka)) > * { width: 100%; max-width: 50rem; margin-left: auto; margin-right: auto; }
+.gdpr-anonymizator.ga-max .gg-card:not(:has(.ga-mriezka)) > .gg-title { margin-top: 0; }
+/* krok 2: bočný panel + dokument */
+.gdpr-anonymizator.ga-max .ga-mriezka { flex: 1; min-height: 0; gap: 0; }
+.gdpr-anonymizator.ga-max .ga-bok {
+  background: var(--md-default-bg-color); border-right: 1px solid var(--md-default-fg-color--lightest);
+  padding: 0; overflow: auto;
+}
+.ga-max .ga-info, .ga-max .ga-bok-sekcia { padding: .9em 1.1em; border-bottom: 1px solid var(--md-default-fg-color--lightest); }
+.md-typeset .ga-max .ga-info .gg-title { font-size: 1.15em; font-weight: 700; margin: 0 0 .4em; }
+.md-typeset .ga-max .ga-info .ga-zhrnutie { font-size: .95em; margin: 0 0 .6em; }
+.md-typeset .ga-max .ga-info .ga-box { font-size: .9em; margin: 0 0 .6em; padding: .5em .7em; }
+.md-typeset .ga-max .ga-info .ga-model { margin: 0 0 .6em; padding: .6em .7em; font-size: .9em; }
+.ga-max .ga-info > :last-child { margin-bottom: 0; }
+.md-typeset .ga-max details.ga-zaznam { margin: .4em 0 0; }
+.md-typeset .ga-max details.ga-zaznam > summary { margin: 0; padding: .2em 0; }
+.md-typeset .ga-max .ga-bok-nastroje h3, .md-typeset .ga-max .ga-nadpis-zoznamu { font-size: 1em; margin-top: 0; }
+.ga-max .ga-nastroje { margin-bottom: 0; }
+.gdpr-anonymizator.ga-max .ga-hlavny { display: flex; flex-direction: column; min-height: 0; min-width: 0; }
+.gdpr-anonymizator.ga-max .ga-nahlad-hlava {
+  flex: none; padding: .45em 1.2em; background: var(--md-default-bg-color);
   border-bottom: 1px solid var(--md-default-fg-color--lightest);
 }
-.gdpr-anonymizator.ga-max .gg-card { max-width: none; }
-.gdpr-anonymizator.ga-max .ga-nahlad { max-height: calc(100vh - 9rem); }
+.md-typeset .ga-max .ga-nahlad-hlava p { margin: 0; }
+.gdpr-anonymizator.ga-max .ga-nahlad-wrap { flex: 1; min-height: 0; display: flex; }
+.gdpr-anonymizator.ga-max .ga-nahlad {
+  flex: 1; max-height: none; border: 0; border-radius: 0; padding: 1.5em 2em 3em;
+  background: var(--md-default-fg-color--lightest);
+}
+.gdpr-anonymizator.ga-max .ga-nahlad:not(.ga-docx):not(.ga-pdf) {
+  background: var(--md-default-bg-color); max-width: 52rem; margin: 1.5em auto; padding: 2em 2.5em;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .2); flex: 0 1 52rem; align-self: flex-start;
+}
+.gdpr-anonymizator.ga-max .ga-nahlad-wrap:has(> .ga-nahlad:not(.ga-docx):not(.ga-pdf)) { overflow: auto; }
+.ga-max .ga-docx-strana { max-width: 50rem; padding: 3em 3.5em; }
+.ga-max .ga-pdf .ga-strana, .ga-max .ga-pdf .ga-cislo-strany { max-width: 50rem; margin-left: auto; margin-right: auto; }
+.ga-max .ga-pdf .ga-strana { box-shadow: 0 1px 4px rgba(0, 0, 0, .25); }
 @media screen and (min-width: 60em) {
-  .gdpr-anonymizator.ga-max .ga-mriezka { grid-template-columns: minmax(18em, 24em) minmax(0, 1fr); }
-  .gdpr-anonymizator.ga-max .ga-bok { top: 3.5rem; max-height: calc(100vh - 4.5rem); }
+  .gdpr-anonymizator.ga-max .ga-mriezka { display: grid; grid-template-columns: minmax(19em, 23em) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); align-items: stretch; }
+  .gdpr-anonymizator.ga-max .ga-bok { position: static; max-height: none; height: 100%; }
+}
+@media screen and (max-width: 59.9375em) {
+  .gdpr-anonymizator.ga-max .gg-card { overflow: auto; }
+  .gdpr-anonymizator.ga-max .ga-mriezka { flex: none; display: block; }
+  .gdpr-anonymizator.ga-max .ga-hlavny { display: block; }
+  .gdpr-anonymizator.ga-max .ga-nahlad-wrap { display: block; }
+  .gdpr-anonymizator.ga-max .ga-nahlad { padding: 1em .6em 2em; }
+  .gdpr-anonymizator.ga-max .ga-bok { border-right: 0; }
+  .gdpr-anonymizator.ga-max .ga-lista { flex-wrap: wrap; gap: .4em 1em; }
+  .ga-max .ga-lista-titul { flex: 1 1 auto; }
+  .gdpr-anonymizator.ga-max .ga-lista ol.gg-steps { order: 3; flex-basis: 100%; justify-content: center; }
+  .md-typeset .ga-max button.ga-max-tlacidlo span { display: none; }
+  .gdpr-anonymizator.ga-max .ga-nahlad { max-height: 80vh; }
+  .ga-max .ga-lista ol.gg-steps .gg-step-num + span { display: none; }
+  .md-typeset .ga-max .gg-steps li.gg-current .gg-step-num + span { display: inline; }
 }
