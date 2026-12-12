@@ -17,8 +17,11 @@
 ??? question "Môžem zdieľať kontakty spolužiakov v skupinovom chate?"
     Ak ich spolužiaci sami poskytli na tento účel, áno. Neposielajte však ďalej zoznamy študentov z akademického informačného systému mimo pôvodného účelu.
 
+??? question "Môžem si dať prepis rozhovoru opraviť alebo zhrnúť v ChatGPT?"
+    Nie, ak sa z neho dá zistiť, kto hovorí. Do AI nástrojov nevkladajte osobné údaje, ani do ChatGPT EDU v licencii UK. Najprv prepis anonymizujte. Pozri [Cloud, AI a e‑mail](../situacie/cloud-ai-email.md).
+
 ??? question "Môžem fotiť alebo nahrávať prednášku?"
     Len so súhlasom vyučujúceho a s ohľadom na ostatných prítomných. Nahrávku nezverejňujte bez ich súhlasu.
 
 ??? question "Stratil som USB kľúč s dátami z výskumu. Čo teraz?"
-    Bez odkladu informujte školiteľa a [zodpovednú osobu UK](../kontakty.md). Univerzita môže mať povinnosť ohlásiť incident úradu do 72 hodín.
+    Bez odkladu informujte školiteľa a nahláste to na dpo@uniba.sk a cit@rec.uniba.sk. Univerzita môže mať povinnosť ohlásiť incident úradu do 72 hodín. Postup je na karte [Únik údajov](../situacie/unik-udajov.md).

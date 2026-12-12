@@ -25,6 +25,14 @@ nav = [
   { "Podľa situácie" = [
     "situacie/index.md",
     { "Záverečná práca" = "situacie/zaverecna-praca.md" },
+    { "Dotazníky a rozhovory" = "situacie/dotazniky-a-rozhovory.md" },
+    { "Výučba a hodnotenie" = "situacie/vyucba-a-hodnotenie.md" },
+    { "Cloud, AI a e‑mail" = "situacie/cloud-ai-email.md" },
+    { "Anonymizácia" = "situacie/anonymizacia.md" },
+    { "Únik údajov" = "situacie/unik-udajov.md" },
+    { "DPIA a etické posúdenie" = "situacie/dpia-a-etika.md" },
+    { "Prax a stáže" = "situacie/prax-a-staze.md" },
+    { "Výskumné dáta" = "situacie/vyskumne-data.md" },
   ] },
   { "Sprievodcovia" = [
     "sprievodcovia/index.md",
