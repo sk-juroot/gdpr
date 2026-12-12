@@ -1,0 +1,267 @@
+/*
+ * Farebná schéma GDPR manuálu UK
+ *
+ * Základná paleta:
+ *   GDPR Grey      #596675
+ *   Brussels Blue  #173F73
+ *   DPO Red        #A63232
+ *   Consent Beige  #DED9CD
+ *   Redacted Black #242424
+ *
+ * Tmavá téma používa zosvetlené odtiene tých istých farieb, aby text
+ * a ovládacie prvky spĺňali WCAG 2.2 AA. Prehľad kontrastov je v
+ * docs/pristupnost.md.
+ */
+
+:root {
+  --gdpr-grey: #596675;
+  --gdpr-blue: #173f73;
+  --gdpr-red: #a63232;
+  --gdpr-beige: #ded9cd;
+  --gdpr-black: #242424;
+}
+
+/* ---------------------------------------------------------------- */
+/* Svetlá téma                                                       */
+/* ---------------------------------------------------------------- */
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: #ffffff;
+  --md-default-fg-color: var(--gdpr-black);
+  --md-default-fg-color--light: var(--gdpr-grey);
+  --md-default-fg-color--lighter: #66707e;
+  --md-default-fg-color--lightest: var(--gdpr-beige);
+
+  --md-primary-fg-color: var(--gdpr-blue);
+  --md-primary-fg-color--light: #2b5a96;
+  --md-primary-fg-color--dark: #0f2b50;
+  --md-primary-bg-color: #ffffff;
+  --md-primary-bg-color--light: #ffffffd9;
+
+  --md-accent-fg-color: var(--gdpr-red);
+  --md-accent-fg-color--transparent: #a632321a;
+  --md-accent-bg-color: #ffffff;
+  --md-accent-bg-color--light: #ffffffd9;
+
+  --md-typeset-color: var(--gdpr-black);
+  --md-typeset-a-color: var(--gdpr-blue);
+  --md-typeset-mark-color: #ded9cd;
+  --md-typeset-table-color: #dbd6ca;
+  --md-typeset-table-color--light: #f7f5f0;
+
+  --md-code-bg-color: #f4f1ea;
+  --md-code-fg-color: var(--gdpr-black);
+
+  --md-admonition-fg-color: var(--gdpr-black);
+  --md-admonition-bg-color: #ffffff;
+
+  --md-footer-fg-color: #ffffff;
+  --md-footer-fg-color--light: var(--gdpr-beige);
+  --md-footer-fg-color--lighter: #c9c3b5;
+  --md-footer-bg-color: var(--gdpr-black);
+  --md-footer-bg-color--dark: #1a1a1a;
+
+  --gdpr-focus: var(--gdpr-blue);
+  --gdpr-surface: #f4f1ea;
+  --gdpr-border: #8a93a0;
+  --gdpr-banner-bg: var(--gdpr-red);
+  --gdpr-banner-fg: #ffffff;
+
+  --gw-ok: #2e7d32;
+  --gw-info: var(--gdpr-blue);
+  --gw-warn: #a35400;
+  --gw-stop: var(--gdpr-red);
+  --gw-ok-bg: #edf5ee;
+  --gw-info-bg: #ecf0f6;
+  --gw-warn-bg: #fbf1e6;
+  --gw-stop-bg: #f8ecec;
+}
+
+/* ---------------------------------------------------------------- */
+/* Tmavá téma                                                        */
+/* ---------------------------------------------------------------- */
+[data-md-color-scheme="slate"] {
+  --md-hue: 0;
+  --md-default-bg-color: var(--gdpr-black);
+  --md-default-bg-color--light: #242424e6;
+  --md-default-bg-color--lighter: #24242480;
+  --md-default-bg-color--lightest: #24242414;
+  --md-default-fg-color: var(--gdpr-beige);
+  --md-default-fg-color--light: #a9b1bd;
+  --md-default-fg-color--lighter: #8f99a6;
+  --md-default-fg-color--lightest: #3d3d3d;
+
+  --md-primary-fg-color: var(--gdpr-blue);
+  --md-primary-fg-color--light: #2b5a96;
+  --md-primary-fg-color--dark: #0f2b50;
+  --md-primary-bg-color: #ffffff;
+  --md-primary-bg-color--light: #ffffffd9;
+
+  --md-accent-fg-color: #f09a9a;
+  --md-accent-fg-color--transparent: #f09a9a1f;
+  --md-accent-bg-color: var(--gdpr-black);
+  --md-accent-bg-color--light: #242424d9;
+
+  --md-typeset-color: var(--gdpr-beige);
+  --md-typeset-a-color: #8db4f0;
+  --md-typeset-mark-color: #596675;
+  --md-typeset-table-color: #3d3d3d;
+  --md-typeset-table-color--light: #2a2a2a;
+
+  --md-code-bg-color: #2e2e2e;
+  --md-code-fg-color: var(--gdpr-beige);
+
+  --md-admonition-fg-color: var(--gdpr-beige);
+  --md-admonition-bg-color: #2a2a2a;
+
+  --md-footer-fg-color: #ffffff;
+  --md-footer-fg-color--light: var(--gdpr-beige);
+  --md-footer-fg-color--lighter: #c9c3b5;
+  --md-footer-bg-color: #1a1a1a;
+  --md-footer-bg-color--dark: #141414;
+
+  --gdpr-focus: #8db4f0;
+  --gdpr-surface: #2e2e2e;
+  --gdpr-border: #8f99a6;
+  --gdpr-banner-bg: var(--gdpr-red);
+  --gdpr-banner-fg: #ffffff;
+
+  --gw-ok: #7bc47f;
+  --gw-info: #8db4f0;
+  --gw-warn: #e0a050;
+  --gw-stop: #f09a9a;
+  --gw-ok-bg: #26302a;
+  --gw-info-bg: #262c36;
+  --gw-warn-bg: #332b22;
+  --gw-stop-bg: #342727;
+}
+
+/* ---------------------------------------------------------------- */
+/* Spoločné úpravy                                                   */
+/* ---------------------------------------------------------------- */
+
+/* Viditeľné zameranie klávesnicou (WCAG 2.4.7, 2.4.11, 1.4.11) */
+.md-typeset :focus-visible,
+.md-nav :focus-visible,
+.md-tabs :focus-visible,
+.md-footer :focus-visible,
+.md-search__input:focus-visible,
+.md-content :focus-visible {
+  outline: 3px solid var(--gdpr-focus);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+.md-header :focus-visible,
+.md-banner :focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Odkazy v texte vždy podčiarknuté – nespoliehame sa len na farbu (1.4.1) */
+.md-typeset a:not(.md-button):not(.headerlink) {
+  text-decoration: underline;
+  text-underline-offset: .15em;
+  text-decoration-thickness: from-font;
+}
+.md-typeset a:not(.md-button):hover {
+  color: var(--md-accent-fg-color);
+}
+
+/* Tlačidlá */
+.md-typeset .md-button {
+  color: var(--md-typeset-a-color);
+  border-color: currentcolor;
+}
+.md-typeset .md-button:hover,
+.md-typeset .md-button:focus-visible {
+  background-color: var(--md-accent-fg-color);
+  border-color: var(--md-accent-fg-color);
+  color: var(--md-accent-bg-color);
+}
+.md-typeset .md-button--primary {
+  background-color: var(--md-typeset-a-color);
+  border-color: var(--md-typeset-a-color);
+  color: var(--md-default-bg-color);
+}
+
+/* Výrazný kód, karty a pätička v tónoch palety */
+.md-typeset .grid.cards > ul > li,
+.md-typeset .grid > .card {
+  border-color: var(--md-default-fg-color--lightest);
+}
+.md-typeset .grid.cards > ul > li:hover,
+.md-typeset .grid > .card:hover {
+  border-color: var(--gdpr-border);
+}
+
+/* Upozornenia (admonitions) – farby z palety */
+.md-typeset .admonition.warning,
+.md-typeset details.warning {
+  border-color: var(--gw-warn);
+}
+.md-typeset .admonition.note,
+.md-typeset details.note,
+.md-typeset .admonition.info,
+.md-typeset details.info,
+.md-typeset .admonition.tip,
+.md-typeset details.tip,
+.md-typeset details.question {
+  border-color: var(--gw-info);
+}
+
+/* Navigačné záložky v hlavičke – plná nepriehľadnosť kvôli kontrastu,
+   aktívnu záložku odlišuje podčiarknutie */
+.md-tabs__link {
+  opacity: 1;
+}
+.md-tabs__item--active .md-tabs__link {
+  text-decoration: underline;
+  text-underline-offset: .4em;
+  text-decoration-thickness: 2px;
+}
+
+/* Zvýrazňovanie syntaxe – odtiene s kontrastom aspoň 4,5 : 1 */
+[data-md-color-scheme="default"] {
+  --md-code-hl-number-color: #a63232;
+  --md-code-hl-special-color: #9c2a5c;
+  --md-code-hl-function-color: #6a3d8f;
+  --md-code-hl-constant-color: #4b3fa0;
+  --md-code-hl-keyword-color: #173f73;
+  --md-code-hl-string-color: #1f6b3a;
+  --md-code-hl-name-color: var(--md-code-fg-color);
+  --md-code-hl-operator-color: #4f5a68;
+  --md-code-hl-punctuation-color: #4f5a68;
+  --md-code-hl-comment-color: #4f5a68;
+  --md-code-hl-generic-color: #4f5a68;
+  --md-code-hl-variable-color: #4f5a68;
+}
+[data-md-color-scheme="slate"] {
+  --md-code-hl-number-color: #f09a9a;
+  --md-code-hl-special-color: #f2a0c4;
+  --md-code-hl-function-color: #d4a8f0;
+  --md-code-hl-constant-color: #b8aef5;
+  --md-code-hl-keyword-color: #8db4f0;
+  --md-code-hl-string-color: #8fd19e;
+  --md-code-hl-name-color: var(--md-code-fg-color);
+  --md-code-hl-operator-color: #a9b1bd;
+  --md-code-hl-punctuation-color: #a9b1bd;
+  --md-code-hl-comment-color: #a9b1bd;
+  --md-code-hl-generic-color: #a9b1bd;
+  --md-code-hl-variable-color: #a9b1bd;
+}
+
+/* Nadpis stránky v hlavnej farbe palety */
+[data-md-color-scheme="default"] .md-typeset h1 {
+  color: var(--gdpr-blue);
+}
+[data-md-color-scheme="slate"] .md-typeset h1 {
+  color: var(--gdpr-beige);
+}
+
+/* Jednotná farba zamerania aj pre odkazy */
+.md-typeset a:focus-visible,
+.md-typeset button:focus-visible,
+.md-typeset summary:focus-visible,
+.md-typeset input:focus-visible {
+  outline: 3px solid var(--gdpr-focus);
+  outline-offset: 2px;
+}
