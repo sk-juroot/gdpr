@@ -49,11 +49,11 @@ Na praxi v škole, nemocnici, sociálnom zariadení, na súde, úrade či vo fir
 | Garant praxe na fakulte | správa z praxe, záznam zo stáže |
 | Zodpovedná osoba UK, [dpo@uniba.sk](mailto:dpo@uniba.sk) | či môžete údaje z praxe použiť v práci |
 
-??? info "Pre zvedavých: čo presne hovoria predpisy"
+??? info "Predpisy a zdroje k tejto téme"
 
     **Kto zodpovedá.** Prevádzkovateľom údajov, ktoré na praxi vidíte, je spravidla prijímajúca organizácia. Celouniverzitné pravidlá ochrany osobných údajov pre odbornú prax UK verejne nemá; zmluvy o praxi upravujú fakulty.
 
-    **Predpisy a zdroje:**
+    **Zoznam predpisov:**
 
     - Čl. 5 a čl. 32 ods. 4 GDPR (osoby konajúce na pokyn prevádzkovateľa), § 79 zákona č. 18/2018 Z. z. (mlčanlivosť).
     - VP UK č. 21/2026, čl. 12 (záznam zo záverečnej stáže) a čl. 13 ods. 2.

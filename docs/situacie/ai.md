@@ -52,11 +52,11 @@ Výstup AI nesmie byť podkladom rozhodnutia o konkrétnom človeku, napríklad 
 | CePIT | či je nástroj bezpečný, prihlásenie do Copilota |
 | Zodpovedná osoba UK, [dpo@uniba.sk](mailto:dpo@uniba.sk) | či môžete nástroj použiť na údaje o ľuďoch |
 
-??? info "Pre zvedavých: čo presne hovoria predpisy"
+??? info "Predpisy a zdroje k tejto téme"
 
     **Prečo nie.** Vloženie osobných údajov do AI služby je ich poskytnutie tretej strane. Poskytovateľ je *sprostredkovateľ* a bez zmluvy s univerzitou (čl. 28 GDPR) ho na osobné údaje použiť nemožno. Pri službách mimo EÚ ide navyše o prenos do tretej krajiny (kapitola V GDPR).
 
-    **Predpisy a zdroje:**
+    **Zoznam predpisov:**
 
     - [VP UK č. 2/2024](https://uniba.sk/fileadmin/ruk/legislativa/2024/VP_2024_02.pdf), smernica k používaniu nástrojov umelej inteligencie (označovanie AI citovaním).
     - [VP UK č. 12/2024](https://uniba.sk/fileadmin/ruk/legislativa/2024/VP_2024_12.pdf) a jeho [príloha č. 2, Manuál pre využívanie UI](https://uniba.sk/fileadmin/ruk/legislativa/2024/VP_2024_12_priloha_2.pdf), bod 9: nevkladať osobné a citlivé údaje.

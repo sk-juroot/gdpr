@@ -1,6 +1,6 @@
 # Čo idem robiť
 
-Vyberte, čo práve riešite. Každá stránka vám najprv povie, či sa vás to týka, potom čo urobiť krok za krokom a nakoniec, na koho sa obrátiť. Paragrafy sú vždy až na konci, v časti *Pre zvedavých*.
+Vyberte, čo práve riešite. Každá stránka vám najprv povie, či sa vás to týka, potom čo urobiť krok za krokom a nakoniec, na koho sa obrátiť. Paragrafy sú vždy až na konci, v časti *Predpisy a zdroje k tejto téme* na konci stránky.
 
 !!! danger "Niečo sa pokazilo?"
     Stratené zariadenie, zlý adresát, podvodný odkaz: [čo urobiť hneď](unik-udajov.md).

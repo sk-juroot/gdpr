@@ -57,11 +57,11 @@ Súhlas etickej komisie neznamená, že s údajmi je všetko v poriadku, a naopa
 
 Ďalej pokračujte stránkou [Zdieľam, zverejňujem alebo archivujem dáta](vyskumne-data.md).
 
-??? info "Pre zvedavých: čo presne hovoria predpisy"
+??? info "Predpisy a zdroje k tejto téme"
 
     **DPIA** (posúdenie vplyvu na ochranu údajov) je povinné, ak spracúvanie pravdepodobne povedie k vysokému riziku pre práva a slobody ľudí (čl. 35 GDPR). Ak riziko zostáva vysoké aj po opatreniach, nasleduje predchádzajúca konzultácia s úradom (čl. 36). Úrad zverejnil [zoznam operácií, ktoré podliehajú DPIA](https://dataprotection.gov.sk/files/metod-urad/3/zoznam_spracovatelskych_operacii_ktore_podliehaju_posudeniu_vplyvu.pdf). Osobitné kategórie údajov potrebujú okrem právneho základu aj výnimku podľa čl. 9 ods. 2 GDPR.
 
-    **Predpisy a zdroje:**
+    **Zoznam predpisov:**
 
     - Čl. 9, 35, 36 a 89 GDPR.
     - VP UK č. 13/2020, čl. VIII ods. 1 písm. d): jednotný spôsob DPIA upravuje usmernenie povereného prorektora.

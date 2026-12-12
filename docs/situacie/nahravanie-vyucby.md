@@ -52,11 +52,11 @@ Záznam z prednášky pomôže študentom, ktorí chýbali, aj tým, ktorí si c
 
 Ak nahrávate ľudí pri výskume, pozrite [Robím rozhovory alebo nahrávam ľudí](rozhovory-a-nahravky.md).
 
-??? info "Pre zvedavých: čo presne hovoria predpisy"
+??? info "Predpisy a zdroje k tejto téme"
 
     **Prečo netreba súhlas.** Vysoká škola môže vyhotovovať záznamy z výučby bez súhlasu, ak sú nevyhnutné na študijný alebo vedecký účel (§ 108 ods. 8 zákona č. 131/2002 Z. z. o vysokých školách). Spracúvanie sa opiera o úlohu vo verejnom záujme, čl. 6 ods. 1 písm. e) GDPR. Povinnosť informovať študentov (čl. 13 GDPR) a ich právo namietať (čl. 21 GDPR) však platia.
 
-    **Predpisy a zdroje:**
+    **Zoznam predpisov:**
 
     - Čl. 5, 6 ods. 1 písm. e), čl. 13 a 21 GDPR.
     - § 108 ods. 8 zákona č. 131/2002 Z. z. o vysokých školách.

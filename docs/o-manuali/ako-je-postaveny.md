@@ -28,9 +28,9 @@ Postup je rozdelený podľa času: *skôr než začnete*, *počas*, *keď skonč
 
 *Zdôvodnenie:* poradie zodpovedá mentálnemu modelu práce a dá sa použiť ako kontrolný zoznam. Rozkazovací spôsob a krátke vety vychádzajú z princípov zrozumiteľného jazyka (plain language, ISO 24495‑1).
 
-### 4. Právo ako vrstva pre zvedavých
+### 4. Právo ako samostatná vrstva
 
-Články, paragrafy a čísla predpisov zostávajú na každej stránke, no v rozbaľovacej časti **Pre zvedavých: čo presne hovoria predpisy**. Pojmy ako *prevádzkovateľ* či *DPIA* sú v texte vysvetlené bežnými slovami a ich presný význam je v [slovníku pojmov](../zaklady/pojmy.md).
+Články, paragrafy a čísla predpisov zostávajú na každej stránke, no v rozbaľovacej časti **Predpisy a zdroje k tejto téme**. Pojmy ako *prevádzkovateľ* či *DPIA* sú v texte vysvetlené bežnými slovami a ich presný význam je v [slovníku pojmov](../zaklady/pojmy.md).
 
 *Zdôvodnenie:* postupné odkrývanie (progressive disclosure) drží hlavný text krátky bez straty presnosti. Vrstvený prístup odporúča aj Európsky výbor pre ochranu údajov pri informovaní ľudí o spracúvaní údajov (usmernenia k transparentnosti WP260 rev.01). Manuál ho uplatňuje sám na sebe.
 
@@ -46,7 +46,7 @@ Rozhodovací sprievodcovia sa volajú podľa otázky používateľa, nie podľa 
 | **Niečo sa pokazilo** | Únik, strata, zlý adresát, phishing | Každý, v strese, preto na najvyššej úrovni |
 | **Rýchle otázky** | Interaktívni sprievodcovia | Kto má konkrétnu pochybnosť |
 | **Na stiahnutie** | Vzory a kontrolné zoznamy | Kto už vie, čo potrebuje |
-| **Pre zvedavých** | Pojmy, zásady, právne základy, predpisy | Kto chce presné znenie |
+| **Predpisy a zdroje** | Pojmy, zásady, právne základy, predpisy | Kto chce presné znenie |
 | **Komu napísať** | Kontakty a etické komisie | Každý |
 
 Stránky pre študentov, vyučujúcich a výskumníkov zostávajú ako rozcestníky: vyberajú z činností tie, ktoré daná skupina rieši najčastejšie, a pridávajú krátke odpovede na bežné otázky. Obsah sa tak neopakuje na viacerých miestach.
@@ -59,7 +59,7 @@ Stránky pre študentov, vyučujúcich a výskumníkov zostávajú ako rozcestn�
 4. **Krok za krokom**: skôr než začnete, počas, keď skončíte.
 5. **Na čo si dať pozor**: čomu sa vyhnúť a prečo.
 6. **Keď si neviete rady**: komu napísať a s čím.
-7. **Pre zvedavých**: právny rámec, články, predpisy UK.
+7. **Predpisy a zdroje k tejto téme**: právny rámec, články, predpisy UK.
 
 ## Jazykové pravidlá
 
@@ -79,7 +79,7 @@ Stránky pre študentov, vyučujúcich a výskumníkov zostávajú ako rozcestn�
 
 ## Čo sa nemení
 
-Všetky fakty, lehoty, kontakty a odkazy na predpisy UK zostávajú tak, ako boli overené. Zmena sa týka poradia, pomenovaní a jazyka, nie obsahu. Pri každej prepracovanej stránke sa zachovávajú všetky tvrdenia pôvodnej verzie, ich zdroje sú v časti *Pre zvedavých*.
+Všetky fakty, lehoty, kontakty a odkazy na predpisy UK zostávajú tak, ako boli overené. Zmena sa týka poradia, pomenovaní a jazyka, nie obsahu. Pri každej prepracovanej stránke sa zachovávajú všetky tvrdenia pôvodnej verzie, ich zdroje sú v časti *Predpisy a zdroje k tejto téme*.
 
 ## Ako to otestovať
 

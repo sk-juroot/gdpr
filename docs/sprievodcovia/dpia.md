@@ -17,8 +17,6 @@ Presnejšie: DPIA je povinné, ak spracúvanie *pravdepodobne povedie k vysokém
 
 ## Čo obsahuje DPIA
 
-*Pre zvedavých.*
-
 1. Systematický opis spracúvania a jeho účelov.
 2. Posúdenie nevyhnutnosti a primeranosti.
 3. Posúdenie rizík pre práva a slobody dotknutých osôb.

@@ -59,7 +59,7 @@ Tabuľka s menami na OneDrive, odkaz na priečinok poslaný kolegovi, prepisovac
 
 AI nástroje majú [vlastnú stránku](ai.md).
 
-??? info "Pre zvedavých: čo presne hovoria predpisy"
+??? info "Predpisy a zdroje k tejto téme"
 
     **Pojmy z textu vyššie:**
 
@@ -67,7 +67,7 @@ AI nástroje majú [vlastnú stránku](ai.md).
     - *Servery mimo EÚ* = prenos do tretej krajiny, kapitola V GDPR (čl. 44 až 49).
     - *Šifrovanie, viacfaktorové overenie* = primerané bezpečnostné opatrenia, čl. 32 GDPR.
 
-    **Predpisy a zdroje:**
+    **Zoznam predpisov:**
 
     - Čl. 28, 32 a 44 až 49 GDPR.
     - Príkaz rektora UK č. 4/2024 (zákaz presmerovania e‑mailu, viacfaktorové overenie, zákaz verejných tímov v Teams).

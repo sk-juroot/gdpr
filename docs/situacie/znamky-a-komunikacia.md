@@ -59,14 +59,14 @@ Univerzita môže zverejniť váš titul, meno, priezvisko, pracovné zaradenie,
 
 Nahrávanie prednášok a seminárov má [vlastnú stránku](nahravanie-vyucby.md).
 
-??? info "Pre zvedavých: čo presne hovoria predpisy"
+??? info "Predpisy a zdroje k tejto téme"
 
     **Pojmy z textu vyššie:**
 
     - *Na výučbu stačí vedieť, že ospravedlnenie platí* = zásada minimalizácie, čl. 5 ods. 1 písm. c) GDPR. Údaje o zdraví sú osobitnou kategóriou podľa čl. 9 GDPR.
     - Evidencia štúdia a hodnotenie sú úlohou vysokej školy; spracúvanie sa opiera o čl. 6 ods. 1 písm. c) a e) GDPR, súhlas študentov sa na ne nežiada.
 
-    **Predpisy a zdroje:**
+    **Zoznam predpisov:**
 
     - Čl. 5, 6 ods. 1 písm. e), čl. 9 a 13 GDPR.
     - § 78 ods. 3 zákona č. 18/2018 Z. z. (zverejnenie údajov zamestnanca).

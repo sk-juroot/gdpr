@@ -52,11 +52,11 @@ Ak je čo i len jedna odpoveď **áno**, ešte nie:
 | Vedúci práce alebo projektu | aká podrobnosť je pre výsledky potrebná |
 | Zodpovedná osoba UK, [dpo@uniba.sk](mailto:dpo@uniba.sk) | vhodné techniky, zverejnenie citlivých štatistík |
 
-??? info "Pre zvedavých: čo presne hovoria predpisy"
+??? info "Predpisy a zdroje k tejto téme"
 
     **Pseudonymizácia** (čl. 4 bod 5 GDPR) znamená, že údaje už nemožno priradiť konkrétnemu človeku bez dodatočných informácií, ktoré sa uchovávajú oddelene. Pseudonymizované údaje sú stále osobné údaje. **Anonymné údaje** sa na GDPR nevzťahujú, ak sa človek nedá identifikovať žiadnymi prostriedkami, ktoré by sa rozumne mohli použiť (odôvodnenie 26 GDPR).
 
-    **Predpisy a zdroje:**
+    **Zoznam predpisov:**
 
     - Čl. 4 bod 5, odôvodnenie 26 a čl. 89 ods. 1 GDPR.
     - § 78 ods. 7 zákona č. 18/2018 Z. z.

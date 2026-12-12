@@ -50,7 +50,7 @@ nav = [
     { "Postup pri incidente" = "prilohy/postup-pri-incidente.md" },
   ] },
   { "Komu napísať" = "kontakty.md" },
-  { "Pre zvedavých" = [
+  { "Predpisy a zdroje" = [
     "zaklady/index.md",
     { "Slovník pojmov" = "zaklady/pojmy.md" },
     { "Zásady spracúvania" = "zaklady/zasady.md" },
