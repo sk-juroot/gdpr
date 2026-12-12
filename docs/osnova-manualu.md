@@ -1,8 +1,11 @@
 # Osnova interaktívneho GDPR manuálu pre Univerzitu Komenského
 
-> **Stav:** návrh osnovy, verzia 0.1 (december 2026). Nejde o právne stanovisko UK.
+> **Stav:** návrh osnovy, verzia 0.2 (december 2026). Nejde o právne stanovisko UK.
 > **Cieľová skupina:** študenti, vyučujúci a výskumníci Univerzity Komenského v Bratislave (UK).
-> **Konvencia:** **[D]** = domnienka autora osnovy, treba overiť so zodpovednou osobou UK alebo v predpise. **[O]** = overené vo verejnom zdroji (odkaz v kapitole Zdroje).
+> **Konvencia:** **[D]** = domnienka alebo výklad autora osnovy, treba overiť so zodpovednou osobou UK alebo v predpise. **[O]** = overené vo verejnom zdroji k 12. 12. 2026 (odkaz v kapitole Zdroje).
+
+> **Upozornenie pre čitateľa manuálu (navrhovaný text úvodnej stránky):**
+> Manuál vychádza z verejne dostupných predpisov a dokumentov UK. UK a jej fakulty môžu mať ďalšie interné pravidlá, metodické usmernenia a vzory, ktoré sú dostupné len po prihlásení alebo len zamestnancom (napríklad niektoré predpisy fakúlt). Tie manuál nemusí pokrývať. Ak si nie ste istí, overte postup u koordinátora ochrany osobných údajov na svojej fakulte, u vedúceho práce alebo u zodpovednej osoby UK. Pri rozpore má prednosť platný predpis UK.
 
 ---
 
@@ -40,10 +43,26 @@ Navrhované interaktívne prvky **[D, rozhodnutie o forme ešte nepadlo]**:
 1.3 Zásady spracúvania (čl. 5 GDPR): zákonnosť, minimalizácia, obmedzenie účelu a uchovávania, bezpečnosť, zodpovednosť
 1.4 Právne základy (čl. 6 GDPR): súhlas, plnenie úloh vo verejnom záujme, oprávnený záujem, zákonná povinnosť. Prečo súhlas nie je vždy najlepšia voľba.
 1.5 Kto je kto: prevádzkovateľ (UK **[O]**), sprostredkovateľ, spoloční prevádzkovatelia, dotknutá osoba, zodpovedná osoba (DPO)
-  - **[D]** Kedy je prevádzkovateľom študent sám (napr. vlastný výskum k záverečnej práci) a kedy UK. Kľúčová otázka, treba overiť so zodpovednou osobou UK.
-1.6 Práva dotknutých osôb (čl. 12 až 22 GDPR) a ako na žiadosť reagovať (komu ju postúpiť, lehota 1 mesiac)
-1.7 Bezpečnosť údajov v praxi: heslá, šifrovanie, MFA, zamykanie obrazovky, tlač, USB kľúče
-1.8 Kontakty na UK: zodpovedná osoba (dpo@uniba.sk **[O]**), fakultní koordinátori ochrany údajov **[D, existencia a mená overiť]**
+1.6 Kto je prevádzkovateľom pri študentskom výskume (interaktívny rozhodovací strom)
+  - Rozhoduje, kto fakticky určuje účel a podstatné prostriedky spracúvania (čl. 4 bod 7 GDPR; Usmernenia EDPB 07/2020 o pojmoch prevádzkovateľ a sprostredkovateľ), nie status študenta.
+  - Otázky stromu: Kto určil účel výskumu? Kto rozhodol o kategóriách údajov a respondentov? Kto určil nástroje a spôsob uloženia? Kto rozhoduje o ďalšom využití, uchovávaní a zmazaní? Spracúva študent údaje v mene UK (napr. v grantovom projekte)?
+  - Orientačné výsledky **[D, výklad podľa GDPR a EDPB, UK ho verejne nepotvrdila]**: zber dát v projekte UK podľa pokynov riešiteľa → UK; doktorand vo výskumnom tíme UK → UK; študent samostatne určuje účel a prostriedky → študent; spoločné určenie → spoloční prevádzkovatelia; len skutočne anonymné údaje → GDPR sa neuplatní; bežná bakalárska alebo diplomová práca pod vedením školiteľa → individuálne posúdenie.
+  - Schválenie témy, vedenie školiteľom ani súhlas etickej komisie samy osebe neurčujú prevádzkovateľa.
+  - Jednotnú metodiku UK na túto otázku som verejne nenašiel **[D]**.
+1.7 Práva dotknutých osôb (čl. 12 až 22 GDPR) a ako na žiadosť reagovať (komu ju postúpiť, lehota 1 mesiac)
+1.8 Bezpečnosť údajov v praxi: heslá, šifrovanie, MFA, zamykanie obrazovky, tlač, USB kľúče
+1.9 Ako je ochrana osobných údajov organizovaná na UK (VP UK č. 13/2020 **[O]**)
+  - Rektor: celková úroveň ochrany; poverený prorektor: koncepcia, metodika, záväzné pokyny, výročná správa, koordinácia závažných incidentov (čl. V ods. 1)
+  - Dekan a vedúci súčasti: zavedenie opatrení na fakulte, súčinnosť so zodpovednou osobou, určenie koordinátora (čl. V ods. 2)
+  - Zodpovedná osoba UK: úlohy podľa čl. 39 GDPR, riešenie incidentov a sťažností, školenia, kontrola (čl. VI)
+  - Koordinátori ochrany osobných údajov na súčastiach UK (čl. VII); zoznam koordinátorov som verejne nenašiel **[D]**
+  - Povinnosti zamestnanca (čl. IV ods. 5) a študenta (čl. IV ods. 6): spracúvať len potrebné údaje, chrániť údaje vo svojej pôsobnosti, spolupracovať so zodpovednou osobou, dodržiavať opatrenia
+  - Podrobnosti majú upravovať metodické usmernenia (čl. IV ods. 3, čl. VIII); verejne som ich nenašiel **[D]**
+1.10 Kontakty na UK
+  - Zodpovedná osoba UK: dpo@uniba.sk, poštou cez Centrum informačných technológií UK **[O]**
+  - CePIT (IT podpora, prvý kontakt pri technickom probléme): 02/9010 4444, pracovné dni 8:00 až 20:00, víkendy 9:00 až 12:00 **[O]**
+  - Koordinátor ochrany osobných údajov fakulty **[D, kontakty overiť na fakultách]**
+  - Etické komisie fakúlt (pozri 3.7)
 
 ---
 
@@ -58,7 +77,8 @@ Navrhované interaktívne prvky **[D, rozhodnutie o forme ešte nepadlo]**:
 | Pracujem s fotkami, videom, nahrávkami | 3.2, 3.5 |
 | Používam cloud alebo AI nástroj na spracovanie dát | 3.4 |
 | Som na praxi (škola, nemocnica, firma) a vidím údaje klientov | 3.8 **[D, téma navrhnutá nad rámec zadania]** |
-| Moje vlastné práva voči UK (AIS, známky, fotografie z podujatí) | 1.6, 3.3 |
+| Moje vlastné práva voči UK (AIS, známky, fotografie z podujatí) | 1.7, 3.3 |
+| Kto je prevádzkovateľom môjho výskumu, ja alebo UK? | 1.6 |
 | Stratil som notebook / poslal som údaje omylom | 3.6 |
 
 ### 2B. Vyučujúci
@@ -95,13 +115,15 @@ Navrhované interaktívne prvky **[D, rozhodnutie o forme ešte nepadlo]**:
 - Zákaz neoprávneného nakladania s osobnými údajmi v práci (čl. 12 ods. 1 VP UK č. 32/2023 **[O]**)
 - Odklad zverejnenia (najviac 24 mesiacov) a obmedzenie sprístupňovania (čl. 8 ods. 3, čl. 9 ods. 5 VP UK č. 32/2023 **[O]**)
 - Kontrolný zoznam pred odovzdaním práce
-- Úloha vedúceho práce: kto schvaľuje zber dát **[D, predpis to výslovne neupravuje; overiť fakultné smernice]**
+- Úloha vedúceho práce: kto schvaľuje zber dát **[D, VP 32/2023 to výslovne neupravuje]**
+- Etické posúdenie pred zberom dát: niektoré fakulty ho pri empirických záverečných prácach vyžadujú (napr. FSEV, FiF KPED od 2025/2026, FM; pozri 3.7) **[O]**
 - Čo s výskumnými dátami po obhajobe (zmazanie, archivácia, anonymizácia)
 
 ### 3.2 Dotazníky, rozhovory, pozorovanie, nahrávky
 - Je môj dotazník naozaj anonymný? (IP adresy, kombinácia demografických otázok, voľné odpovede, malé vzorky)
 - Výber nástroja: MS Forms v licencii UK vs. Google Forms vs. iné **[D, odporúčania pre konkrétne nástroje overiť s IT UK]**
-- Informovaný súhlas vs. informácia pre dotknutú osobu (čl. 13 a 14 GDPR); vzory
+- Tri rôzne dokumenty, ktoré sa často zamieňajú: informovaný súhlas s účasťou vo výskume (etika), súhlas so spracúvaním osobných údajov (čl. 6 ods. 1 písm. a) a čl. 7 GDPR, len ak je súhlas zvoleným právnym základom) a informácia pre dotknutú osobu (čl. 13 a 14 GDPR, vždy)
+- Vzory: fakultné vzory informovaného súhlasu (napr. PriF, FSEV, FM; pozri 3.7) **[O]**; celouniverzitný vzor súhlasu ani informácie pre respondentov som verejne nenašiel **[D]**
 - Maloletí respondenti, zraniteľné skupiny, respondenti z vlastnej organizácie (závislý vzťah)
 - Nahrávanie rozhovorov: súhlas, uloženie, prepis (aj automatický prepis cez AI), zmazanie nahrávky
 - Osobitné kategórie údajov vo výskume (čl. 9 ods. 2 písm. a) a j) GDPR)
@@ -118,8 +140,14 @@ Navrhované interaktívne prvky **[D, rozhodnutie o forme ešte nepadlo]**:
 
 ### 3.4 Cloudové nástroje, AI a e-mail
 - Univerzitné vs. súkromné účty: prečo nepoužívať súkromný Gmail/Dropbox na údaje UK
-- Nástroje s licenciou UK (Microsoft 365 a pod.) **[D, aktuálny zoznam a podmienky overiť s IT UK]**
-- Generatívna AI (ChatGPT, Copilot, Claude a ďalšie): čo do nej nevkladať, rozdiel medzi spotrebiteľskou a inštitucionálnou verziou
+- Usmernenie UK k používaniu softvérových nástrojov (2020): poskytovateľa softvéru, ktorý spracúva osobné údaje študentov, treba pred použitím preveriť ako sprostredkovateľa, odporúčaným štandardom je zmluva o spracúvaní (DPA); CIT má viesť prehľad schváleného a neschváleného softvéru **[O]**. Samotný prehľad verejne nie je **[D]**.
+- Nástroje poskytované UK (Microsoft 365 vrátane Teams, Forms, OneDrive; Moodle) **[D, že sú inštitucionálne poskytované, je zrejmé; na ktoré kategórie údajov sú schválené, verejne overené nie je]**
+- Licencia UK alebo používanie nástroja na fakulte samo osebe neznamená, že je nástroj schválený na všetky kategórie údajov (najmä osobitné kategórie).
+- Navrhovaný prvok manuálu: tabuľka „aký typ údajov, aký nástroj“ (bežné, pseudonymizované, osobitné kategórie, anonymné) **[D, vyplniť až po potvrdení od CIT alebo zodpovednej osoby UK]**
+- Generatívna AI: VP UK č. 2/2024 o používaní nástrojov umelej inteligencie **[O]**
+  - povinnosť chrániť osobnostné a autorské práva (čl. I ods. 5), označovať použitie AI citovaním (čl. II ods. 5, príloha č. 1), pravidlá pre študentov (čl. II) a vyučujúcich (čl. III), primerane aj vo výskume (čl. III ods. 6)
+  - smernica výslovne nerieši osobné údaje ani zoznam schválených AI nástrojov **[O]**; odporúčanie nevkladať osobné a citlivé údaje do AI nástrojov je preto výklad GDPR, nie text smernice **[D, overiť, či ho obsahuje metodika UK]**
+  - rozdielne riziko: spotrebiteľská verzia, inštitucionálna (edu/enterprise) verzia so zmluvou, API so zmluvnými podmienkami, lokálne prevádzkovaný model
 - Prenos údajov mimo EÚ (kapitola V GDPR, čl. 44 až 49), rámec EÚ a USA pre ochranu údajov
 - Zmluva so sprostredkovateľom (čl. 28 GDPR): kto ju podpisuje za UK
 - Súvis s kybernetickou bezpečnosťou a hlásením incidentov (VP UK č. 29/2025 o inštitucionálnej odolnosti **[O]**)
@@ -135,15 +163,23 @@ Navrhované interaktívne prvky **[D, rozhodnutie o forme ešte nepadlo]**:
 - Čo je porušenie ochrany osobných údajov (čl. 4 bod 12 GDPR): strata, odcudzenie, omylom odoslaný e-mail, napadnutý účet
 - Prvých 60 minút: čo urobiť, komu volať, čo nemazať
 - Lehota 72 hodín na ohlásenie Úradu na ochranu osobných údajov SR robí prevádzkovateľ, nie jednotlivec (čl. 33 a 34 GDPR)
-- Interný postup hlásenia na UK **[D, kontakt a formulár overiť; VP č. 29/2025 upravuje hlásenie bezpečnostných incidentov, či pokrýva aj osobné údaje, overiť]**
+- Komu hlásiť na UK: zodpovednej osobe UK (rieši incidenty a pripravuje správy o závažných incidentoch, čl. VI ods. 3 VP 13/2020) a pri technickom probléme CePIT; závažné incidenty viacerých súčastí koordinuje poverený prorektor (čl. V ods. 1 písm. c)) **[O]**
+- Odporúčaný postup (navrhovaná schéma, nie overený oficiálny proces UK **[D]**): zistenie → okamžité nahlásenie zodpovednej osobe alebo koordinátorovi fakulty, pri IT probléme aj CePIT → posúdenie rizika prevádzkovateľom so zodpovednou osobou → oznámenie úradu do 72 hodín, ak hrozí riziko → informovanie dotknutých osôb pri vysokom riziku → zdokumentovanie každého porušenia (čl. 33 ods. 5 GDPR)
+- Formulár hlásenia, postup eskalácie a dostupnosť mimo pracovného času som verejne nenašiel **[D]**; VP 29/2025 upravuje hlásenie bezpečnostných incidentov všeobecne **[O]**
 - Modelové scenáre: stratený USB kľúč, phishing, zdieľaný odkaz na OneDrive „pre každého“
 
 ### 3.7 Posúdenie vplyvu (DPIA) a etické posúdenie
 - Kedy je DPIA povinná (čl. 35 GDPR, zoznam operácií Úradu na ochranu osobných údajov SR **[D, aktuálny zoznam overiť]**)
 - Typické výskumné prípady: rozsiahle zdravotné údaje, zraniteľné osoby, nové technológie, monitorovanie, kombinovanie datasetov
-- Kto DPIA robí a s kým ju konzultovať (zodpovedná osoba UK)
-- Vzťah DPIA a etickej komisie: sú to dva rozdielne procesy
-- Etické komisie na UK **[D, vnútorný predpis UK o etickej komisii som vo verejných zdrojoch nenašiel; overiť na úrovni UK aj fakúlt, najmä lekárske fakulty]**
+- Kto DPIA robí: prevádzkovateľ; výskumník dodáva podklady; zodpovedná osoba radí a monitoruje (čl. 35 ods. 2 a čl. 39 ods. 1 písm. c) GDPR); pri pretrvávajúcom vysokom riziku predchádzajúca konzultácia s úradom (čl. 36)
+- Na UK: VP 13/2020 splnomocňuje povereného prorektora upraviť usmernením jednotný spôsob DPIA a mechanizmus jej schvaľovania (čl. VIII ods. 1 písm. d)) **[O]**; samotné usmernenie som verejne nenašiel **[D]**
+- Vzťah DPIA a etickej komisie: procesy sa prekrývajú, ale nenahrádzajú; schválenie etickou komisiou neznamená súlad s GDPR. Odporúčanie riešiť oba pred zberom dát. Jednotný mechanizmus prepojenia etických komisií so zodpovednou osobou som verejne nenašiel **[D]**
+- Etické komisie fakúlt (príklady, zoznam treba doplniť pre všetky fakulty) **[O]**:
+  - FSEV: Štatút a Rokovací poriadok etickej komisie (smernice dekanky č. 3/2025 a 4/2025, účinné od 1. 1. 2026); žiadosti cez online formulár, aj pre záverečné práce; odpoveď do 10 pracovných dní
+  - PriF: vzor písomného informovaného súhlasu, žiadosť o stanovisko k projektu s ľudskými subjektmi; termíny 15. marca a 15. septembra
+  - FM: Etická rada (VP FM č. 3/2023), formuláre SK/EN pre zamestnancov, doktorandov a záverečné práce
+  - FiF, Katedra pedagogiky: od 2025/2026 povinné schválenie výskumu pre teoreticko-empirické záverečné práce pred zberom dát; odpoveď spravidla do 30 pracovných dní
+  - Celouniverzitný predpis o etickej komisii výskumu som verejne nenašiel **[D]**
 - Kódex výskumnej integrity a etiky na Slovensku a Národná komisia pre výskumnú integritu a etiku **[O]**
 
 ### 3.8 Odborná prax a stáže **[D, navrhnutá kapitola nad rámec zadania]**
@@ -171,7 +207,7 @@ Navrhované interaktívne prvky **[D, rozhodnutie o forme ešte nepadlo]**:
 4.7 Postup pri incidente (jednostranový leták)
 4.8 Slovník pojmov
 
-**[D]** Ak UK už má vlastné vzory (súhlasy, informačné povinnosti), manuál má odkazovať na ne a nevytvárať konkurenčné verzie.
+Manuál má odkazovať na existujúce vzory UK a fakúlt (pozri 3.2 a 3.7) a vlastné vzory vytvárať len tam, kde žiadne nie sú. Vzory dostupné len po prihlásení treba overiť **[D]**.
 
 ---
 
@@ -183,12 +219,17 @@ Navrhované interaktívne prvky **[D, rozhodnutie o forme ešte nepadlo]**:
 - Úrad na ochranu osobných údajov SR: https://dataprotection.gov.sk
 
 ### Predpisy a dokumenty UK
-- Ochrana osobných údajov na UK, kontakt na zodpovednú osobu, tabuľka účelov spracúvania **[O]**: https://uniba.sk/en/privacy-policy/
+- Ochrana osobných údajov na UK, kontakt na zodpovednú osobu, tabuľka účelov spracúvania **[O]**: https://uniba.sk/ochrana-osobnych-udajov/ (EN: https://uniba.sk/en/privacy-policy/)
+- VP UK č. 13/2020, Smernica rektora o ochrane osobných údajov na UK, účinná od 18. 9. 2020 **[O]**: https://uniba.sk/fileadmin/ruk/legislativa/2020/Vp_2020_13.pdf
+- Register vnútorných predpisov UK, BOZP a ochrana osobných údajov: https://uniba.sk/o-univerzite/legislativa/vecny-register/d-zamestnanci-uk-a-vnutorna-sprava-uk/6-bozp-a-ochrana-osobnych-udajov/
+- VP UK č. 2/2024, Smernica rektora k používaniu nástrojov umelej inteligencie **[O]**: https://uniba.sk/fileadmin/ruk/legislativa/2024/VP_2024_02.pdf
+- Usmernenie k používaniu softvérových nástrojov (2020) **[O]**: https://uniba.sk/swnastroje/
 - VP UK č. 32/2023, Smernica rektora o základných náležitostiach záverečných prác, rigoróznych prác a habilitačných prác **[O]**
 - VP UK č. 29/2025, Smernica rektora o zvyšovaní inštitucionálnej odolnosti UK **[O]**: https://uniba.sk/fileadmin/ruk/legislativa/2025/VP_2025_29.pdf
 - VP UK č. 1/2006, registratúrny poriadok a plán **[O, aktuálnosť overiť]**: https://uniba.sk/fileadmin/ruk/legislativa/2006/Vp_2006_01.pdf
-- Vnútorný predpis UK o ochrane osobných údajov **[D, verejne som ho nenašiel; overiť, či existuje]**
-- Predpis UK o etickej komisii a etike výskumu **[D, verejne som ho nenašiel]**
+- CePIT: https://uniba.sk/o-univerzite/rektorat-uk/cit/citps/cepit/
+- Etické komisie fakúlt: FSEV https://fses.uniba.sk/o-fakulte/eticka-komisia/ · PriF https://fns.uniba.sk/o-fakulte/akademicke-organy-a-fora/eticka-komisia/ · FM https://www.fm.uniba.sk/o-fakulte/eticka-rada-fm-uk/ · FiF KPED https://fphil.uniba.sk/etickakomisiakped/
+- Metodické usmernenia k VP 13/2020 (rozdelenie zodpovednosti, koordinátori, DPIA) **[D, verejne som ich nenašiel]**
 
 ### Odporúčané metodiky
 - Usmernenia Európskeho výboru pre ochranu údajov (EDPB): súhlas, pseudonymizácia, DPIA, porušenie ochrany
@@ -198,8 +239,12 @@ Navrhované interaktívne prvky **[D, rozhodnutie o forme ešte nepadlo]**:
 
 ## 6. Otvorené otázky pre zodpovednú osobu UK
 
-1. Kedy je pri študentskom výskume prevádzkovateľom UK a kedy študent?
-2. Existuje interný vnútorný predpis UK o ochrane osobných údajov a interné vzory súhlasov?
-3. Aký je interný postup a kontakt na hlásenie porušenia ochrany osobných údajov?
-4. Ktoré cloudové a AI nástroje sú na UK schválené na spracúvanie osobných údajov?
-5. Kto na UK posudzuje DPIA a ako súvisí s etickými komisiami fakúlt?
+Stav k 12. 12. 2026 podľa verejných zdrojov. Nedohľadateľnosť dokumentu neznamená, že neexistuje; časť pravidiel môže byť dostupná len po prihlásení.
+
+| # | Otázka | Čo je overené | Čo zostáva otvorené |
+|---|---|---|---|
+| 1 | Kedy je pri študentskom výskume prevádzkovateľom UK a kedy študent? | Kritériá vyplývajú z čl. 4 bod 7 GDPR a usmernení EDPB | Metodika UK pre záverečné práce a projekty |
+| 2 | Existuje vnútorný predpis UK o ochrane osobných údajov a vzory súhlasov? | Áno, VP 13/2020; fakultné vzory informovaného súhlasu (PriF, FSEV, FM, FiF KPED) | Metodické usmernenia k VP 13/2020; celouniverzitné vzory súhlasu a informácie pre respondentov |
+| 3 | Aký je postup a kontakt na hlásenie porušenia ochrany osobných údajov? | dpo@uniba.sk, CePIT 02/9010 4444, kompetencie podľa čl. V a VI VP 13/2020 | Formulár, postup eskalácie, dostupnosť mimo pracovného času, zoznam koordinátorov fakúlt |
+| 4 | Ktoré cloudové a AI nástroje sú schválené na spracúvanie osobných údajov? | Usmernenie k softvérovým nástrojom (preverenie sprostredkovateľa, DPA); VP 2/2024 o AI | Prehľad schváleného softvéru podľa kategórií údajov, ktorý má viesť CIT |
+| 5 | Kto posudzuje DPIA a ako súvisí s etickými komisiami fakúlt? | Splnomocnenie na metodiku DPIA v čl. VIII ods. 1 písm. d) VP 13/2020; etické komisie fakúlt | Samotná metodika DPIA, mechanizmus schvaľovania, prepojenie s etickými komisiami |
