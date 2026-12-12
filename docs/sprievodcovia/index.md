@@ -28,6 +28,12 @@ Krátki sprievodcovia, ktorí vám po pár otázkach povedia, ako to je vo vašo
 
     Pri záverečnej práci, v projekte alebo s partnerom.
 
+-   :material-account-arrow-right: **[Niekto chce údaje o človeku. Smiem ich dať?](ziadosti-o-udaje.md)**
+
+    ---
+
+    Rodič, polícia, exekútor, novinár alebo sám človek, o ktorého ide.
+
 -   :material-clipboard-text: **[Je môj dotazník naozaj anonymný?](../situacie/dotaznik.md#tyka-sa-ma-to)**
 
     ---

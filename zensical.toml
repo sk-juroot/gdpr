@@ -30,10 +30,18 @@ nav = [
       { "Zdieľam, zverejňujem alebo archivujem dáta" = "situacie/vyskumne-data.md" },
       { "Chcem, aby sa ľudia v dátach nedali spoznať" = "situacie/anonymizacia.md" },
     ] },
+    { "Vybavujem agendu" = [
+      { "Vybavujem študijnú agendu" = "situacie/studijna-agenda.md" },
+      { "Vybavujem personálnu a mzdovú agendu" = "situacie/personalna-agenda.md" },
+      { "Vybavujem poštu, zmluvy a podania" = "situacie/posta-a-zmluvy.md" },
+      { "Spravujem systémy, kamery a vstupy" = "situacie/systemy-a-kamery.md" },
+      { "Fotím podujatie alebo posielam newsletter" = "situacie/podujatia.md" },
+    ] },
     { "Podľa toho, kto som" = [
       { "Som študent/ka" = "roly/studenti.md" },
       { "Učím" = "roly/vyucujuci.md" },
       { "Robím výskum" = "roly/vyskumnici.md" },
+      { "Pracujem v administratíve" = "roly/administrativa.md" },
     ] },
   ] },
   { "Niečo sa pokazilo" = "situacie/unik-udajov.md" },
@@ -42,12 +50,14 @@ nav = [
     { "Musím od ľudí pýtať súhlas?" = "sprievodcovia/suhlas.md" },
     { "Je môj projekt rizikový?" = "sprievodcovia/dpia.md" },
     { "Kto za údaje zodpovedá?" = "sprievodcovia/prevadzkovatel.md" },
+    { "Niekto chce údaje o človeku" = "sprievodcovia/ziadosti-o-udaje.md" },
   ] },
   { "Na stiahnutie" = [
     "prilohy/index.md",
     { "Informácia pre účastníkov (generátor)" = "prilohy/informacia-pre-respondentov.md" },
     { "Kontrolný zoznam pred zberom" = "prilohy/kontrolny-zoznam-zber.md" },
     { "Postup pri incidente" = "prilohy/postup-pri-incidente.md" },
+    { "Ako dlho uchovávať dokumenty" = "prilohy/lehoty-uchovavania.md" },
   ] },
   { "Komu napísať" = "kontakty.md" },
   { "Predpisy a zdroje" = [
