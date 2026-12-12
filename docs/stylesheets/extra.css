@@ -418,3 +418,30 @@ body[data-gdpr-rola="administrativa"] .md-typeset .gdpr-rola[data-rola="administ
 .ga-rect.ga-rucny:hover, .ga-rect.ga-rucny:focus-visible { outline: 3px solid var(--gw-warn); }
 .ga-kreslim { pointer-events: none; opacity: .7; }
 .md-typeset .ga-tile-siroka { max-width: 40em; }
+/* Náhľad Wordu ako vo Worde */
+.ga-nahlad.ga-docx { white-space: normal; background: var(--md-default-fg-color--lightest); padding: 1em; font-size: .85em; line-height: 1.5; }
+.ga-docx-strana {
+  background: #fff; color: #1a1a1a; max-width: 46em; margin: 0 auto; padding: 2.5em 3em;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .25); font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif; white-space: pre-wrap;
+}
+.ga-docx-strana .ga-docx-p { margin: 0 0 .6em; }
+.ga-docx-strana h1.ga-docx-p, .ga-docx-strana h2.ga-docx-p, .ga-docx-strana h3.ga-docx-p,
+.ga-docx-strana h4.ga-docx-p, .ga-docx-strana h5.ga-docx-p, .ga-docx-strana h6.ga-docx-p { color: #1f3864; font-weight: 600; margin: 1em 0 .5em; }
+.ga-docx-strana h1.ga-docx-p { font-size: 1.7em; } .ga-docx-strana h2.ga-docx-p { font-size: 1.35em; } .ga-docx-strana h3.ga-docx-p { font-size: 1.15em; }
+.ga-docx-li { display: list-item; list-style: disc; }
+.ga-docx-tab { display: inline-block; width: 2.5em; }
+.ga-docx-tabulka-obal { overflow-x: auto; margin: 0 0 .8em; }
+.ga-docx-strana table.ga-docx-tab-tabulka { border-collapse: collapse; width: 100%; font-size: 1em; display: table; }
+.ga-docx-strana .ga-docx-tab-tabulka td { border: 1px solid #999; padding: .3em .5em; vertical-align: top; }
+.ga-docx-strana .ga-docx-tab-tabulka td .ga-docx-p { margin: 0; }
+.ga-docx-hlavicka, .ga-docx-pata, .ga-docx-poznamky { color: #444; font-size: .9em; border: 1px dashed #bbb; padding: .4em .6em; margin: 0 0 1em; position: relative; }
+.ga-docx-pata, .ga-docx-poznamky { margin: 1em 0 0; }
+.ga-docx-hlavicka::before, .ga-docx-pata::before, .ga-docx-poznamky::before {
+  content: attr(data-popis); display: block; font-size: .8em; color: #555; font-family: var(--md-text-font-family, sans-serif); margin-bottom: .2em;
+}
+.ga-docx-pole { border: 1px solid #ccc; padding: .3em .5em; margin: .3em 0; }
+.ga-docx-img { max-width: 100%; height: auto; vertical-align: middle; }
+.ga-docx-skryty { border-bottom: 1px dotted #a35400; color: #6b3a00; }
+.ga-docx-odkaz { color: #0b4f9c; text-decoration: underline; }
+.ga-docx-strana .ga-n { outline-color: #555; }
+.ga-docx-strana .ga-n.ga-zap { background: #000; color: #fff; outline-color: #000; }

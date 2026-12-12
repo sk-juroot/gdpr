@@ -7,6 +7,7 @@
 import { KATEGORIE, ZAKLADNE, hladaj, vsetkyVyskyty } from "./detekcia.mjs";
 import * as F from "./formaty.mjs";
 import * as M from "./model.mjs";
+import { vykresliDocx } from "./docx-nahlad.mjs";
 
 const KROKY = [
   { id: "vstup", title: "Dokument" },
@@ -479,32 +480,49 @@ export function spusti(root, zaklad) {
   }
 
   function nahladText(wrap, prepni) {
-    const box = el("div", { class: "ga-nahlad", tabindex: "0", role: "region", "aria-label": "Náhľad dokumentu s vyznačenými údajmi" });
+    const docx = s.dok.typ === "docx";
+    const box = el("div", { class: "ga-nahlad" + (docx ? " ga-docx" : ""), tabindex: "0", role: "region", "aria-label": "Náhľad dokumentu s vyznačenými údajmi" });
     wrap.append(box);
-    function obnov() {
-      box.textContent = "";
+
+    // vloží úsek textu [a, b) s označenými nálezmi
+    function kusy(a, b, kam) {
       const text = s.dok.text;
-      let pos = 0;
-      const frag = document.createDocumentFragment();
+      let pos = a;
       for (const n of s.nalezy) {
-        if (n.start > pos) frag.append(el("span", { "data-o": pos }, text.slice(pos, n.start)));
-        const m = el("mark", { class: "ga-n" + (n.zap ? " ga-zap" : ""), "data-o": n.start, "data-k": n.k, title: KATEGORIE[n.kat].nazov }, text.slice(n.start, n.end));
+        if (n.end <= a || n.start >= b) continue;
+        const z = Math.max(n.start, a);
+        const k = Math.min(n.end, b);
+        if (z > pos) kam.append(el("span", { "data-o": pos }, text.slice(pos, z)));
+        const m = el("mark", { class: "ga-n" + (n.zap ? " ga-zap" : ""), "data-o": z, "data-f": n.start, "data-k": n.k, title: KATEGORIE[n.kat].nazov }, text.slice(z, k));
         m.addEventListener("click", () => { if (!window.getSelection().toString()) prepni(n); });
-        frag.append(m);
-        pos = n.end;
+        kam.append(m);
+        pos = k;
       }
-      if (pos < text.length) frag.append(el("span", { "data-o": pos }, text.slice(pos)));
-      box.append(frag);
+      if (pos < b) kam.append(el("span", { "data-o": pos }, text.slice(pos, b)));
+    }
+
+    async function obnov() {
+      const y = box.scrollTop;
+      if (docx) {
+        const nove = el("div");
+        await vykresliDocx(s.dok, nove, (seg, kam) => kusy(seg.start, seg.end, kam));
+        box.textContent = "";
+        box.append(...nove.childNodes);
+      } else {
+        box.textContent = "";
+        kusy(0, s.dok.text.length, box);
+      }
+      box.scrollTop = y;
     }
     function zvyrazni(k) {
       for (const m of box.querySelectorAll("mark")) {
         if (m.dataset.k !== k) continue;
-        const n = s.nalezy.find((x) => x.start === +m.dataset.o);
+        const n = s.nalezy.find((x) => x.start === +m.dataset.f);
         m.classList.toggle("ga-zap", !!(n && n.zap));
       }
     }
     function ukaz(n) {
-      const m = box.querySelector(`mark[data-o="${n.start}"]`);
+      const m = box.querySelector(`mark[data-f="${n.start}"]`);
       if (!m) return;
       m.scrollIntoView({ behavior: "smooth", block: "center" });
       m.classList.add("ga-blik");

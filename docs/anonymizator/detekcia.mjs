@@ -98,7 +98,8 @@ function hladajVzory(text) {
     return platneRodneCislo(c);
   });
 
-  pridajVzor(out, text, /\b[A-Z]{2}\d{2}(?:[ ]?[A-Z0-9]{4}){2,7}(?:[ ]?[A-Z0-9]{1,4})?\b/g, "ucet", (g) => platnyIban(g));
+  pridajVzor(out, text, /\b[A-Z]{2}\d{2}(?:[ ]?[A-Z0-9]{4}){2,7}(?:[ ]?[A-Z0-9]{1,4})?\b/g, "ucet", (g, m, i) =>
+    platnyIban(g) || /iban|účet|účtu|č\.\s?ú\./.test(kontextPred(text, i, 20)));
   // staršie číslo účtu 000000-1234567890/0900, len pri slove účet
   pridajVzor(out, text, /(?<![\d/])(?:\d{1,6}-)?\d{2,10}\/\d{4}(?!\d)/g, "ucet", (g, m, i) =>
     /(účet|účtu|účte|č\.\s?ú\.|banka|banky|iban|bankové spojenie)/.test(kontextPred(text, i, 40)));
@@ -137,11 +138,11 @@ function hladajVzory(text) {
 
 function hladajAdresy(text, out) {
   // PSČ a obec: 811 08 Bratislava, 040 01 Košice‑Juh
-  const rePsc = new RegExp(`(?<![\\d])\\d{3}\\s?\\d{2}\\s+${L}[${l}]+(?:[\\s-]+(?:${L}[${l}]+|nad|pod|pri|\\d{1,2}))*`, "gu");
+  const rePsc = new RegExp(`(?<![\\d])\\d{3}[ \\u00a0]?\\d{2}[ \\u00a0]+${L}[${l}]+(?:(?:[ \\u00a0]+|-)(?:${L}[${l}]+|nad|pod|pri|\\d{1,2}))*`, "gu");
   // ulica s číslom: Mlynská dolina 12, Šafárikovo nám. 6, Hlavná 12/A
   const reUlica = new RegExp(
     `(?:\\b(?:ul\\.|ulica|ulici|nám\\.|námestie|námestí|trieda|cesta)\\s+)?` +
-    `${L}[${l}]+(?:\\s(?:${L}[${l}]+|nám\\.|ul\\.|dolina|námestie|nábrežie|cesta|trieda|ulica)){0,3}\\s\\d{1,4}(?:\\/\\d{1,4}[a-zA-Z]?|\\/[A-Z])?[a-zA-Z]?\\b`, "gu");
+    `${L}[${l}]+(?:[ \\u00a0](?:${L}[${l}]+|nám\\.|ul\\.|dolina|námestie|nábrežie|cesta|trieda|ulica)){0,3}[ \\u00a0]\\d{1,4}(?:\\/\\d{1,4}[a-zA-Z]?|\\/[A-Z])?[a-zA-Z]?\\b`, "gu");
   const kluc = /(bytom|bydlisk|adres|trvalý pobyt|trvalého pobytu|sídl|ulica|ulici|ul\.|býva)/;
   const ulicaPripona = /(ská|cká|ná|ova|ovo|ho|ia|ie|ého|á|é|ová)$/;
   const nazvyVecne = /^(Kapitola|Tabuľka|Obrázok|Graf|Príloha|Článok|Strana|Bod|Odsek|Rok|Verzia|Krok|Otázka|Skupina|Trieda|Miestnosť|Číslo|Zákon|Vyhláška|Nariadenie)$/;
@@ -274,7 +275,7 @@ export function zlucNalezy(nalezy) {
  */
 export function hladaj(text) {
   const vzory = hladajVzory(text);
-  const mena = hladajMena(text).filter((n) => !vzory.some((v) => v.start < n.end && n.start < v.end));
+  const mena = hladajMena(text).filter((n) => !vzory.some((v) => v.kat !== "adresa" && v.start < n.end && n.start < v.end));
   // adresa nesmie pohltiť meno (napr. „Ján Novák 12“) – prednosť má meno
   const adresy = vzory.filter((v) => v.kat === "adresa");
   const ostatne = vzory.filter((v) => v.kat !== "adresa");
