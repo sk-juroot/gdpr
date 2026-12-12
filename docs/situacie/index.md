@@ -95,4 +95,42 @@ Vyberte, čo práve riešite. Každá stránka vám najprv povie, či sa vás to
 
 </div>
 
+## Vybavujem agendu
+
+Pre zamestnancov študijných oddelení, personálnych oddelení, učtární, podateľní, sekretariátov, IT a vrátnic. Prehľad je na stránke [Pracujem v administratíve](../roly/administrativa.md).
+
+<div class="grid cards" markdown>
+
+-   :material-account-school: **[Vybavujem študijnú agendu](studijna-agenda.md)**
+
+    ---
+
+    Prijímacie konanie, AIS2, potvrdenia, exporty zoznamov.
+
+-   :material-badge-account: **[Vybavujem personálnu a mzdovú agendu](personalna-agenda.md)**
+
+    ---
+
+    Výberové konania, osobné spisy, PN, výplatné pásky.
+
+-   :material-email-multiple: **[Vybavujem poštu, zmluvy a podania](posta-a-zmluvy.md)**
+
+    ---
+
+    Elektronická schránka, zverejňovanie zmlúv, sťažnosti, vyraďovanie.
+
+-   :material-cctv: **[Spravujem systémy, kamery a vstupy](systemy-a-kamery.md)**
+
+    ---
+
+    Prístupy, logy, kamerové záznamy, kniha návštev.
+
+-   :material-camera: **[Fotím podujatie alebo posielam newsletter](podujatia.md)**
+
+    ---
+
+    Fotky z podujatí, deti, registrácie, pozvánky.
+
+</div>
+
 Nenašli ste svoju situáciu? Skúste [rýchle otázky](../sprievodcovia/index.md) alebo napíšte na [dpo@uniba.sk](mailto:dpo@uniba.sk).

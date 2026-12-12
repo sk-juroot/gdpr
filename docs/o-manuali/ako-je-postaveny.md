@@ -42,7 +42,7 @@ Rozhodovací sprievodcovia sa volajú podľa otázky používateľa, nie podľa 
 
 | Sekcia | Čo v nej je | Pre koho |
 |---|---|---|
-| **Čo idem robiť** | Stránky činností podľa skupín: zbieram údaje od ľudí, učím, používam nástroje, vediem výskum | Každý, hlavný vstup |
+| **Čo idem robiť** | Stránky činností podľa skupín: zbieram údaje od ľudí, učím, používam nástroje, vediem výskum, vybavujem agendu | Každý, hlavný vstup |
 | **Niečo sa pokazilo** | Únik, strata, zlý adresát, phishing | Každý, v strese, preto na najvyššej úrovni |
 | **Rýchle otázky** | Interaktívni sprievodcovia | Kto má konkrétnu pochybnosť |
 | **Na stiahnutie** | Vzory a kontrolné zoznamy | Kto už vie, čo potrebuje |
@@ -50,6 +50,8 @@ Rozhodovací sprievodcovia sa volajú podľa otázky používateľa, nie podľa 
 | **Komu napísať** | Kontakty a etické komisie | Každý |
 
 Stránky pre študentov, vyučujúcich a výskumníkov zostávajú ako rozcestníky: vyberajú z činností tie, ktoré daná skupina rieši najčastejšie, a pridávajú krátke odpovede na bežné otázky. Obsah sa tak neopakuje na viacerých miestach.
+
+Administratívni zamestnanci (študijné a personálne oddelenia, učtárne, podateľne, IT, vrátnice) sú sekundárni adresáti. Nemajú vlastnú hlavnú sekciu, ale skupinu činností *Vybavujem agendu* a rozcestník *Pracujem v administratíve*. Stránky, ktoré slúžia obom skupinám, sú zaradené tam, kde ich nájdu aj študenti a učitelia: sprievodca *Niekto chce údaje o človeku* medzi rýchlymi otázkami a tabuľka lehôt uchovávania medzi prílohami.
 
 ## Šablóna stránky činnosti
 

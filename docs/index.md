@@ -61,7 +61,7 @@ Krátki sprievodcovia vám po pár otázkach povedia, ako to je vo vašom prípa
 
 ## Podľa toho, kto ste
 
-[Som študent/ka](roly/studenti.md){ .md-button } [Učím](roly/vyucujuci.md){ .md-button } [Robím výskum](roly/vyskumnici.md){ .md-button }
+[Som študent/ka](roly/studenti.md){ .md-button } [Učím](roly/vyucujuci.md){ .md-button } [Robím výskum](roly/vyskumnici.md){ .md-button } [Pracujem v administratíve](roly/administrativa.md){ .md-button }
 
 !!! warning "Toto nie je právne stanovisko"
     Manuál slúži na orientáciu a vzdelávanie. Pri konkrétnych a sporných situáciách sa obráťte na [zodpovednú osobu UK](kontakty.md) (dpo@uniba.sk) a riaďte sa platnými vnútornými predpismi univerzity. Presné znenie zákonov a predpisov nájdete v časti [Predpisy a zdroje](zaklady/index.md).

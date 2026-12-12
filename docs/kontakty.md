@@ -7,6 +7,8 @@
 | nastavenie Teams, OneDrive, Moodle, nový softvér | CePIT, 02/9010 4444, [cepit@uniba.sk](mailto:cepit@uniba.sk) |
 | etické posúdenie výskumu | [etickej komisii fakulty](#eticke-komisie-fakult) |
 | záverečnú prácu | najprv vedúcemu práce alebo školiteľovi |
+| oznámenie protispoločenskej činnosti | Útvaru vnútornej kontroly UK, [protispolocenska.cinnost@uniba.sk](mailto:protispolocenska.cinnost@uniba.sk) |
+| sexuálne obťažovanie | dôvernej osobe, [stopobtazovaniu1@uniba.sk](mailto:stopobtazovaniu1@uniba.sk) alebo [stopobtazovaniu2@uniba.sk](mailto:stopobtazovaniu2@uniba.sk) |
 
 ## Kontakty na univerzite
 
@@ -22,7 +24,7 @@ Ochrana osobných údajov a výskum:
 - [VP UK č. 13/2020, Smernica rektora o ochrane osobných údajov na UK](https://uniba.sk/fileadmin/ruk/legislativa/2020/Vp_2020_13.pdf)
 - [VP UK č. 21/2026, Smernica rektora o základných náležitostiach záverečných, rigoróznych a habilitačných prác](https://uniba.sk/fileadmin/ruk/legislativa/2026/VP_2026_21.pdf) (od 27. 10. 2026, nahradila VP UK č. 32/2023)
 - [VP UK č. 19/2025 o príprave, realizácii a správe vedeckovýskumných projektov](https://uniba.sk/fileadmin/ruk/legislativa/2025/VP_2025_19.pdf) (čl. 4 ods. 8 a 9: uchovávanie dát a etické posúdenie)
-- VP UK č. 1/2006, Registratúrny poriadok a registratúrny plán UK (lehoty uchovávania písomností)
+- [VP UK č. 1/2006, Registratúrny poriadok a registratúrny plán UK](https://uniba.sk/fileadmin/ruk/legislativa/2006/Vp_2006_01.pdf) (lehoty uchovávania písomností, prehľad v tabuľke [Ako dlho uchovávať dokumenty](prilohy/lehoty-uchovavania.md))
 
 Umelá inteligencia a softvér:
 
@@ -35,6 +37,15 @@ Informačná bezpečnosť:
 - [Príkaz rektora UK č. 4/2024 o niektorých otázkach informačnej bezpečnosti](https://uniba.sk/fileadmin/ruk/legislativa/2024/PR_2024_04.pdf) (zákaz presmerovania e‑mailu, viacfaktorové overenie, zákaz verejných tímov v Teams)
 - [VP UK č. 41/2023, Zabezpečenie informačnej bezpečnosti na UK](https://uniba.sk/fileadmin/ruk/legislativa/2023/Vp_2023_41.pdf)
 - VP UK č. 12/2009 (bezpečnostná politika informačného systému UK) a VP UK č. 2/2011 (pravidlá informačnej bezpečnosti UK)
+- [Príkaz rektora UK č. 2/2024](https://uniba.sk/fileadmin/ruk/legislativa/2024/PR_2024_02.pdf) o elektronických schránkach a [Príkaz rektora UK č. 8/2024](https://uniba.sk/fileadmin/ruk/legislativa/2024/PR_2024_08.pdf) o bezpečnosti
+
+Administratíva a vnútorná správa:
+
+- [VP UK č. 2/2020](https://uniba.sk/fileadmin/ruk/legislativa/2020/Vp_2020_02.pdf) o evidencii a zverejňovaní zmlúv (čl. 4: čo sa pred zverejnením odstraňuje)
+- [VP UK č. 26/2022](https://uniba.sk/fileadmin/ruk/legislativa/2022/Vp_2022_26.pdf) o oznamovaní protispoločenskej činnosti a ochrane oznamovateľov
+- [VP UK č. 30/2022](https://uniba.sk/fileadmin/ruk/legislativa/2022/Vp_2022_30.pdf) o riešení prípadov sexuálneho obťažovania
+- [VP UK č. 33/2025](https://uniba.sk/fileadmin/ruk/legislativa/2025/VP_2025_33.pdf), kľúčový a návštevný poriadok hlavnej budovy UK
+- [Príkaz rektora UK č. 10/2009](https://uniba.sk/fileadmin/ruk/legislativa/2009/Pr_2009_10.pdf) o evidencii výsledkov štúdia v AiS2
 
 Všetky predpisy: [Register vnútorných predpisov UK – BOZP a ochrana osobných údajov](https://uniba.sk/o-univerzite/legislativa/vecny-register/d-zamestnanci-uk-a-vnutorna-sprava-uk/6-bozp-a-ochrana-osobnych-udajov/).
 

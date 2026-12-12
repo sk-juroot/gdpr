@@ -574,6 +574,110 @@
           refs: ["čl. 4 bod 7 GDPR", "<a href='../../kontakty/'>Komu napísať</a>"]
         }
       }
+    },
+
+    /* ------------------------------------------------------------------ */
+    ziadosti: {
+      title: "Niekto chce údaje o človeku. Smiem ich dať?",
+      start: "kto",
+      nodes: {
+        kto: {
+          type: "question",
+          text: "Kto údaje žiada?",
+          options: [
+            { label: "Sám človek, o ktorého údaje ide", next: "sam" },
+            { label: "Rodič, partner, známy alebo iný súkromný človek", next: "r_blizky" },
+            { label: "Polícia, prokuratúra alebo súd", next: "pisomne" },
+            { label: "Exekútor, poisťovňa, úrad práce, daňový úrad či iný úrad", next: "pisomne" },
+            { label: "Novinár alebo verejnosť (žiadosť o informácie)", next: "r_info" },
+            { label: "Firma, iná škola alebo výskumník", next: "r_firma" }
+          ]
+        },
+        sam: {
+          type: "question",
+          text: "Čo chce?",
+          options: [
+            { label: "Bežný doklad: potvrdenie o štúdiu, výpis známok, kópiu svojej zmluvy", next: "r_bezne" },
+            { label: "Vedieť, aké údaje o ňom UK má, opraviť ich, vymazať alebo namieta", next: "r_prava" }
+          ]
+        },
+        pisomne: {
+          type: "question",
+          text: "Máte písomnú žiadosť, v ktorej je uvedený zákon a účel?",
+          help: "Telefonát alebo e‑mail z neovereného účtu nestačí.",
+          options: [
+            { label: "Áno", next: "r_urad" },
+            { label: "Nie, len telefonát alebo neoverený e‑mail", next: "r_bez_ziadosti" }
+          ]
+        },
+
+        r_bezne: {
+          type: "result",
+          level: "ok",
+          title: "Vybavte ako doteraz",
+          body:
+            "<p>Bežné doklady o vlastnom štúdiu alebo práci vydávajte tak, ako je na vašom pracovisku zvykom. Overte len, že ide naozaj o daného človeka (univerzitný e‑mail, osobne s preukazom).</p>",
+          refs: ["čl. 12 ods. 6 GDPR"]
+        },
+        r_prava: {
+          type: "result",
+          level: "warn",
+          title: "Hneď to posuňte zodpovednej osobe UK",
+          body:
+            "<p>Ide o uplatnenie práv dotknutej osoby. UK musí odpovedať <strong>do 1 mesiaca</strong> od doručenia, výnimočne s predĺžením o 2 mesiace. Lehota beží od chvíle, keď žiadosť prišla na univerzitu.</p>" +
+            "<ul><li>Žiadosť pošlite na dpo@uniba.sk ešte v ten deň.</li>" +
+            "<li>Pripravte podklady zo svojej agendy (aké údaje o človeku vediete a kde).</li>" +
+            "<li>Sami nič nemažte, kým zodpovedná osoba nerozhodne. Časť dokumentov musí UK uchovať podľa zákona.</li></ul>",
+          refs: ["čl. 12 ods. 3 a čl. 15 až 22 GDPR", "<a href='https://uniba.sk/o-univerzite/uradna-vyveska/ochrana-osobnych-udajov/prava-dotknutej-osoby-pri-spracuvani-osobnych-udajov/' target='_blank' rel='noopener'>Práva dotknutej osoby na UK</a>"]
+        },
+        r_blizky: {
+          type: "result",
+          level: "stop",
+          title: "Nič neposkytujte",
+          body:
+            "<p>Študenti aj zamestnanci sú dospelí. O štúdiu, zdraví, plate ani pobyte nič nepovedzte, ani to, či na UK študujú alebo pracujú.</p>" +
+            "<p>Poraďte, nech sa ozve priamo ten, o koho ide, alebo nech žiadateľ prinesie jeho písomné splnomocnenie.</p>",
+          refs: ["čl. 6 GDPR", "VP UK č. 2/2011, čl. 27 ods. 4"]
+        },
+        r_urad: {
+          type: "result",
+          level: "info",
+          title: "Poskytnite len to, čo žiada zákon",
+          body:
+            "<ul><li>Overte, že žiadosť prišla naozaj od úradu (elektronická schránka, podpis, spätné zavolanie na oficiálne číslo).</li>" +
+            "<li>Poskytnite len údaje, na ktoré sa žiadosť pýta.</li>" +
+            "<li>Odpoveď pripravte s právnym oddelením. Mzdové veci vybavuje mzdová učtáreň, študijné študijné oddelenie.</li>" +
+            "<li>Pri polícii a súde dajte vedieť aj zodpovednej osobe UK.</li></ul>",
+          refs: ["čl. 6 ods. 1 písm. c) GDPR", "§ 79 ods. 3 zákona č. 18/2018 Z. z."]
+        },
+        r_bez_ziadosti: {
+          type: "result",
+          level: "stop",
+          title: "Požiadajte o písomnú žiadosť",
+          body:
+            "<p>Do telefónu ani na neoverený e‑mail údaje neposkytujte. Podvodníci sa často vydávajú za políciu, exekútora alebo banku.</p>" +
+            "<p>Požiadajte o písomnú žiadosť s uvedením zákona a účelu, ideálne do elektronickej schránky fakulty.</p>",
+          refs: ["čl. 32 GDPR", "<a href='../../situacie/unik-udajov/'>Niečo sa pokazilo</a>"]
+        },
+        r_info: {
+          type: "result",
+          level: "info",
+          title: "Postupujte podľa zákona o slobodnom prístupe k informáciám",
+          body:
+            "<p>Žiadosť zaevidujte a posuňte tomu, kto na fakulte infožiadosti vybavuje. Lehoty sú krátke.</p>" +
+            "<p>Informácie o súkromí konkrétneho človeka sa sprístupňujú len vtedy, ak to ustanovuje zákon, alebo s jeho písomným súhlasom. O otázke na plat konkrétneho zamestnanca rozhoduje právne oddelenie.</p>",
+          refs: ["§ 9 zákona č. 211/2000 Z. z."]
+        },
+        r_firma: {
+          type: "result",
+          level: "stop",
+          title: "Zoznamy ľudí nedávajte",
+          body:
+            "<p>Zoznamy študentov či zamestnancov na marketing, nábor ani prieskum neposkytujte. Každý export osobných údajov mimo univerzitu musí byť schválený.</p>" +
+            "<p>Výskumník z UK, ktorý chce osloviť študentov, ide cez vedenie fakulty a zodpovednú osobu UK. Firma môže dať ponuku, ktorú fakulta rozošle sama.</p>",
+          refs: ["VP UK č. 2/2011, čl. 7 ods. 3", "<a href='../../situacie/dotaznik/'>Robím dotazník</a>"]
+        }
+      }
     }
   };
 
