@@ -110,3 +110,13 @@
   color: var(--md-default-fg-color--light);
   margin-bottom: 0;
 }
+
+/* Pruh s upozornením na vývojovú verziu */
+.md-banner {
+  background-color: #b71c1c;
+  color: #fff;
+}
+.md-banner__inner {
+  font-size: .75rem;
+  text-align: center;
+}
