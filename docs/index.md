@@ -1,4 +1,4 @@
-# Ochrana osobných údajov na UK, ľudsky
+# Ochrana osobných údajov na UK
 
 Robíte dotazník, nahrávate seminár, posielate známky alebo chcete niečo vložiť do ChatGPT? Takmer všetko, čo na univerzite robíme, sa dotýka údajov o ľuďoch. Tento manuál vám povie, kedy sa vás pravidlá týkajú a čo konkrétne urobiť, bez toho, aby ste museli poznať zákon.
 
