@@ -121,11 +121,23 @@
   font-size: .75rem;
   text-align: center;
 }
-.md-banner a,
-.md-banner a:hover,
-.md-banner a:focus {
-  color: inherit;
+/* odkaz v pruhu: vždy farba textu pruhu (aj pri hoveri a fokuse),
+   prevažuje nad všeobecným .md-typeset a:not(.md-button):hover */
+.md-banner .md-banner__inner a:not(.md-button),
+.md-banner .md-banner__inner a:not(.md-button):hover,
+.md-banner .md-banner__inner a:not(.md-button):focus,
+.md-banner .md-banner__inner a:not(.md-button):visited {
+  color: var(--gdpr-banner-fg);
   text-decoration: underline;
+}
+.md-banner .md-banner__inner a:not(.md-button):hover {
+  text-decoration-thickness: 2px;
+  text-underline-offset: .2em;
+}
+.md-banner .md-banner__inner a:not(.md-button):focus-visible {
+  outline: 3px solid var(--gdpr-banner-fg);
+  outline-offset: 2px;
+  border-radius: 2px;
 }
 
 /* Generátor dokumentov */
