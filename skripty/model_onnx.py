@@ -13,6 +13,7 @@ dáva rovnaké značky ako pôvodný.
 import argparse
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -22,6 +23,9 @@ import onnxruntime as ort
 import torch
 from onnxruntime.quantization import QuantType, quantize_dynamic
 from transformers import AutoModelForTokenClassification, AutoTokenizer
+
+# Značky podľa karty modelu crabz/slovakbert-ner (WikiANN, slovenčina)
+WIKIANN = ["O", "B-OSOBA", "I-OSOBA", "B-ORGANIZÁCIA", "I-ORGANIZÁCIA", "B-LOKALITA", "I-LOKALITA"]
 
 VETY = [
     "Rozhovor viedla Mgr. Jana Kováčová s respondentom Petrom Novákom z Banskej Bystrice.",
@@ -69,7 +73,12 @@ def main():
     # overenie: značky skomprimovaného modelu vs. pôvodného
     sess = ort.InferenceSession(q, providers=["CPUExecutionProvider"])
     zhoda = celkom = 0
-    id2label = {int(k): v for k, v in model.config.id2label.items()}
+    id2label = {int(k): str(v) for k, v in model.config.id2label.items()}
+    if all(re.fullmatch(r"(LABEL_)?\d+", v) for v in id2label.values()):
+        # crabz/slovakbert-ner má v config.json len čísla; názvy značiek sú na karte modelu
+        if len(id2label) != len(WIKIANN):
+            sys.exit("Neznáme značky modelu: " + repr(id2label))
+        id2label = dict(enumerate(WIKIANN))
     for v in VETY:
         enc = tok(v, return_tensors="pt")
         with torch.no_grad():
