@@ -38,6 +38,7 @@ nav = [
     "sprievodcovia/index.md",
     { "Potrebujem súhlas?" = "sprievodcovia/suhlas.md" },
     { "Potrebujem DPIA?" = "sprievodcovia/dpia.md" },
+    { "Kto je prevádzkovateľ?" = "sprievodcovia/prevadzkovatel.md" },
   ] },
   { "Prílohy" = [
     "prilohy/index.md",

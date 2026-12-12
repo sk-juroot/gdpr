@@ -121,3 +121,9 @@
   font-size: .75rem;
   text-align: center;
 }
+.md-banner a,
+.md-banner a:hover,
+.md-banner a:focus {
+  color: inherit;
+  text-decoration: underline;
+}

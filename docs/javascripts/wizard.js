@@ -318,6 +318,126 @@
           refs: ["čl. 5 GDPR"]
         }
       }
+    },
+
+    /* ------------------------------------------------------------------ */
+    prevadzkovatel: {
+      title: "Kto je prevádzkovateľ pri študentskom výskume?",
+      start: "anon",
+      nodes: {
+        anon: {
+          type: "question",
+          text: "Budú údaje od začiatku úplne anonymné?",
+          help: "Teda nezbierate mená, e‑maily, IP adresy, nahrávky ani kombinácie údajov, podľa ktorých by sa dal človek spoznať.",
+          options: [
+            { label: "Áno, úplne anonymné", next: "r_anonym" },
+            { label: "Nie, alebo si nie som istý/á", next: "projekt" }
+          ]
+        },
+        projekt: {
+          type: "question",
+          text: "Zbierate údaje v rámci projektu UK (grant, projekt pracoviska) podľa pokynov riešiteľa alebo výskumného tímu?",
+          help: "Napríklad ste pomocná sila v grantovom projekte alebo vaša práca je súčasťou projektu katedry.",
+          options: [
+            { label: "Áno", next: "r_uk" },
+            { label: "Nie", next: "doktorand" }
+          ]
+        },
+        doktorand: {
+          type: "question",
+          text: "Ste doktorand alebo zamestnanec UK a výskum je súčasťou vášho štúdia alebo práce na univerzite?",
+          options: [
+            { label: "Áno", next: "r_uk" },
+            { label: "Nie", next: "partner" }
+          ]
+        },
+        partner: {
+          type: "question",
+          text: "Rozhoduje o tom, na čo a ako sa údaje použijú, spolu s vami aj iná organizácia?",
+          help: "Napríklad nemocnica, škola alebo firma, ktorá určuje, aké údaje sa zbierajú a čo sa s nimi stane, a výsledky využije aj pre seba.",
+          options: [
+            { label: "Áno", next: "r_spolocni" },
+            { label: "Nie", next: "zaverecna" }
+          ]
+        },
+        zaverecna: {
+          type: "question",
+          text: "Ide o bakalársku, diplomovú alebo rigoróznu prácu pod vedením školiteľa?",
+          options: [
+            { label: "Áno", next: "r_zaverecna" },
+            { label: "Nie", next: "samostatne" }
+          ]
+        },
+        samostatne: {
+          type: "question",
+          text: "Rozhodujete sami o účele aj o spôsobe spracúvania (téma, aké údaje, aké nástroje, ako dlho ich uchováte) a mimo úloh univerzity?",
+          options: [
+            { label: "Áno, všetko rozhodujem sám/sama", next: "r_student" },
+            { label: "Nie, alebo si nie som istý/á", next: "r_nejasne" }
+          ]
+        },
+
+        r_anonym: {
+          type: "result",
+          level: "ok",
+          title: "Pri skutočne anonymných údajoch sa otázka prevádzkovateľa nerieši",
+          body:
+            "<p>GDPR sa na anonymné údaje nevzťahuje. Overte si však, že sú naozaj anonymné. Pri malých skupinách a voľných odpovediach to často neplatí.</p>",
+          refs: ["Odôvodnenie 26 GDPR", "<a href='../../situacie/anonymizacia/'>Anonymizácia</a>"]
+        },
+        r_uk: {
+          type: "result",
+          level: "info",
+          title: "Prevádzkovateľom je Univerzita Komenského",
+          body:
+            "<p>Výskum univerzity a jej projektov spracúva UK ako prevádzkovateľ, aj keď údaje fyzicky zbiera študent, doktorand alebo fakulta. UK to uvádza aj vo svojej tabuľke účelov spracúvania (vedecký výskum, dotazníky k dizertačným prácam).</p>" +
+            "<ul><li>Riaďte sa pokynmi riešiteľa a pravidlami UK.</li>" +
+            "<li>Výskum s osobnými údajmi treba vopred oznámiť zodpovednej osobe UK, ktorá posúdi aj potrebu <a href='../dpia/'>DPIA</a>.</li>" +
+            "<li>Používajte nástroje a úložiská UK.</li></ul>",
+          refs: ["čl. 4 bod 7 GDPR", "<a href='https://uniba.sk/ochrana-osobnych-udajov/'>Tabuľka účelov UK</a>", "<a href='../../situacie/dpia-a-etika/'>DPIA a etické posúdenie</a>"]
+        },
+        r_spolocni: {
+          type: "result",
+          level: "warn",
+          title: "Pravdepodobne ide o spoločných prevádzkovateľov",
+          body:
+            "<p>Ak účel a spôsob spracúvania určujete spoločne s inou organizáciou, ste spoloční prevádzkovatelia (čl. 26 GDPR). Treba uzavrieť dohodu, ktorá určí, kto plní ktoré povinnosti. UK takéto dohody uzatvára aj pri výskumných projektoch.</p>" +
+            "<ul><li>Dohodu neuzatvárajte sami, rieši ju univerzita.</li>" +
+            "<li>Ak organizácia len poskytuje údaje alebo prístup a o výskume nerozhoduje, spoločným prevádzkovateľom nie je. Potrebujete však jej súhlas.</li></ul>",
+          refs: ["čl. 26 GDPR", "<a href='../../situacie/vyskumne-data/'>Výskumné dáta</a>", "<a href='../../kontakty/'>Zodpovedná osoba UK</a>"]
+        },
+        r_zaverecna: {
+          type: "result",
+          level: "info",
+          title: "Treba posúdiť individuálne, postupujte ako pri výskume UK",
+          body:
+            "<p>Pri bakalárskych a diplomových prácach UK verejne neurčuje, kto je prevádzkovateľ. Rozhoduje, kto fakticky určuje účel a podstatné prostriedky spracúvania. Samotné schválenie témy, vedenie školiteľom ani stanovisko etickej komisie to neurčujú.</p>" +
+            "<p>Odporúčame postupovať tak, akoby prevádzkovateľom bola UK:</p>" +
+            "<ul><li>zber dát dohodnite so školiteľom,</li>" +
+            "<li>v informácii pre respondentov uveďte UK a kontakt na zodpovednú osobu,</li>" +
+            "<li>používajte nástroje a úložiská UK,</li>" +
+            "<li>pri citlivých údajoch sa obráťte na zodpovednú osobu UK.</li></ul>",
+          refs: ["čl. 4 bod 7 GDPR", "Usmernenia EDPB 07/2020", "<a href='../../situacie/zaverecna-praca/'>Záverečné práce</a>", "<a href='../../prilohy/informacia-pre-respondentov/'>Vzor informácie</a>"]
+        },
+        r_student: {
+          type: "result",
+          level: "warn",
+          title: "Prevádzkovateľom môžete byť vy",
+          body:
+            "<p>Ak o účele aj prostriedkoch rozhodujete sami a výskum nie je úlohou univerzity, prevádzkovateľom ste vy. Všetky povinnosti podľa GDPR (právny základ, informovanie, bezpečnosť, výmaz) potom nesiete vy.</p>" +
+            "<ul><li>Neuvádzajte UK ako prevádzkovateľa a nepoužívajte jej meno ani systémy, akoby išlo o univerzitný výskum.</li>" +
+            "<li>Ak výsledky použijete v práci na UK, overte si postup so školiteľom a so zodpovednou osobou UK.</li></ul>",
+          refs: ["čl. 4 bod 7 a čl. 24 GDPR", "<a href='../../kontakty/'>Zodpovedná osoba UK</a>"]
+        },
+        r_nejasne: {
+          type: "result",
+          level: "stop",
+          title: "Nie je jasné, kto je prevádzkovateľ",
+          body:
+            "<p>Pred zberom dát to vyjasnite so školiteľom alebo vedúcim projektu a so zodpovednou osobou UK (dpo@uniba.sk). Opíšte, kto určil účel výskumu, kto rozhodol o údajoch a respondentoch, kto vybral nástroje a kto rozhodne o ďalšom použití a výmaze údajov.</p>",
+          refs: ["čl. 4 bod 7 GDPR", "<a href='../../kontakty/'>Kontakty</a>"]
+        }
+      }
     }
   };
 

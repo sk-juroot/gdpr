@@ -5,6 +5,13 @@ Praktický sprievodca ochranou osobných údajov pre **študentov**, **vyučujú
 !!! warning "Toto nie je právne stanovisko"
     Manuál slúži na orientáciu a vzdelávanie. Pri konkrétnych a sporných situáciách sa vždy obráťte na [zodpovednú osobu UK](kontakty.md) a riaďte sa platnými vnútornými predpismi univerzity.
 
+<div id="testovacia-verzia" markdown>
+
+!!! info "Testovacia verzia"
+    Táto verzia manuálu je určená na testovanie v oblasti **informačného dizajnu, UX/UI a informačnej vedy**. Overuje sa na nej štruktúra obsahu, navigácia, rozhodovací sprievodcovia a zrozumiteľnosť textov. Obsah zatiaľ nebol odborne overený a nie je oficiálnym dokumentom Univerzity Komenského.
+
+</div>
+
 ## Kde začať
 
 <div class="grid cards" markdown>
