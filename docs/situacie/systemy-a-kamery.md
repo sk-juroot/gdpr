@@ -55,7 +55,8 @@ Správca siete alebo systému, technik CIT, vrátnik, správca budovy, osoba zod
 
     **Pojmy z textu vyššie:**
 
-    - *Kamery* = systematické monitorovanie na základe oprávneného záujmu, čl. 6 ods. 1 písm. f) GDPR; usmernenia EDPB 3/2019 o spracúvaní osobných údajov prostredníctvom videozariadení.
+    - *Kamery* = systematické monitorovanie; právny základ určuje Tabuľka účelov UK. Orgán verejnej moci nemôže pri plnení svojich úloh použiť oprávnený záujem (čl. 6 ods. 1 posledný pododsek GDPR). Usmernenia EDPB 3/2019 o spracúvaní osobných údajov prostredníctvom videozariadení.
+    - *Lehoty kamerových záznamov* sú pravidlom UK. Zákon č. 18/2018 Z. z. pevnú lehotu neurčuje.
     - *Prístup len na úlohu* = zásada obmedzenia účelu a minimalizácie, čl. 5 ods. 1 písm. b) a c) GDPR.
 
     **Zoznam predpisov:**

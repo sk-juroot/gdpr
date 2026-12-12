@@ -4,7 +4,7 @@ Výberové konania, pracovné zmluvy, osobné spisy, práceneschopnosti, dochád
 
 !!! abstract "V skratke"
     - **Personálnu agendu určuje zákon** (Zákonník práce, poistné a daňové zákony), súhlas zamestnanca netreba.
-    - **Výsledky výberových konaní zverejňujte bez mien.**
+    - **Výsledky výberových konaní na vysokoškolských učiteľov zverejnite presne v rozsahu zákona** a po 90 dňoch ich stiahnite.
     - **Životopisy neúspešných uchádzačov** si nechajte len so súhlasom, najviac 2 roky.
     - **Diagnózy, posudky a exekúcie** vidí len ten, kto ich spracúva.
     - **O zamestnancovi zverejnite** len meno, zaradenie, útvar a pracovný kontakt.
@@ -17,7 +17,7 @@ Výberové konania, pracovné zmluvy, osobné spisy, práceneschopnosti, dochád
 
 ### Výberové konanie
 
-1. **Výsledky zverejnite na webe na 90 dní**, uchádzačov označte kódom.
+1. **Výberové konanie na vysokoškolského učiteľa:** do 5 pracovných dní zverejnite na webe na 90 dní mená členov komisie, údaje vybraného aj neúspešných uchádzačov v rozsahu, ktorý určuje zákon (meno, tituly, rok narodenia, vzdelanie, prax, odborné zameranie, publikácie), študijný odbor a počet uchádzačov. Nič navyše (adresu, telefón, hodnotenia komisie) nezverejňujte. Pri ostatných výberových konaniach postupujte podľa zásad výberového konania UK; ak predpis zverejnenie mien neukladá, uchádzačov označte kódom.
 2. **Členovia komisie dostanú len podklady, ktoré potrebujú**, a po konaní ich vrátia alebo zmažú.
 3. **Referencie od bývalého zamestnávateľa** si vyžiadajte len so súhlasom uchádzača.
 4. **Životopisy neúspešných uchádzačov** si do databázy na neskoršie ponuky ponechajte len s ich súhlasom, najviac 2 roky. Ostatné podklady výberového konania uchovávajte 5 rokov.
@@ -40,7 +40,7 @@ Výberové konania, pracovné zmluvy, osobné spisy, práceneschopnosti, dochád
 - **Tabuľky s platmi a hodnoteniami** nedávajte do zdieľaných priečinkov oddelenia.
 - **E‑mail o probléme jedného zamestnanca** neposielajte celému oddeleniu.
 - **Kontrola pracovnej pošty zamestnanca** je možná len pri disciplinárnej veci a podľa pravidiel UK, nikdy „pre istotu“.
-- **Žiadosť o plat konkrétneho zamestnanca** podľa infozákona posúďte s právnym oddelením. Pozri [Niekto chce údaje o človeku](../sprievodcovia/ziadosti-o-udaje.md).
+- **Žiadosť o plat konkrétneho zamestnanca** podľa infozákona hneď posuňte právnemu oddeleniu. Pri zamestnancoch verejnej vysokej školy môže zákon sprístupnenie niektorých údajov vyžadovať, preto ju neodmietajte ani nevybavujte sami. Pozri [Niekto chce údaje o človeku](../sprievodcovia/ziadosti-o-udaje.md).
 - **Osobné spisy a mzdové listy sa uchovávajú 70 rokov od narodenia zamestnanca.** Pozri [Ako dlho uchovávať](../prilohy/lehoty-uchovavania.md).
 
 ## Keď si neviete rady
@@ -60,7 +60,7 @@ Výberové konania, pracovné zmluvy, osobné spisy, práceneschopnosti, dochád
 
     **Zoznam predpisov:**
 
-    - § 77 ods. 7 zákona č. 131/2002 Z. z. (zverejnenie výsledkov výberového konania).
+    - § 52 ods. 9 a § 140 ods. 1 písm. a) zákona č. 300/2025 Z. z. (vysokoškolský zákon) (zverejnenie výsledku výberového konania na funkčné miesto vysokoškolského učiteľa).
     - § 78 ods. 3 a § 79 zákona č. 18/2018 Z. z. (zverejnenie údajov zamestnanca, mlčanlivosť).
     - VP UK č. 19/2022, Zásady výberového konania (úplné znenie VP UK č. 9/2026).
     - VP UK č. 1/2006, registratúrny plán: B II/1, B III, B I/2, B II/5, B VII/6 až B VII/8.

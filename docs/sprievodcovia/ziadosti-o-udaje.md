@@ -43,7 +43,7 @@ Volá rodič, píše exekútor, prišla žiadosť z polície, novinár sa pýta 
 
 === "Novinár, verejnosť"
 
-    Žiadosť podľa zákona o slobodnom prístupe k informáciám zaevidujte a posuňte tomu, kto na fakulte infožiadosti vybavuje. Informácie o súkromí človeka sa sprístupňujú len vtedy, ak to ustanovuje zákon, alebo s jeho písomným súhlasom. Pri otázke na plat konkrétneho zamestnanca rozhoduje právne oddelenie.
+    Žiadosť podľa zákona o slobodnom prístupe k informáciám zaevidujte a posuňte tomu, kto na fakulte infožiadosti vybavuje. Informácie o súkromí človeka sa sprístupňujú len vtedy, ak to ustanovuje zákon, alebo s jeho písomným súhlasom. Pri otázke na plat konkrétneho zamestnanca žiadosť neodmietajte ani nevybavujte sami: pri zamestnancoch verejnej vysokej školy môže zákon sprístupnenie niektorých údajov vyžadovať. Rozhoduje právne oddelenie.
 
 === "Firma, iná škola, výskumník"
 

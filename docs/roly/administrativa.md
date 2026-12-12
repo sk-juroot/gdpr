@@ -72,7 +72,7 @@ Manuál nenahrádza školenia, ktoré na UK absolvujete. Pripomína to, čo sa v
     **Zoznam predpisov:**
 
     - VP UK č. 13/2020, čl. IV ods. 5 a 7 (povinnosti zamestnancov), čl. VIII ods. 2 (školenia pre vybraný okruh zamestnancov).
-    - § 79 ods. 2 zákona č. 18/2018 Z. z. (mlčanlivosť) a § 78 (zákaz zverejniť rodné číslo).
+    - § 79 ods. 2 zákona č. 18/2018 Z. z. (mlčanlivosť) a § 78 ods. 4 (rodné číslo len ak je nevyhnutné, zverejňovať sa zakazuje).
     - VP UK č. 2/2011, čl. 7 ods. 2 a 3 (registrácia systémov, export mimo UK), čl. 27 ods. 4.
     - Príkaz rektora UK č. 4/2024, bod 14 (školenie do 3 dní od nástupu).
     - VP UK č. 1/2006, Registratúrny poriadok a registratúrny plán.

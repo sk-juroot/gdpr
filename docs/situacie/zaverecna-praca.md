@@ -70,6 +70,7 @@ Odškrtnutia slúžia len vám, nikam sa neukladajú.
 - **Surové dáta a nahrávky** neposielajte cez súkromný e‑mail ani verejné úložiská bez prihlásenia.
 - **Prepisy, dotazníky s identifikovateľnými ľuďmi a iné osobné údaje do AI nevkladajte.** Univerzitný manuál pre využívanie AI to zakazuje a na UK sa na to nepoužíva ani ChatGPT EDU v licencii UK. Pozri [Chcem použiť ChatGPT alebo inú AI](ai.md).
 - **Dáta na súkromnom notebooku či USB kľúči „pre istotu“** roky po obhajobe nenechávajte.
+- **Za zverejnenie práce, ktorá neoprávnene obsahuje osobné údaje, zodpovedá autor.** Zákon to výslovne určuje, univerzita ani ministerstvo za škodu nezodpovedajú.
 
 ## Keď si neviete rady
 
@@ -93,6 +94,7 @@ Odškrtnutia slúžia len vám, nikam sa neukladajú.
     **Zoznam predpisov:**
 
     - Čl. 5, 6, 9, 13 a 89 GDPR.
+    - § 82 ods. 2 a 3 zákona č. 300/2025 Z. z. (vysokoškolský zákon): práca nesmie neoprávnene spracúvať osobné údaje; chránené osobné údaje patria do osobitnej neverejnej dokumentácie. § 137 ods. 14: za škodu zo sprístupnenia práce v rozpore s § 82 zodpovedá výlučne autor.
     - [VP UK č. 21/2026](https://uniba.sk/fileadmin/ruk/legislativa/2026/VP_2026_21.pdf) o základných náležitostiach záverečných, rigoróznych a habilitačných prác (platný a účinný od 27. 10. 2026, nahradil VP UK č. 32/2023): čl. 8 ods. 3 (odklad fakultou, najviac 36 mesiacov), ods. 4 (odklad na žiadosť, najviac 12 mesiacov), ods. 5 (neverejná dokumentácia, nie do CRZP ani na kontrolu originality), čl. 9 ods. 4 (obmedzenie sprístupňovania), čl. 13 ods. 2 a 4 (označenie AI citovaním).
     - [VP UK č. 12/2024](https://uniba.sk/fileadmin/ruk/legislativa/2024/VP_2024_12.pdf), Dodatok č. 1 k smernici o používaní AI, príloha č. 2 Manuál pre využívanie UI, bod 9.
     - VP UK č. 13/2020, smernica o ochrane osobných údajov na UK.

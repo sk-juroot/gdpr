@@ -48,7 +48,7 @@
           level: "ok",
           title: "Nahrávať môžete, súhlas študentov nepotrebujete",
           body:
-            "<p>Ak je nahrávka nevyhnutná na študijný účel, zákon o vysokých školách ju umožňuje aj bez súhlasu. Musíte však študentom vopred povedať, čo sa deje.</p>" +
+            "<p>Ak je nahrávka nevyhnutná na študijný účel, vysokoškolský zákon ju umožňuje aj bez súhlasu. Musíte však študentom vopred povedať, čo sa deje.</p>" +
             "<p><strong>Pred spustením nahrávania:</strong></p>" +
             "<ul><li>povedzte účel, dobu uchovávania (do konca semestra alebo akademického roka) a kto bude mať prístup,</li>" +
             "<li>odkážte na <a href='https://uniba.sk/ochrana-osobnych-udajov/' target='_blank' rel='noopener'>ochranu osobných údajov UK</a> a povedzte, že namietať môžu na dpo@uniba.sk,</li>" +
@@ -56,7 +56,7 @@
             "<p><strong>Text na prvý slajd</strong> (skopírujte si ho tlačidlom Kopírovať súhrn):</p>" +
             "<blockquote>Seminár sa nahráva na študijné účely. Záznam nebude zverejnený, je dostupný len pozvaným študentom a vymaže sa najneskôr na konci akademického roka. Namietať môžete na dpo@uniba.sk.</blockquote>" +
             "<p><strong>Po nahratí:</strong> uložte záznam na Stream, SharePoint alebo do Moodle s prístupom len pre študentov predmetu, zakážte sťahovanie a po uplynutí doby ho vymažte.</p>",
-          refs: ["§ 108 ods. 8 zákona č. 131/2002 Z. z.", "čl. 13 GDPR", "<a href='#krok-za-krokom'>Postup krok za krokom</a>"]
+          refs: ["§ 140 ods. 11 zákona č. 300/2025 Z. z.", "čl. 13 GDPR", "<a href='#krok-za-krokom'>Postup krok za krokom</a>"]
         },
         r_online: {
           type: "result",
@@ -65,16 +65,16 @@
           body:
             "<p>Na UK sa online výučba nahráva, len ak prezenčná výučba nie je z objektívnych dôvodov možná. Ak sa dá učiť prezenčne, nahrávanie online hodiny nie je bežný postup.</p>" +
             "<p>Ak máte dôvod, prečo je nahrávka pre študentov nevyhnutná, poraďte sa so zodpovednou osobou UK (dpo@uniba.sk).</p>",
-          refs: ["§ 108 ods. 8 zákona č. 131/2002 Z. z.", "<a href='../../kontakty/'>Komu napísať</a>"]
+          refs: ["§ 140 ods. 11 zákona č. 300/2025 Z. z.", "<a href='../../kontakty/'>Komu napísať</a>"]
         },
         r_nie: {
           type: "result",
           level: "stop",
           title: "Toto nenahrávajte",
           body:
-            "<p>Organizačné stretnutia, školenia a časti, kde sa hovorí o hodnotení, zdraví či sociálnej situácii študentov, sa na UK nenahrávajú. Výnimka zo zákona o vysokých školách sa vzťahuje len na záznamy nevyhnutné na študijný alebo vedecký účel.</p>" +
+            "<p>Organizačné stretnutia, školenia a časti, kde sa hovorí o hodnotení, zdraví či sociálnej situácii študentov, sa na UK nenahrávajú. Oprávnenie z vysokoškolského zákona sa vzťahuje len na záznamy nevyhnutné na študijný alebo vedecký účel.</p>" +
             "<p>Ak potrebujete zachytiť dohodnuté veci, urobte si písomné poznámky alebo zápisnicu.</p>",
-          refs: ["§ 108 ods. 8 zákona č. 131/2002 Z. z.", "čl. 5 ods. 1 písm. c) GDPR"]
+          refs: ["§ 140 ods. 11 zákona č. 300/2025 Z. z.", "čl. 5 ods. 1 písm. c) GDPR"]
         },
         r_iny: {
           type: "result",
@@ -374,7 +374,7 @@
           items: [
             "Hodnotenie alebo bodovanie osôb vrátane profilovania a predikcie (napr. predikcia študijnej úspešnosti)",
             "Automatizované rozhodovanie s právnym alebo podobne významným účinkom",
-            "Systematické monitorovanie (napr. sledovanie aktivity v e‑learningu, proctoring, kamerový záznam)",
+            "Systematické monitorovanie (napr. sledovanie aktivity v e‑learningu, proctoring pri online skúškach, kamerový záznam)",
             "Citlivé údaje alebo údaje veľmi osobnej povahy (zdravie, etnicita, presvedčenie, lokalizačné údaje…)",
             "Spracúvanie vo veľkom rozsahu (veľa osôb, veľa údajov, dlhé obdobie, veľké územie)",
             "Prepájanie alebo kombinovanie súborov údajov z rôznych zdrojov",
@@ -498,7 +498,7 @@
         },
         zaverecna: {
           type: "question",
-          text: "Ide o bakalársku, diplomovú alebo rigoróznu prácu pod vedením školiteľa?",
+          text: "Ide o bakalársku, diplomovú alebo rigoróznu prácu pod vedením vedúceho práce?",
           options: [
             { label: "Áno", next: "r_zaverecna" },
             { label: "Nie", next: "samostatne" }
@@ -598,7 +598,7 @@
           text: "Čo chce?",
           options: [
             { label: "Bežný doklad: potvrdenie o štúdiu, výpis známok, kópiu svojej zmluvy", next: "r_bezne" },
-            { label: "Vedieť, aké údaje o ňom UK má, opraviť ich, vymazať alebo namieta", next: "r_prava" }
+            { label: "Vedieť, aké údaje o ňom UK má, opraviť ich, vymazať alebo namietať", next: "r_prava" }
           ]
         },
         pisomne: {

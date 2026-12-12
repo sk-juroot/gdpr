@@ -163,7 +163,7 @@
       ", najneskôr do ", formatDate(s.dobaDatum) || ph("dátum"), ". Potom ich vymažeme alebo anonymizujeme.");
     P("Ako dlho údaje uchováme.", doba);
 
-    P("Vaše práva.", ["Máte právo na prístup k údajom, ich opravu, vymazanie a obmedzenie spracúvania a právo namietať, za podmienok GDPR a § 78 zákona č. 18/2018 Z. z., ktoré ich pri vedeckom výskume môžu obmedziť. Máte právo podať sťažnosť Úradu na ochranu osobných údajov SR (dataprotection.gov.sk). Viac na uniba.sk/ochrana-osobnych-udajov."]);
+    P("Vaše práva.", ["Máte právo na prístup k údajom, ich opravu, vymazanie a obmedzenie spracúvania a právo namietať", s.zaklad === "suhlas" ? ", ako aj právo na prenosnosť údajov" : "", ", za podmienok GDPR a § 78 zákona č. 18/2018 Z. z., ktoré ich pri vedeckom výskume môžu obmedziť. Máte právo podať sťažnosť Úradu na ochranu osobných údajov SR (dataprotection.gov.sk). Viac na uniba.sk/ochrana-osobnych-udajov."]);
     P("Automatizované rozhodovanie.", ["Vaše údaje nebudú použité na automatizované rozhodovanie ani profilovanie."]);
 
     return { title: title, pars: out };

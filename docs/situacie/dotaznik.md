@@ -22,7 +22,7 @@ Dotazník v MS Forms alebo Google Forms vyzerá nevinne. Často však zbiera via
 
 1. **Vyškrtajte otázky „pre istotu“.** Pri každej sa spýtajte: použijem odpoveď vo výsledkoch? Namiesto dátumu narodenia stačí vek v kategóriách, namiesto obce kraj. V malých skupinách zlúčte kategórie, aby v žiadnej nebol človek sám.
 
-2. **Vyberte univerzitný nástroj a nastavte ho.** V MS Forms sa prihláste účtom UK. Univerzita pri výskume s dobrovoľnou účasťou počíta s MS Forms, MS Bookings aj Google Forms. Ak nepotrebujete mená ani e‑maily, vypnite ich zaznamenávanie.
+2. **Vyberte univerzitný nástroj a nastavte ho.** Najistejšia voľba je MS Forms s účtom UK. Univerzita pri výskume s dobrovoľnou účasťou uvádza MS Forms, MS Bookings aj Google Forms; pri Google Forms si overte u zodpovednej osoby, aký účet a nastavenia použiť. Ak nepotrebujete mená ani e‑maily, vypnite ich zaznamenávanie.
 
 3. **Napíšte ľuďom na úvod, čo s odpoveďami urobíte.** Kto dotazník robí, načo sú odpovede, kto ich uvidí, ako dlho ich necháte a na koho sa obrátiť. Toto je povinné vždy, aj keď od ľudí nepotrebujete súhlas. Pomôže [vzor informácie pre účastníkov](../prilohy/informacia-pre-respondentov.md).
 

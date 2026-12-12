@@ -60,7 +60,7 @@ Výskum s ľudskými účastníkmi posudzuje etická komisia fakulty alebo súč
 - [JLF – Etická komisia](https://jfmed.uniba.sk/en/faculty/organizational-structure/ethics-committee)
 - [FaF – Etické komisie](https://www.fpharm.uniba.sk/o-fakulte/eticke-komisie/)
 
-Ostatné fakulty stránku etickej komisie verejne nezverejňujú; informujte sa na dekanáte.
+Pri ostatných fakultách sa na etické posúdenie informujte na dekanáte.
 
 !!! info "Ďalšie pravidlá UK"
     Okrem vnútorných predpisov má UK aj podrobnejšie pravidlá k ochrane osobných údajov, napríklad k incidentom, e‑mailu, AI nástrojom či nahrávaniu výučby. Manuál ich opisuje vlastnými slovami. Pri rozpore má prednosť platný predpis alebo pravidlo UK.
@@ -68,7 +68,10 @@ Ostatné fakulty stránku etickej komisie verejne nezverejňujú; informujte sa 
 ## Právne predpisy
 
 - [Nariadenie (EÚ) 2016/679 – GDPR](https://eur-lex.europa.eu/legal-content/SK/TXT/?uri=CELEX:32016R0679)
-- [Zákon č. 18/2018 Z. z. o ochrane osobných údajov](https://www.slov-lex.sk/pravne-predpisy/SK/ZZ/2018/18/)
+- [Zákon č. 18/2018 Z. z. o ochrane osobných údajov](https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2018/18/)
+- [Zákon č. 300/2025 Z. z. o vysokých školách (vysokoškolský zákon)](https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/2025/300/), účinný od 1. 9. 2026; nahradil zákon č. 131/2002 Z. z.
+- [Zákon č. 40/1964 Zb. Občiansky zákonník](https://www.slov-lex.sk/ezbierky/pravne-predpisy/SK/ZZ/1964/40/), § 11 až 16 (ochrana osobnosti, podobizne)
+- [Nariadenie (EÚ) 2024/1689 o umelej inteligencii (AI Act)](https://eur-lex.europa.eu/legal-content/SK/TXT/?uri=CELEX:32024R1689)
 
 ## Metodiky a usmernenia
 
