@@ -269,9 +269,11 @@ export function spusti(root, zaklad) {
   function skupiny() {
     const map = new Map();
     for (const n of s.nalezy) {
-      if (!map.has(n.k)) map.set(n.k, { k: n.k, kat: n.kat, text: n.text, pocet: 0, zap: n.zap, prvy: n });
+      if (!map.has(n.k)) map.set(n.k, { k: n.k, kat: n.kat, text: n.text, pocet: 0, zapPocet: 0, zap: false, prvy: n });
       const g = map.get(n.k);
       g.pocet++;
+      if (n.zap) g.zapPocet++;
+      g.zap = g.zapPocet > 0;
     }
     return Array.from(map.values());
   }
@@ -342,21 +344,53 @@ export function spusti(root, zaklad) {
       el("p", { class: "gg-hint" }, "Napíšte meno, prezývku, názov obce či firmy. Začierni sa všade v dokumente."),
       el("div", { class: "ga-riadok" }, vyraz, pridaj));
 
-    const oznacene = el("button", { type: "button", class: "md-button", disabled: true }, "Začierniť označený text");
-    let vyber = "";
+    // označený text v náhľade: začierniť len tento výskyt alebo všade
+    const lenTu = el("button", { type: "button", class: "md-button", disabled: true }, "Začierniť len tu");
+    const vsade = el("button", { type: "button", class: "md-button", disabled: true }, "Začierniť všade");
+    let vyber = null; // { start, end, text }
+    const pozicia = (uzol, off) => {
+      const e = uzol.nodeType === 3 ? uzol.parentElement : uzol;
+      const nos = e && e.closest ? e.closest("[data-o]") : null;
+      if (!nos) return null;
+      const zac = +nos.dataset.o;
+      if (uzol.nodeType === 3) return zac + off;
+      return off === 0 ? zac : zac + nos.textContent.length;
+    };
     const sledujVyber = () => {
+      vyber = null;
       const sel = window.getSelection();
-      const t = sel && sel.rangeCount ? sel.toString() : "";
-      const vnutri = sel && sel.anchorNode && nahladWrap.contains(sel.anchorNode);
-      vyber = vnutri && t.trim().length >= 2 ? t.trim() : "";
-      oznacene.disabled = !vyber;
+      if (sel && sel.rangeCount && !sel.isCollapsed && nahladWrap.contains(sel.anchorNode) && nahladWrap.contains(sel.focusNode)) {
+        const r = sel.getRangeAt(0);
+        let a = pozicia(r.startContainer, r.startOffset);
+        let b = pozicia(r.endContainer, r.endOffset);
+        if (a != null && b != null) {
+          if (a > b) [a, b] = [b, a];
+          while (a < b && /\s/.test(dok.text[a])) a++;
+          while (b > a && /\s/.test(dok.text[b - 1])) b--;
+          if (b - a >= 1) vyber = { start: a, end: b, text: dok.text.slice(a, b) };
+        }
+      }
+      lenTu.disabled = vsade.disabled = !vyber;
     };
     document.addEventListener("selectionchange", sledujVyber);
-    oznacene.addEventListener("mousedown", (e) => e.preventDefault());
-    oznacene.addEventListener("click", () => { if (vyber) { pridajVyraz(vyber); window.getSelection().removeAllRanges(); vyber = ""; oznacene.disabled = true; } });
+    for (const t of [lenTu, vsade]) t.addEventListener("mousedown", (e) => e.preventDefault());
+    const poVybere = () => { window.getSelection().removeAllRanges(); vyber = null; lenTu.disabled = vsade.disabled = true; };
+    lenTu.addEventListener("click", () => {
+      if (!vyber) return;
+      pridajNalezy([{ start: vyber.start, end: vyber.end, text: vyber.text, kat: "rucne", zdroj: "ručne" }], false);
+      oznam("Začiernené: „" + vyber.text + "“ (len tento výskyt).");
+      poVybere();
+      obnovZoznam(); nahlad.obnov(); obnovZhrnutie();
+    });
+    vsade.addEventListener("click", () => { if (vyber) { pridajVyraz(vyber.text); poVybere(); } });
 
     const nastroje = el("div", { class: "ga-nastroje" }, pridanie);
-    if (dok.typ !== "pdf" || dok.text.trim()) nastroje.append(el("p", { class: "gg-hint" }, "Alebo text v náhľade označte myšou a stlačte ", oznacene));
+    if (dok.typ !== "pdf") {
+      nastroje.append(el("div", { class: "gg-field" },
+        el("p", { class: "ga-box-title" }, "Začierniť označený text"),
+        el("p", { class: "gg-hint" }, "Označte v náhľade myšou slovo alebo celú pasáž, ktorú nástroj prehliadol, a zvoľte, či sa má začierniť len tam, alebo všade, kde sa v dokumente opakuje."),
+        el("div", { class: "ga-riadok" }, lenTu, vsade)));
+    }
 
     // kreslenie v PDF
     if (dok.typ === "pdf") {
@@ -389,20 +423,22 @@ export function spusti(root, zaklad) {
         const ul = el("ul", { class: "ga-skupiny", "aria-labelledby": hId });
         for (const x of g) {
           const id = uid("n");
-          const cb = el("input", { type: "checkbox", id, checked: x.zap });
+          const cb = el("input", { type: "checkbox", id, checked: x.zapPocet === x.pocet });
+          cb.indeterminate = x.zapPocet > 0 && x.zapPocet < x.pocet;
           cb.addEventListener("change", () => {
             nastavSkupinu(x.k, cb.checked);
             nahlad.zvyrazni(x.k);
+            obnovZoznam();
             obnovZhrnutie();
           });
           const ukaz = el("button", { type: "button", class: "ga-ukaz", "aria-label": "Ukázať v náhľade: " + x.text }, "Ukázať");
           ukaz.addEventListener("click", () => nahlad.ukaz(x.prvy));
           ul.append(el("li", null,
             el("label", { for: id }, cb, el("span", { class: "ga-hodnota" }, x.text.replace(/\s+/g, " ")),
-              x.pocet > 1 ? el("span", { class: "ga-pocet" }, x.pocet + "×") : null),
+              x.pocet > 1 ? el("span", { class: "ga-pocet" }, x.zapPocet > 0 && x.zapPocet < x.pocet ? `${x.zapPocet} z ${x.pocet}×` : x.pocet + "×") : null),
             ukaz));
         }
-        const vsetkoZap = g.every((x) => x.zap);
+        const vsetkoZap = g.every((x) => x.zapPocet === x.pocet);
         const prepni = el("button", { type: "button", class: "ga-ukaz" }, vsetkoZap ? "Nič" : "Všetko");
         prepni.addEventListener("click", () => {
           for (const x of g) nastavSkupinu(x.k, !vsetkoZap);
@@ -414,13 +450,13 @@ export function spusti(root, zaklad) {
     }
 
     const nahladWrap = el("div", { class: "ga-nahlad-wrap" });
-    nahlad = dok.typ === "pdf" ? nahladPdf(nahladWrap, (k) => { if (k) obnovZoznam(); obnovZhrnutie(); }) : nahladText(nahladWrap, (k) => {
-      // klik na označenie v náhľade prepne celú skupinu
-      const n = s.nalezy.find((x) => x.k === k);
-      nastavSkupinu(k, !n.zap);
+    nahlad = dok.typ === "pdf" ? nahladPdf(nahladWrap, (k) => { if (k) obnovZoznam(); obnovZhrnutie(); }) : nahladText(nahladWrap, (n) => {
+      // klik na označenie v náhľade prepne len tento jeden výskyt
+      n.zap = !n.zap;
+      nahlad.zvyrazni(n.k);
       obnovZoznam();
-      nahlad.zvyrazni(k);
       obnovZhrnutie();
+      oznam((n.zap ? "Začierni sa: „" : "Ponechá sa: „") + n.text + "“ (len tento výskyt).");
     });
 
     obnovZoznam();
@@ -434,10 +470,10 @@ export function spusti(root, zaklad) {
     card.append(...[h, zhrnutie, skryte, ...varovania, modelBox].filter(Boolean),
       el("div", { class: "ga-mriezka" },
         el("div", { class: "ga-bok" }, nastroje, el("h3", { class: "ga-nadpis-zoznamu" }, "Nájdené údaje"),
-          el("p", { class: "gg-hint" }, "Zrušte začiarknutie pri tom, čo osobný údaj nie je. Platí to pre všetky výskyty."), zoznam),
+          el("p", { class: "gg-hint" }, "Zrušte začiarknutie pri tom, čo osobný údaj nie je: platí pre všetky výskyty. Jednotlivý výskyt prepnete kliknutím v náhľade."), zoznam),
         el("div", { class: "ga-hlavny" },
           el("p", { class: "gg-preview-label", id: uid("nahlad") }, "Náhľad dokumentu"),
-          el("p", { class: "gg-hint ga-legenda" }, el("span", { class: "ga-n ga-zap" }, "takto"), " sa začierni, ", el("span", { class: "ga-n" }, "takto"), " ostane. Kliknutím na označenie ho prepnete."),
+          el("p", { class: "gg-hint ga-legenda" }, el("span", { class: "ga-n ga-zap" }, "takto"), " sa začierni, ", el("span", { class: "ga-n" }, "takto"), " ostane. Kliknutím na označenie prepnete len tento jeden výskyt."),
           nahladWrap)),
       el("div", { class: "gg-nav" }, spat, dalej));
   }
@@ -453,7 +489,7 @@ export function spusti(root, zaklad) {
       for (const n of s.nalezy) {
         if (n.start > pos) frag.append(el("span", { "data-o": pos }, text.slice(pos, n.start)));
         const m = el("mark", { class: "ga-n" + (n.zap ? " ga-zap" : ""), "data-o": n.start, "data-k": n.k, title: KATEGORIE[n.kat].nazov }, text.slice(n.start, n.end));
-        m.addEventListener("click", () => { if (!window.getSelection().toString()) prepni(n.k); });
+        m.addEventListener("click", () => { if (!window.getSelection().toString()) prepni(n); });
         frag.append(m);
         pos = n.end;
       }
@@ -461,8 +497,11 @@ export function spusti(root, zaklad) {
       box.append(frag);
     }
     function zvyrazni(k) {
-      const zap = s.nalezy.find((x) => x.k === k);
-      for (const m of box.querySelectorAll("mark")) if (m.dataset.k === k) m.classList.toggle("ga-zap", !!(zap && zap.zap));
+      for (const m of box.querySelectorAll("mark")) {
+        if (m.dataset.k !== k) continue;
+        const n = s.nalezy.find((x) => x.start === +m.dataset.o);
+        m.classList.toggle("ga-zap", !!(n && n.zap));
+      }
     }
     function ukaz(n) {
       const m = box.querySelector(`mark[data-o="${n.start}"]`);
@@ -516,7 +555,7 @@ export function spusti(root, zaklad) {
             d.addEventListener("click", (e) => {
               if (s.kreslenie) return;
               e.stopPropagation();
-              nastavSkupinu(n.k, !n.zap);
+              n.zap = !n.zap;
               zvyrazni(n.k);
               zmena(n.k);
             });
@@ -578,8 +617,11 @@ export function spusti(root, zaklad) {
     }
 
     function zvyrazni(k) {
-      const n = s.nalezy.find((x) => x.k === k);
-      for (const d of box.querySelectorAll(".ga-rect[data-k]")) if (d.dataset.k === k) d.classList.toggle("ga-zap", !!(n && n.zap));
+      for (const d of box.querySelectorAll(".ga-rect[data-k]")) {
+        if (d.dataset.k !== k) continue;
+        const n = s.nalezy.find((x) => x.start === +d.dataset.o);
+        d.classList.toggle("ga-zap", !!(n && n.zap));
+      }
     }
     function ukaz(n) {
       const d = box.querySelector(`.ga-rect[data-o="${n.start}"]`);
