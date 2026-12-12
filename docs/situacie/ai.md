@@ -20,6 +20,8 @@ Zhrnúť prepis rozhovoru, opraviť text, vyhodnotiť odpovede z dotazníka, pre
 
 Výstup AI nesmie byť podkladom rozhodnutia o konkrétnom človeku, napríklad o známke.
 
+**Nástroje, ktoré z kamery alebo hlasu odhadujú emócie študentov** (napríklad pri online skúške), sú vo vzdelávaní zakázané.
+
 ## Ktorý nástroj
 
 **Microsoft Copilot s univerzitným účtom** odporúča Centrum informačných technológií UK ako bezpečnejšiu voľbu. Prihláste sa pracovným kontom UK cez Microsoft 365 alebo copilot.microsoft.com. Vaše vstupy ani súbory z OneDrive a SharePointu sa v tejto verzii nepoužívajú na trénovanie modelov. Bez prihlásenia alebo so súkromným účtom tieto záruky neplatia. Ani tu však nevkladajte údaje o ľuďoch.
@@ -62,5 +64,6 @@ Výstup AI nesmie byť podkladom rozhodnutia o konkrétnom človeku, napríklad 
     - [VP UK č. 12/2024](https://uniba.sk/fileadmin/ruk/legislativa/2024/VP_2024_12.pdf) a jeho [príloha č. 2, Manuál pre využívanie UI](https://uniba.sk/fileadmin/ruk/legislativa/2024/VP_2024_12_priloha_2.pdf), bod 9: nevkladať osobné a citlivé údaje.
     - VP UK č. 21/2026, čl. 13 ods. 4: označenie častí vytvorených pomocou AI v záverečných prácach.
     - Čl. 28, 32 a 44 až 49 GDPR.
+    - Nariadenie (EÚ) 2024/1689 o umelej inteligencii (AI Act): čl. 4 (gramotnosť v oblasti AI), čl. 5 ods. 1 písm. f) (zákaz rozpoznávania emócií vo vzdelávacích inštitúciách, od 2. 2. 2025).
     - Pravidlá UK pre používateľov ChatGPT EDU (2026).
     - Vzdelávacie materiály CIT „AI bezpečne a s rozumom“ (2026).

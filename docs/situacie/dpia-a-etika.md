@@ -65,6 +65,6 @@ Súhlas etickej komisie neznamená, že s údajmi je všetko v poriadku, a naopa
 
     - Čl. 9, 35, 36 a 89 GDPR.
     - VP UK č. 13/2020, čl. VIII ods. 1 písm. d): jednotný spôsob DPIA upravuje usmernenie povereného prorektora.
-    - VP UK č. 19/2025, čl. 4 ods. 9: etické posúdenie výskumu s ľudskými účastníkmi.
+    --8<-- "predpisy/vp-19-2025-etika.md"
     - Metodické usmernenie UK č. 1/2020 (politika ochrany osobných údajov UK): povinnosť vopred informovať zodpovednú osobu o výskume.
     - Kódex výskumnej integrity a etiky na Slovensku.

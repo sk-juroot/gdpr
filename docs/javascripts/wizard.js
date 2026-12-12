@@ -48,7 +48,7 @@
           level: "ok",
           title: "Nahrávať môžete, súhlas študentov nepotrebujete",
           body:
-            "<p>Ak je nahrávka nevyhnutná na študijný účel, zákon o vysokých školách ju umožňuje aj bez súhlasu. Musíte však študentom vopred povedať, čo sa deje.</p>" +
+            "<p>Ak je nahrávka nevyhnutná na študijný účel, vysokoškolský zákon ju umožňuje aj bez súhlasu. Musíte však študentom vopred povedať, čo sa deje.</p>" +
             "<p><strong>Pred spustením nahrávania:</strong></p>" +
             "<ul><li>povedzte účel, dobu uchovávania (do konca semestra alebo akademického roka) a kto bude mať prístup,</li>" +
             "<li>odkážte na <a href='https://uniba.sk/ochrana-osobnych-udajov/' target='_blank' rel='noopener'>ochranu osobných údajov UK</a> a povedzte, že namietať môžu na dpo@uniba.sk,</li>" +
@@ -56,7 +56,7 @@
             "<p><strong>Text na prvý slajd</strong> (skopírujte si ho tlačidlom Kopírovať súhrn):</p>" +
             "<blockquote>Seminár sa nahráva na študijné účely. Záznam nebude zverejnený, je dostupný len pozvaným študentom a vymaže sa najneskôr na konci akademického roka. Namietať môžete na dpo@uniba.sk.</blockquote>" +
             "<p><strong>Po nahratí:</strong> uložte záznam na Stream, SharePoint alebo do Moodle s prístupom len pre študentov predmetu, zakážte sťahovanie a po uplynutí doby ho vymažte.</p>",
-          refs: ["§ 108 ods. 8 zákona č. 131/2002 Z. z.", "čl. 13 GDPR", "<a href='#krok-za-krokom'>Postup krok za krokom</a>"]
+          refs: ["§ 140 ods. 11 zákona č. 300/2025 Z. z.", "čl. 13 GDPR", "<a href='#krok-za-krokom'>Postup krok za krokom</a>"]
         },
         r_online: {
           type: "result",
@@ -65,16 +65,16 @@
           body:
             "<p>Na UK sa online výučba nahráva, len ak prezenčná výučba nie je z objektívnych dôvodov možná. Ak sa dá učiť prezenčne, nahrávanie online hodiny nie je bežný postup.</p>" +
             "<p>Ak máte dôvod, prečo je nahrávka pre študentov nevyhnutná, poraďte sa so zodpovednou osobou UK (dpo@uniba.sk).</p>",
-          refs: ["§ 108 ods. 8 zákona č. 131/2002 Z. z.", "<a href='../../kontakty/'>Komu napísať</a>"]
+          refs: ["§ 140 ods. 11 zákona č. 300/2025 Z. z.", "<a href='../../kontakty/'>Komu napísať</a>"]
         },
         r_nie: {
           type: "result",
           level: "stop",
           title: "Toto nenahrávajte",
           body:
-            "<p>Organizačné stretnutia, školenia a časti, kde sa hovorí o hodnotení, zdraví či sociálnej situácii študentov, sa na UK nenahrávajú. Výnimka zo zákona o vysokých školách sa vzťahuje len na záznamy nevyhnutné na študijný alebo vedecký účel.</p>" +
+            "<p>Organizačné stretnutia, školenia a časti, kde sa hovorí o hodnotení, zdraví či sociálnej situácii študentov, sa na UK nenahrávajú. Oprávnenie z vysokoškolského zákona sa vzťahuje len na záznamy nevyhnutné na študijný alebo vedecký účel.</p>" +
             "<p>Ak potrebujete zachytiť dohodnuté veci, urobte si písomné poznámky alebo zápisnicu.</p>",
-          refs: ["§ 108 ods. 8 zákona č. 131/2002 Z. z.", "čl. 5 ods. 1 písm. c) GDPR"]
+          refs: ["§ 140 ods. 11 zákona č. 300/2025 Z. z.", "čl. 5 ods. 1 písm. c) GDPR"]
         },
         r_iny: {
           type: "result",
@@ -90,7 +90,7 @@
 
     /* ------------------------------------------------------------------ */
     dotaznik: {
-      title: "Robím dotazník: týka sa ma to?",
+      title: "Je môj dotazník naozaj anonymný?",
       start: "tyka",
       nodes: {
         tyka: {
@@ -222,7 +222,7 @@
             "<ul><li>dotazníkový nástroj neukladá e‑maily ani IP adresy,</li>" +
             "<li>pri malých skupinách nedokážete z kombinácie odpovedí (vek, odbor, pohlavie…) určiť konkrétneho človeka,</li>" +
             "<li>neuchovávate žiadny kľúč na spätnú identifikáciu.</li></ul>" +
-            "<p>Ak to platí len čiastočne, ide o osobné údaje – vráťte sa a odpovedzte „Áno“.</p>",
+            "<p>Ak to platí len čiastočne, ide o osobné údaje. Vráťte sa a odpovedzte „Áno“.</p>",
           refs: ["Odôvodnenie 26 GDPR", "Pojmy: <a href='../../zaklady/pojmy/'>anonymizácia</a>"]
         },
         r_zakon: {
@@ -230,8 +230,9 @@
           level: "info",
           title: "Súhlas nepotrebujete a nemali by ste ho žiadať",
           body:
-            "<p>Spracúvanie je nevyhnutné na plnenie zákonnej povinnosti (čl. 6 ods. 1 písm. c) alebo úlohy vo verejnom záujme (písm. e). Žiadať súhlas by bolo zavádzajúce – človek ho v skutočnosti nemôže odmietnuť.</p>" +
-            "<ul><li>Informujte dotknuté osoby (čl. 13 GDPR) – zvyčajne cez informácie zverejnené univerzitou.</li>" +
+            "<p>Univerzita tieto údaje potrebuje, lebo jej to ukladá zákon alebo je to jej úloha vo verejnom záujme. Žiadať súhlas by bolo zavádzajúce: človek ho v skutočnosti nemôže odmietnuť.</p>" +
+            "<p><strong>Čo urobiť teraz:</strong></p>" +
+            "<ul><li>Povedzte ľuďom, čo s údajmi robíte. Zvyčajne stačí odkaz na informácie, ktoré zverejňuje univerzita.</li>" +
             "<li>Spracúvajte len údaje, ktoré na daný účel naozaj potrebujete.</li>" +
             "<li>Používajte univerzitné systémy (AIS, e‑learning) a neexportujte údaje zbytočne.</li></ul>",
           notes: [
@@ -239,7 +240,7 @@
               if: { osobitne: 0 },
               level: "warn",
               html:
-                "<strong>Osobitné kategórie:</strong> okrem právneho základu podľa čl. 6 musí spracúvanie spĺňať aj niektorú výnimku podľa čl. 9 ods. 2 GDPR (napr. písm. b, g alebo h podľa osobitného predpisu). Prístup k týmto údajom obmedzte na nevyhnutný okruh osôb a overte postup so zodpovednou osobou."
+                "<strong>Citlivé údaje:</strong> zákon ich chráni prísnejšie a na ich spracúvanie treba osobitný dôvod (čl. 9 ods. 2 GDPR). Prístup k nim obmedzte na nevyhnutný okruh ľudí a postup overte so zodpovednou osobou."
             }
           ],
           refs: ["čl. 6 ods. 1 písm. c) a e) GDPR", "čl. 9 ods. 2 GDPR", "čl. 13 GDPR"]
@@ -249,16 +250,17 @@
           level: "info",
           title: "Právnym základom je zmluva, nie súhlas",
           body:
-            "<p>Údaje nevyhnutné na uzavretie a plnenie zmluvy spracúvate podľa čl. 6 ods. 1 písm. b) GDPR. Súhlas na to nepotrebujete.</p>" +
+            "<p>Údaje, ktoré sú nevyhnutné na uzavretie a plnenie zmluvy, smiete spracúvať bez súhlasu.</p>" +
+            "<p><strong>Čo urobiť teraz:</strong></p>" +
             "<ul><li>Zbierajte len údaje potrebné na zmluvu.</li>" +
             "<li>Ak chcete údaje použiť aj na niečo navyše (napr. newsletter), na to už potrebujete samostatný súhlas.</li>" +
-            "<li>Nezabudnite na informačnú povinnosť (čl. 13).</li></ul>",
+            "<li>Povedzte ľuďom, čo s údajmi urobíte.</li></ul>",
           notes: [
             {
               if: { osobitne: 0 },
               level: "warn",
               html:
-                "<strong>Osobitné kategórie:</strong> okrem právneho základu podľa čl. 6 musí spracúvanie spĺňať aj niektorú výnimku podľa čl. 9 ods. 2 GDPR (pri zmluve to často býva výslovný súhlas podľa písm. a). Prístup k týmto údajom obmedzte na nevyhnutný okruh osôb a overte postup so zodpovednou osobou."
+                "<strong>Citlivé údaje:</strong> pri zmluve na ne často treba výslovný súhlas (čl. 9 ods. 2 písm. a) GDPR). Prístup k nim obmedzte na nevyhnutný okruh ľudí a postup overte so zodpovednou osobou."
             }
           ],
           refs: ["čl. 6 ods. 1 písm. b) GDPR", "čl. 9 ods. 2 GDPR"]
@@ -266,19 +268,20 @@
         r_vyskum: {
           type: "result",
           level: "info",
-          title: "Vo výskume spravidla verejný záujem + etický informovaný súhlas",
+          title: "Súhlas s účasťou áno, súhlas so spracúvaním údajov spravidla nie",
           body:
-            "<p><strong>Právny základ podľa GDPR:</strong> výskum ako úloha verejnej vysokej školy sa obvykle opiera o úlohu vo verejnom záujme (čl. 6 ods. 1 písm. e). Súhlas podľa GDPR (písm. a) je možný, ale prináša komplikácie pri jeho odvolaní – voľbu konzultujte so zodpovednou osobou.</p>" +
-            "<p><strong>Etický informovaný súhlas s účasťou</strong> však získajte vždy, keď sa výskumu zúčastňujú ľudia – je to požiadavka výskumnej etiky, nie len GDPR.</p>" +
-            "<ul><li>Pripravte informačný list (kto, čo, prečo, ako dlho, práva účastníkov).</li>" +
-            "<li>Pseudonymizujte čo najskôr a kľúč uchovávajte oddelene.</li>" +
+            "<p><strong>Súhlas so spracúvaním údajov spravidla nepotrebujete.</strong> Výskum je úlohou verejnej vysokej školy vo verejnom záujme a UK ho tak aj uvádza. Súhlas podľa GDPR je možný, ale keď ho človek odvolá, jeho údaje už nesmiete použiť. Ak ho chcete zvoliť, poraďte sa so zodpovednou osobou.</p>" +
+            "<p><strong>Súhlas s účasťou vo výskume</strong> však získajte vždy, keď sa výskumu zúčastňujú ľudia. Je to požiadavka výskumnej etiky.</p>" +
+            "<p><strong>Čo urobiť teraz:</strong></p>" +
+            "<ul><li>Pripravte <a href='../../prilohy/informacia-pre-respondentov/'>informáciu pre účastníkov</a> (kto, čo, prečo, ako dlho, práva účastníkov).</li>" +
+            "<li>Mená čo najskôr nahraďte kódmi a tabuľku s menami uložte oddelene.</li>" +
             "<li>Popíšte nakladanie s údajmi v pláne správy dát.</li></ul>",
           notes: [
             {
               if: { osobitne: 0 },
               level: "warn",
               html:
-                "<strong>Osobitné kategórie:</strong> okrem čl. 6 potrebujete aj výnimku podľa čl. 9 ods. 2 – buď výslovný súhlas (písm. a), alebo vedecký výskum s primeranými zárukami (písm. j v spojení s čl. 89). Pravdepodobne pôjde aj o povinnosť vykonať <a href='../dpia/'>posúdenie rizík (DPIA)</a>."
+                "<strong>Citlivé údaje:</strong> pri výskume ich smiete spracúvať s primeranými zárukami (kódy namiesto mien, obmedzený prístup) alebo s výslovným súhlasom (čl. 9 ods. 2 písm. j) a a) GDPR). Pravdepodobne bude treba aj <a href='../dpia/'>posúdenie rizík (DPIA)</a>."
             },
             {
               if: { zranitelne: 0 },
@@ -294,15 +297,15 @@
           level: "stop",
           title: "Súhlas by tu nebol platný",
           body:
-            "<p>Súhlas musí byť slobodný. Ak odmietnutie môže mať negatívne následky (alebo to tak môže pôsobiť), súhlas je neplatný. Máte dve možnosti:</p>" +
-            "<ol><li><strong>Urobte aktivitu skutočne dobrovoľnou</strong> – ponúknite rovnocennú alternatívu bez spracúvania údajov a jasne uveďte, že odmietnutie nemá vplyv na hodnotenie.</li>" +
-            "<li><strong>Nájdite iný právny základ</strong> – ak je aktivita nevyhnutnou súčasťou výučby, môže ísť o úlohu vo verejnom záujme (čl. 6 ods. 1 písm. e). Overte to so zodpovednou osobou.</li></ol>",
+            "<p>Súhlas platí, len ak ho človek môže odmietnuť bez následkov. Ak odmietnutie môže mať následky, alebo to tak môže pôsobiť, súhlas neplatí. Máte dve možnosti:</p>" +
+            "<ol><li><strong>Urobte aktivitu skutočne dobrovoľnou:</strong> ponúknite rovnocennú alternatívu bez údajov a jasne napíšte, že odmietnutie nemá vplyv na hodnotenie.</li>" +
+            "<li><strong>Nájdite iný dôvod:</strong> ak je aktivita nevyhnutnou súčasťou výučby, môže ísť o úlohu univerzity vo verejnom záujme. Overte to so zodpovednou osobou.</li></ol>",
           notes: [
             {
               if: { osobitne: 0 },
               level: "stop",
               html:
-                "<strong>Osobitné kategórie:</strong> bez platného výslovného súhlasu alebo inej výnimky podľa čl. 9 ods. 2 GDPR tieto údaje spracúvať nesmiete. Pred začatím sa poraďte so zodpovednou osobou."
+                "<strong>Citlivé údaje:</strong> bez platného výslovného súhlasu alebo inej zákonnej výnimky ich spracúvať nesmiete. Pred začatím sa poraďte so zodpovednou osobou."
             }
           ],
           refs: ["čl. 4 ods. 11 a čl. 7 ods. 4 GDPR", "čl. 9 GDPR", "Odôvodnenie 43 GDPR", "<a href='../../kontakty/'>Komu napísať</a>"]
@@ -312,25 +315,25 @@
           level: "ok",
           title: "Súhlas je vhodný právny základ",
           body:
-            "<p>Pri dobrovoľnej aktivite je súhlas (čl. 6 ods. 1 písm. a) správnou voľbou. Aby bol platný, musí byť:</p>" +
-            "<ul><li><strong>slobodný</strong> – bez nátlaku a negatívnych následkov,</li>" +
-            "<li><strong>konkrétny</strong> – samostatne pre každý účel (napr. zvlášť fotky a zvlášť newsletter),</li>" +
-            "<li><strong>informovaný</strong> – kto, čo, prečo, ako dlho a ako ho odvolať,</li>" +
-            "<li><strong>jednoznačný</strong> – aktívne zaškrtnutie, nie predvyplnené políčko,</li>" +
-            "<li><strong>preukázateľný</strong> – uchovajte si záznam o udelení súhlasu.</li></ul>" +
+            "<p>Pri dobrovoľnej aktivite je súhlas správna voľba. Aby platil, musí byť:</p>" +
+            "<ul><li><strong>slobodný:</strong> bez nátlaku a následkov,</li>" +
+            "<li><strong>konkrétny:</strong> zvlášť pre každý účel, napríklad zvlášť fotky a zvlášť newsletter,</li>" +
+            "<li><strong>informovaný:</strong> kto, čo, prečo, ako dlho a ako ho odvolať,</li>" +
+            "<li><strong>jednoznačný:</strong> aktívne zaškrtnutie, nie predvyplnené políčko,</li>" +
+            "<li><strong>preukázateľný:</strong> uchovajte si záznam o udelení súhlasu.</li></ul>" +
             "<p>Odvolanie súhlasu musí byť rovnako jednoduché ako jeho udelenie.</p>",
           notes: [
             {
               if: { osobitne: 0 },
               level: "warn",
               html:
-                "<strong>Osobitné kategórie:</strong> súhlas musí byť <em>výslovný</em> (čl. 9 ods. 2 písm. a GDPR) – napr. samostatné vyhlásenie alebo podpis, nie len zaškrtnutie spolu s inými podmienkami. Zvážte aj potrebu <a href='../dpia/'>posúdenia rizík (DPIA)</a>."
+                "<strong>Citlivé údaje:</strong> súhlas musí byť <em>výslovný</em>, napríklad samostatné vyhlásenie alebo podpis, nie zaškrtnutie spolu s inými podmienkami. Zvážte aj <a href='../dpia/'>posúdenie rizík (DPIA)</a>."
             },
             {
               if: { deti: 0 },
               level: "warn",
               html:
-                "<strong>Deti mladšie ako 16 rokov:</strong> ak ide o online službu (službu informačnej spoločnosti) ponúkanú priamo deťom, súhlas musí udeliť alebo schváliť zákonný zástupca (čl. 8 GDPR, § 15 zákona č. 18/2018 Z. z.). Pri iných aktivitách (napr. fotografovanie na podujatí) sa posudzuje, či je dieťa schopné rozhodnutiu porozumieť – v praxi sa odporúča súhlas zákonného zástupcu; postup overte so zodpovednou osobou. Informácie formulujte tak, aby im rozumelo aj dieťa."
+                "<strong>Deti mladšie ako 16 rokov:</strong> pri online službe ponúkanej priamo deťom musí súhlas udeliť alebo schváliť zákonný zástupca (čl. 8 GDPR, § 15 zákona č. 18/2018 Z. z.). Pri fotkách a nahrávkach za dieťa koná zákonný zástupca (§ 12 Občianskeho zákonníka). Informácie napíšte tak, aby im rozumelo aj dieťa."
             }
           ],
           refs: ["čl. 6 ods. 1 písm. a) GDPR", "čl. 7 GDPR", "<a href='../../zaklady/pravne-zaklady/'>Právne základy</a>"]
@@ -374,11 +377,11 @@
           items: [
             "Hodnotenie alebo bodovanie osôb vrátane profilovania a predikcie (napr. predikcia študijnej úspešnosti)",
             "Automatizované rozhodovanie s právnym alebo podobne významným účinkom",
-            "Systematické monitorovanie (napr. sledovanie aktivity v e‑learningu, proctoring, kamerový záznam)",
+            "Systematické monitorovanie (napr. sledovanie aktivity v e‑learningu, proctoring pri online skúškach, kamerový záznam)",
             "Citlivé údaje alebo údaje veľmi osobnej povahy (zdravie, etnicita, presvedčenie, lokalizačné údaje…)",
             "Spracúvanie vo veľkom rozsahu (veľa osôb, veľa údajov, dlhé obdobie, veľké územie)",
             "Prepájanie alebo kombinovanie súborov údajov z rôznych zdrojov",
-            "Údaje o zraniteľných osobách (deti, pacienti, osoby v závislom postavení – napr. študenti voči svojmu vyučujúcemu)",
+            "Údaje o zraniteľných osobách (deti, pacienti, ľudia v závislom postavení, napríklad študenti voči svojmu vyučujúcemu)",
             "Inovatívne technológie (napr. umelá inteligencia, biometria, nositeľná elektronika)",
             "Spracúvanie, ktoré bráni osobám uplatniť právo alebo využiť službu"
           ],
@@ -395,10 +398,10 @@
           title: "DPIA je povinné",
           body:
             "<p>Pred začatím spracúvania musíte vykonať posúdenie vplyvu na ochranu údajov.</p>" +
-            "<ol><li>Kontaktujte zodpovednú osobu UK – jej stanovisko je súčasťou posúdenia (čl. 35 ods. 2).</li>" +
+            "<p><strong>Čo urobiť teraz:</strong></p><ol><li>Napíšte zodpovednej osobe UK (dpo@uniba.sk). Jej stanovisko je súčasťou posúdenia.</li>" +
             "<li>Opíšte spracúvanie, jeho účel, nevyhnutnosť a primeranosť.</li>" +
             "<li>Identifikujte riziká a navrhnite opatrenia (pseudonymizácia, šifrovanie, prístupové práva…).</li>" +
-            "<li>Ak vysoké riziko pretrváva, je potrebná predchádzajúca konzultácia s úradom (čl. 36).</li></ol>",
+            "<li>Ak vysoké riziko zostane aj po opatreniach, univerzita sa musí vopred poradiť s Úradom na ochranu osobných údajov SR.</li></ol>",
           refs: ["čl. 35 a 36 GDPR", "<a href='../../kontakty/'>Komu napísať</a>"]
         },
         r_pravdepodobne: {
@@ -413,7 +416,7 @@
               if: { zoznam: 2 },
               level: "stop",
               html:
-                "<strong>Zoznam úradu ste neoverili.</strong> Tento výsledok platí len vtedy, ak vaše spracúvanie nie je v <a href='https://dataprotection.gov.sk/files/metod-urad/3/zoznam_spracovatelskych_operacii_ktore_podliehaju_posudeniu_vplyvu.pdf' target='_blank' rel='noopener'>zozname ÚOOÚ SR</a>. Pred záverom ho skontrolujte alebo sa poraďte so zodpovednou osobou – ak tam spracúvanie je, DPIA je povinné."
+                "<strong>Zoznam úradu ste neoverili.</strong> Tento výsledok platí len vtedy, ak vaše spracúvanie nie je v <a href='https://dataprotection.gov.sk/files/metod-urad/3/zoznam_spracovatelskych_operacii_ktore_podliehaju_posudeniu_vplyvu.pdf' target='_blank' rel='noopener'>zozname ÚOOÚ SR</a>. Pred záverom ho skontrolujte alebo sa poraďte so zodpovednou osobou. Ak tam spracúvanie je, DPIA je povinné."
             }
           ],
           refs: ["čl. 35 ods. 1 GDPR", "Usmernenia EDPB WP248 rev.01", "<a href='../../kontakty/'>Komu napísať</a>"]
@@ -431,7 +434,7 @@
               if: { zoznam: 2 },
               level: "stop",
               html:
-                "<strong>Zoznam úradu ste neoverili.</strong> Tento výsledok platí len vtedy, ak vaše spracúvanie nie je v <a href='https://dataprotection.gov.sk/files/metod-urad/3/zoznam_spracovatelskych_operacii_ktore_podliehaju_posudeniu_vplyvu.pdf' target='_blank' rel='noopener'>zozname ÚOOÚ SR</a>. Pred záverom ho skontrolujte alebo sa poraďte so zodpovednou osobou – ak tam spracúvanie je, DPIA je povinné."
+                "<strong>Zoznam úradu ste neoverili.</strong> Tento výsledok platí len vtedy, ak vaše spracúvanie nie je v <a href='https://dataprotection.gov.sk/files/metod-urad/3/zoznam_spracovatelskych_operacii_ktore_podliehaju_posudeniu_vplyvu.pdf' target='_blank' rel='noopener'>zozname ÚOOÚ SR</a>. Pred záverom ho skontrolujte alebo sa poraďte so zodpovednou osobou. Ak tam spracúvanie je, DPIA je povinné."
             }
           ],
           refs: ["čl. 35 GDPR", "čl. 5 ods. 2 GDPR (zodpovednosť)"]
@@ -441,14 +444,14 @@
           level: "ok",
           title: "DPIA pravdepodobne nie je potrebné",
           body:
-            "<p>Vaše spracúvanie nevykazuje znaky vysokého rizika. Stále však platia všetky <a href='../../zaklady/zasady/'>zásady spracúvania</a> – minimalizácia, bezpečnosť a transparentnosť.</p>" +
+            "<p>Vaše spracúvanie nevykazuje znaky vysokého rizika. Stále však platia <a href='../../zaklady/zasady/'>zásady spracúvania</a>: pýtať sa len na potrebné, chrániť údaje a povedať ľuďom, čo s nimi robíte.</p>" +
             "<p>Ak sa spracúvanie zmení, posúdenie zopakujte.</p>",
           notes: [
             {
               if: { zoznam: 2 },
               level: "stop",
               html:
-                "<strong>Zoznam úradu ste neoverili.</strong> Tento výsledok platí len vtedy, ak vaše spracúvanie nie je v <a href='https://dataprotection.gov.sk/files/metod-urad/3/zoznam_spracovatelskych_operacii_ktore_podliehaju_posudeniu_vplyvu.pdf' target='_blank' rel='noopener'>zozname ÚOOÚ SR</a>. Pred záverom ho skontrolujte alebo sa poraďte so zodpovednou osobou – ak tam spracúvanie je, DPIA je povinné."
+                "<strong>Zoznam úradu ste neoverili.</strong> Tento výsledok platí len vtedy, ak vaše spracúvanie nie je v <a href='https://dataprotection.gov.sk/files/metod-urad/3/zoznam_spracovatelskych_operacii_ktore_podliehaju_posudeniu_vplyvu.pdf' target='_blank' rel='noopener'>zozname ÚOOÚ SR</a>. Pred záverom ho skontrolujte alebo sa poraďte so zodpovednou osobou. Ak tam spracúvanie je, DPIA je povinné."
             }
           ],
           refs: ["čl. 5 GDPR"]
@@ -498,7 +501,7 @@
         },
         zaverecna: {
           type: "question",
-          text: "Ide o bakalársku, diplomovú alebo rigoróznu prácu pod vedením školiteľa?",
+          text: "Ide o bakalársku, diplomovú alebo rigoróznu prácu pod vedením vedúceho práce?",
           options: [
             { label: "Áno", next: "r_zaverecna" },
             { label: "Nie", next: "samostatne" }
@@ -598,7 +601,7 @@
           text: "Čo chce?",
           options: [
             { label: "Bežný doklad: potvrdenie o štúdiu, výpis známok, kópiu svojej zmluvy", next: "r_bezne" },
-            { label: "Vedieť, aké údaje o ňom UK má, opraviť ich, vymazať alebo namieta", next: "r_prava" }
+            { label: "Vedieť, aké údaje o ňom UK má, opraviť ich, vymazať alebo namietať", next: "r_prava" }
           ]
         },
         pisomne: {
@@ -665,7 +668,7 @@
           title: "Postupujte podľa zákona o slobodnom prístupe k informáciám",
           body:
             "<p>Žiadosť zaevidujte a posuňte tomu, kto na fakulte infožiadosti vybavuje. Lehoty sú krátke.</p>" +
-            "<p>Informácie o súkromí konkrétneho človeka sa sprístupňujú len vtedy, ak to ustanovuje zákon, alebo s jeho písomným súhlasom. O otázke na plat konkrétneho zamestnanca rozhoduje právne oddelenie.</p>",
+            "<p>Informácie o súkromí konkrétneho človeka sa sprístupňujú len vtedy, ak to ustanovuje zákon, alebo s jeho písomným súhlasom. Otázku na plat konkrétneho zamestnanca neodmietajte ani nevybavujte sami: pri zamestnancoch verejnej vysokej školy môže zákon sprístupnenie vyžadovať. Rozhoduje právne oddelenie.</p>",
           refs: ["§ 9 zákona č. 211/2000 Z. z."]
         },
         r_firma: {
@@ -708,6 +711,24 @@
     this.current = def.start;
     this.render();
   }
+
+  // Najdlhší možný počet ďalších otázok od daného uzla (pre ukazovateľ „Krok N z M“)
+  Wizard.prototype.remaining = function (id, seen) {
+    var node = this.def.nodes[id];
+    seen = seen || {};
+    if (!node || node.type === "result" || seen[id]) return 0;
+    seen[id] = true;
+    var nexts = node.type === "question"
+      ? node.options.map(function (o) { return o.next; })
+      : node.route.map(function (r) { return r.next; });
+    var self = this, best = 0;
+    nexts.forEach(function (n) {
+      var nn = self.def.nodes[n];
+      var d = nn && nn.type !== "result" ? 1 + self.remaining(n, Object.assign({}, seen)) : 0;
+      if (d > best) best = d;
+    });
+    return best;
+  };
 
   Wizard.prototype.answers = function () {
     var a = {};
@@ -795,14 +816,17 @@
     root.appendChild(card);
 
     if (node.type === "question" || node.type === "checklist") {
-      var step = el("p", { class: "gw-step" }, "Krok " + (this.history.length + 1));
-      var h = el("h3", { class: "gw-question", tabindex: "-1" }, node.text);
+      var stepNo = this.history.length + 1;
+      var total = stepNo + this.remaining(this.current);
+      var qid = "gw-q-" + Math.random().toString(36).slice(2, 8);
+      var step = el("p", { class: "gw-step" }, total > stepNo ? "Krok " + stepNo + " z " + total : "Posledný krok");
+      var h = el("h3", { class: "gw-question", tabindex: "-1", id: qid }, node.text);
       card.appendChild(step);
       card.appendChild(h);
       if (node.help) card.appendChild(el("p", { class: "gw-help" }, node.help));
 
       if (node.type === "question") {
-        var opts = el("div", { class: "gw-options" });
+        var opts = el("div", { class: "gw-options", role: "group", "aria-labelledby": qid });
         node.options.forEach(function (o, i) {
           var b = el("button", { type: "button", class: "md-button gw-option" }, o.label);
           b.addEventListener("click", function () { self.go(o.next, i, o.label); });
@@ -811,8 +835,7 @@
         card.appendChild(opts);
       } else {
         var prev = this.restore && this.restore.id === this.current ? this.restore : null;
-        var fs = el("fieldset", { class: "gw-checklist" });
-        fs.appendChild(el("legend", { class: "gw-sr" }, "Kritériá"));
+        var fs = el("div", { class: "gw-checklist", role: "group", "aria-labelledby": qid });
         node.items.forEach(function (item, i) {
           var id = "gw-" + self.current + "-" + i + "-" + Math.random().toString(36).slice(2, 7);
           var row = el("div", { class: "gw-check" });
@@ -847,8 +870,8 @@
         card.appendChild(el("div", { class: "gw-note " + l.cls }, n.html));
       });
       if (node.refs && node.refs.length) {
-        var refs = el("p", { class: "gw-refs" }, "<strong>Súvisiace:</strong> " + node.refs.join(" · ") +
-          " · <a href='" + GDPR + "' target='_blank' rel='noopener'>Plné znenie GDPR</a>");
+        var refs = el("details", { class: "gw-refs" }, "<summary>Predpisy a súvisiace stránky</summary><p>" + node.refs.join(" · ") +
+          " · <a href='" + GDPR + "' target='_blank' rel='noopener'>Plné znenie GDPR</a></p>");
         card.appendChild(refs);
       }
       card.appendChild(el("p", { class: "gw-disclaimer" },

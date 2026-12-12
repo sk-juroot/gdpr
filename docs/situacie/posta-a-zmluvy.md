@@ -30,7 +30,7 @@ Podateľňa, elektronická schránka fakulty, registratúrny denník, zverejňov
 ### Sťažnosti a žiadosti o informácie
 
 8. **Sťažnosti a infožiadosti zaevidujte** a posuňte tomu, kto ich na fakulte vybavuje.
-9. **Pri infožiadosti** sa informácie o súkromí človeka sprístupňujú len vtedy, ak to ustanovuje zákon, alebo s jeho písomným súhlasom. Pozri [Niekto chce údaje o človeku](../sprievodcovia/ziadosti-o-udaje.md).
+9. **Pri infožiadosti** sa informácie o súkromí človeka sprístupňujú len vtedy, ak to ustanovuje zákon, alebo s jeho písomným súhlasom. Pozri [Niekto chce údaje o človeku. Smiem ich dať?](../sprievodcovia/ziadosti-o-udaje.md).
 
 ### Uchovávanie a vyraďovanie
 
@@ -65,5 +65,5 @@ Podateľňa, elektronická schránka fakulty, registratúrny denník, zverejňov
     - [Príkaz rektora UK č. 2/2024](https://uniba.sk/fileadmin/ruk/legislativa/2024/PR_2024_02.pdf), čl. 3 (elektronické schránky).
     - [VP UK č. 26/2022](https://uniba.sk/fileadmin/ruk/legislativa/2022/Vp_2022_26.pdf), čl. 2 a 3 (oznamovanie protispoločenskej činnosti).
     - [VP UK č. 2/2020](https://uniba.sk/fileadmin/ruk/legislativa/2020/Vp_2020_02.pdf), čl. 4 (príprava zmlúv na zverejnenie).
-    - § 9 zákona č. 211/2000 Z. z. o slobodnom prístupe k informáciám.
+    --8<-- "predpisy/infozakon.md"
     - [VP UK č. 1/2006](https://uniba.sk/fileadmin/ruk/legislativa/2006/Vp_2006_01.pdf), čl. 23 až 26 (vyraďovanie), registratúrny plán J I, K III, VIII/2.

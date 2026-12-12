@@ -3,7 +3,9 @@
 Podpis pod súhlas sa na univerzite pýta častejšie, než treba. Niekedy je zbytočný, niekedy by ani nebol platný. Odpovedzte na pár otázok o tom, čo chystáte.
 
 <div class="gdpr-wizard" data-wizard="suhlas">
-  <noscript>Sprievodca vyžaduje JavaScript. Základné informácie nájdete na stránke <a href="../../zaklady/pravne-zaklady/">Právne základy</a>.</noscript>
+  <noscript>
+    <p><strong>Bez JavaScriptu:</strong> Ak sú údaje úplne anonymné, súhlas nepotrebujete. Pri povinnostiach univerzity (štúdium, hodnotenie, personalistika) súhlas nežiadajte. Pri zmluve je základom zmluva. Pri výskume spravidla nepotrebujete súhlas so spracúvaním, ale vždy súhlas s účasťou. Pri skutočne dobrovoľných aktivitách (fotky na propagáciu, newsletter) je súhlas správna voľba, ak ho človek môže odmietnuť bez následkov. Viac na stránke <a href="../../zaklady/pravne-zaklady/">Právne základy</a>.</p>
+  </noscript>
 </div>
 
 ## Prečo nie vždy súhlas?

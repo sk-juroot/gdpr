@@ -5,7 +5,9 @@ Niektoré projekty pracujú s údajmi tak, že by ľuďom mohli ublížiť, ak s
 Presnejšie: DPIA je povinné, ak spracúvanie *pravdepodobne povedie k vysokému riziku* pre práva a slobody osôb (čl. 35 GDPR). Sprievodca vychádza z čl. 35 ods. 3 GDPR, [usmernení EDPB (WP248)](https://dataprotection.gov.sk/files/metod-edpb/33_usmernenia_tykajuce_sa_posudenia_vplyvu_na_ochranu_udajov_a_stanovenie_toho_ci_spracuvanie_pravdepodobne_povedie_k_vysokemu_riziku.pdf) a [zoznamu spracovateľských operácií Úradu na ochranu osobných údajov SR](https://dataprotection.gov.sk/files/metod-urad/3/zoznam_spracovatelskych_operacii_ktore_podliehaju_posudeniu_vplyvu.pdf).
 
 <div class="gdpr-wizard" data-wizard="dpia">
-  <noscript>Sprievodca vyžaduje JavaScript.</noscript>
+  <noscript>
+    <p><strong>Bez JavaScriptu:</strong> DPIA je povinné, ak (1) automatizovane hodnotíte ľudí a podľa toho sa o nich rozhoduje, (2) spracúvate citlivé údaje alebo údaje o trestných činoch vo veľkom rozsahu, (3) systematicky monitorujete verejné miesta vo veľkom rozsahu, alebo (4) je vaše spracúvanie v zozname úradu. Inak spočítajte znaky rizika: hodnotenie či profilovanie, automatizované rozhodovanie, systematické sledovanie, citlivé údaje, veľký rozsah, spájanie údajov, zraniteľní ľudia, nové technológie vrátane AI, bránenie v uplatnení práva. Dva a viac znakov znamenajú, že DPIA je s veľkou pravdepodobnosťou potrebné. Rozhoduje zodpovedná osoba UK.</p>
+  </noscript>
 </div>
 
 ## Ako to funguje na UK

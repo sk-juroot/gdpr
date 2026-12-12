@@ -1,5 +1,14 @@
 {% extends "base.html" %}
 
 {% block announce %}
-  <strong>Toto nie sú oficiálne stránky Univerzity Komenského.</strong> Slúžia len na výskum v oblasti informačného dizajnu, UX/UI a informačnej vedy. Obsah zatiaľ nebol odborne overený, nepoužívajte ho ako záväzný zdroj. <a href="{{ config.site_url | default('/', true) }}#testovacia-verzia">Viac o testovacej verzii</a>
+  <span class="gdpr-announce-long"><strong>Toto nie sú oficiálne stránky Univerzity Komenského.</strong> Slúžia len na výskum v oblasti informačného dizajnu, UX/UI a informačnej vedy. Obsah zatiaľ nebol odborne overený, nepoužívajte ho ako záväzný zdroj.</span>
+  <span class="gdpr-announce-short"><strong>Neoficiálna testovacia verzia,</strong> nie záväzný zdroj.</span>
+  <a href="{{ config.site_url | default('/', true) }}#testovacia-verzia">Viac o testovacej verzii</a>
+{% endblock %}
+
+{% block content %}
+  {{ super() }}
+  {% if config.extra.overene and not page.is_homepage %}
+    <p class="gdpr-overene">Obsah naposledy porovnaný s {{ config.extra.overene_voci }}: {{ config.extra.overene }}. Nejde o odborné overenie zodpovednou osobou UK.</p>
+  {% endif %}
 {% endblock %}

@@ -239,3 +239,52 @@
   min-height: 24px;
   align-items: center;
 }
+
+/* Pruh: na úzkych obrazovkách krátka verzia */
+.gdpr-announce-short { display: none; }
+@media screen and (max-width: 44.9375em) {
+  .gdpr-announce-long { display: none; }
+  .gdpr-announce-short { display: inline; }
+}
+
+/* Vyhľadávanie: text sa neprekrýval so skratkou Ctrl+K, preto sa skratka nezobrazuje */
+.md-search__button::after { display: none; }
+
+/* Predpisy vo výsledku sprievodcu sú zbalené ako na stránkach */
+.gw-refs summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.gw-refs p { margin: .4em 0 0; }
+
+/* Dátum porovnania s predpismi pod obsahom stránky */
+.md-typeset .gdpr-overene {
+  margin-top: 2.5em;
+  padding-top: .8em;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+  font-size: .75rem;
+  color: var(--md-default-fg-color--light);
+}
+
+/* Filter podľa roly na úvode */
+.gdpr-roles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4em;
+  margin: .4em 0 1em;
+}
+.md-typeset .gdpr-roles .md-button {
+  margin: 0;
+  padding: .35em .9em;
+  font-size: .8rem;
+}
+.md-typeset .gdpr-roles .md-button[aria-pressed="true"] {
+  background-color: var(--md-primary-fg-color);
+  border-color: var(--md-primary-fg-color);
+  color: var(--md-primary-bg-color);
+}
+.gdpr-role-hint { font-size: .85em; color: var(--md-default-fg-color--light); }
+.gdpr-hidden { display: none !important; }
+
+/* WCAG 2.5.8: dostatočná cieľová plocha odkazov v bočnej navigácii */
+.md-nav__link { min-height: 24px; }

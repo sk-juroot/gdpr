@@ -5,7 +5,9 @@ Pri výskume niekto musí niesť zodpovednosť za to, že sa s údajmi o ľuďoc
 Prečo vás to má zaujímať: podľa toho viete, koho uviesť v informácii pre respondentov, aké nástroje použiť a kto rieši problémy.
 
 <div class="gdpr-wizard" data-wizard="prevadzkovatel">
-  <noscript>Sprievodca vyžaduje JavaScript. Základné informácie nájdete na stránke <a href="../../zaklady/pojmy/">Slovník pojmov</a>.</noscript>
+  <noscript>
+    <p><strong>Bez JavaScriptu:</strong> Pri výskume v projekte UK, pri doktorandoch a zamestnancoch UK je prevádzkovateľom univerzita. Ak o výskume rozhoduje spolu s vami iná organizácia, ide pravdepodobne o spoločných prevádzkovateľov a treba dohodu. Pri bakalárskych a diplomových prácach postupujte tak, akoby prevádzkovateľom bola univerzita. Prevádzkovateľom ste vy len vtedy, keď o všetkom rozhodujete sami a mimo úloh univerzity. Pri nejasnosti sa obráťte na dpo@uniba.sk.</p>
+  </noscript>
 </div>
 
 ## Na čo sa pozerať

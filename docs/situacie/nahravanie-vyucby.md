@@ -50,15 +50,15 @@ Záznam z prednášky pomôže študentom, ktorí chýbali, aj tým, ktorí si c
 | CePIT | nastavenie Teams, Stream a Moodle, zákaz sťahovania |
 | Zodpovedná osoba UK, [dpo@uniba.sk](mailto:dpo@uniba.sk) | nahrávanie mimo bežných situácií, iné použitie záznamu, námietky študentov |
 
-Ak nahrávate ľudí pri výskume, pozrite [Robím rozhovory alebo nahrávam ľudí](rozhovory-a-nahravky.md).
+Ak nahrávate ľudí pri výskume, pozrite [Robím rozhovory, fotím alebo nahrávam ľudí](rozhovory-a-nahravky.md).
 
 ??? info "Predpisy a zdroje k tejto téme"
 
-    **Prečo netreba súhlas.** Vysoká škola môže vyhotovovať záznamy z výučby bez súhlasu, ak sú nevyhnutné na študijný alebo vedecký účel (§ 108 ods. 8 zákona č. 131/2002 Z. z. o vysokých školách). Spracúvanie sa opiera o úlohu vo verejnom záujme, čl. 6 ods. 1 písm. e) GDPR. Povinnosť informovať študentov (čl. 13 GDPR) a ich právo namietať (čl. 21 GDPR) však platia.
+    **Prečo netreba súhlas.** Vysoká škola môže zo vzdelávacích činností vyhotovovať zvukový alebo audiovizuálny záznam v rozsahu nevyhnutnom na študijné a vedecké účely. Záznamy sa uchovávajú pre uzavretý okruh ľudí, ktorých určí vysoká škola, v jej informačnom systéme, najviac šesť rokov (§ 140 ods. 11 zákona č. 300/2025 Z. z. (vysokoškolský zákon)). Pravidlá UK sú prísnejšie: záznam sa maže najneskôr na konci akademického roka. Spracúvanie sa opiera o úlohu vo verejnom záujme, čl. 6 ods. 1 písm. e) GDPR. Povinnosť informovať študentov (čl. 13 GDPR) a ich právo namietať (čl. 21 GDPR) však platia.
 
     **Zoznam predpisov:**
 
     - Čl. 5, 6 ods. 1 písm. e), čl. 13 a 21 GDPR.
-    - § 108 ods. 8 zákona č. 131/2002 Z. z. o vysokých školách.
+    - § 140 ods. 11 zákona č. 300/2025 Z. z. (vysokoškolský zákon), účinného od 1. 9. 2026 (predtým § 108 ods. 8 zákona č. 131/2002 Z. z.).
     - Príkaz rektora UK č. 4/2024 (zákaz verejných tímov v Teams).
     - Pravidlá UK k zaznamenávaniu výučby a seminárov (2025): informovanie pred spustením, kamery, uloženie so zákazom sťahovania, doba uchovávania, iný účel len so schválením zodpovednej osoby, nenahrávať organizačné stretnutia a časti o hodnotení či osobných situáciách.

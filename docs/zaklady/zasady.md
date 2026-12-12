@@ -9,7 +9,7 @@
 | **Minimalizácia údajov** | Do dotazníka nepridávajte otázky „pre istotu“. Ak stačí ročník, nepýtajte sa na dátum narodenia. |
 | **Správnosť** | Opravujte chybné údaje, napr. v evidencii hodnotení. |
 | **Minimalizácia uchovávania** | Určte, kedy údaje vymažete alebo anonymizujete. Identifikačný kľúč pri výskume mažte hneď, ako nie je potrebný. |
-| **Integrita a dôvernosť** | Používajte univerzitné účty a úložiská, šifrovanie, silné heslá a dvojfaktorové overenie. |
+| **Integrita a dôvernosť** | Používajte univerzitné účty a úložiská, šifrovanie, silné heslá a viacfaktorové overenie. |
 | **Zodpovednosť** | Vedieť preukázať, že postupujete správne – evidujte súhlasy, rozhodnutia a posúdenia. |
 
 !!! tip "Pravidlo palca"

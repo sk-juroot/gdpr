@@ -31,10 +31,11 @@ Rozhovor, fokusová skupina, pozorovanie, fotka z terénu alebo zvuková nahráv
 ### Pri prepise a po ňom
 
 1. **Prepíšte čo najskôr a mená nahraďte kódmi** (R01, R02…). Miesta a ľudí, o ktorých respondent hovorí, nahraďte všeobecným označením, napríklad [kolegyňa], [mesto].
-2. **Prepisujte ručne alebo nástrojom UK.** Externé prepisovacie a AI služby smiete na osobné údaje použiť, len ak s nimi univerzita uzavrela zmluvu. Viac na stránke [Chcem použiť ChatGPT alebo inú AI](ai.md).
-3. **Tabuľku, ktorá spája kódy s menami, uložte oddelene** od prepisov, chránenú heslom, s prístupom len pre nevyhnutných ľudí.
-4. **Nahrávku po kontrole prepisu zmažte**, ak ju už nepotrebujete.
-5. **Pri citovaní** dbajte, aby z výpovede nebolo zrejmé, kto ju povedal. Pozri [ako ľudí v dátach skryť](anonymizacia.md).
+2. **O ľuďoch, ktorí sa výskumu nezúčastňujú, si nezapisujte nič, podľa čoho by sa dali spoznať.** Na ich údaje nemáte ich súhlas ani im neposkytli informáciu.
+3. **Prepisujte ručne alebo nástrojom UK.** Externé prepisovacie a AI služby smiete na osobné údaje použiť, len ak s nimi univerzita uzavrela zmluvu. Viac na stránke [Chcem použiť ChatGPT alebo inú AI](ai.md).
+4. **Tabuľku, ktorá spája kódy s menami, uložte oddelene** od prepisov, chránenú heslom, s prístupom len pre nevyhnutných ľudí.
+5. **Nahrávku po kontrole prepisu zmažte**, ak ju už nepotrebujete.
+6. **Pri citovaní** dbajte, aby z výpovede nebolo zrejmé, kto ju povedal. Pozri [ako ľudí v dátach skryť](anonymizacia.md).
 
 ## Na čo si dať pozor
 
@@ -66,8 +67,9 @@ Rozhovor, fokusová skupina, pozorovanie, fotka z terénu alebo zvuková nahráv
     **Zoznam predpisov:**
 
     - Čl. 5, 6, 7, 9, 13, 14, 28 a 89 GDPR.
-    - § 78 ods. 7 zákona č. 18/2018 Z. z.: pri vedeckom účele primerané záruky, najmä minimalizácia a pseudonymizácia.
+    --8<-- "predpisy/z18-78-7-zaruky.md"
+    - § 78 ods. 6 zákona č. 18/2018 Z. z.: údaje o človeku získané od inej osoby možno spracúvať len za podmienok zákona; preto osoby, o ktorých respondent hovorí, v záznamoch nahrádzajte všeobecným označením. Pri pochybnosti sa obráťte na zodpovednú osobu.
     - [Tabuľka účelov spracúvania UK](https://uniba.sk/ochrana-osobnych-udajov/), účel Vedecký výskum.
-    - VP UK č. 19/2025, čl. 4 ods. 9: etické posúdenie výskumu s ľudskými účastníkmi.
-    - VP UK č. 12/2024, príloha č. 2, bod 9: do AI nevkladať osobné údaje.
+    --8<-- "predpisy/vp-19-2025-etika.md"
+    --8<-- "predpisy/vp-12-2024-ai.md"
     - VP UK č. 2/2011, čl. 22: nešifrované osobné údaje nenosiť mimo UK.

@@ -42,16 +42,21 @@ Rozhodovací sprievodcovia sa volajú podľa otázky používateľa, nie podľa 
 
 | Sekcia | Čo v nej je | Pre koho |
 |---|---|---|
-| **Čo idem robiť** | Stránky činností podľa skupín: zbieram údaje od ľudí, učím, používam nástroje, vediem výskum, vybavujem agendu | Každý, hlavný vstup |
+| **Úvod** | Zoznam činností s filtrom podľa roly, rýchle otázky, päť pravidiel; pod ním stránky pre študentov, vyučujúcich, výskumníkov a administratívu | Každý, hlavný vstup |
+| **Čo idem robiť** | Stránky činností podľa skupín: zbieram údaje od ľudí, učím, používam nástroje, vediem výskum, vybavujem agendu | Každý |
 | **Niečo sa pokazilo** | Únik, strata, zlý adresát, phishing | Každý, v strese, preto na najvyššej úrovni |
-| **Rýchle otázky** | Interaktívni sprievodcovia | Kto má konkrétnu pochybnosť |
-| **Na stiahnutie** | Vzory a kontrolné zoznamy | Kto už vie, čo potrebuje |
-| **Predpisy a zdroje** | Pojmy, zásady, právne základy, predpisy | Kto chce presné znenie |
-| **Komu napísať** | Kontakty a etické komisie | Každý |
+| **Rýchle otázky a vzory** | Interaktívni sprievodcovia, generátor, kontrolné zoznamy, lehoty | Kto má konkrétnu pochybnosť alebo už vie, čo potrebuje |
+| **Pomoc a predpisy** | Kontakty, predpisy UK a zákony, pojmy, zásady, právne základy, o manuáli | Kto hľadá kontakt alebo presné znenie |
 
-Stránky pre študentov, vyučujúcich a výskumníkov zostávajú ako rozcestníky: vyberajú z činností tie, ktoré daná skupina rieši najčastejšie, a pridávajú krátke odpovede na bežné otázky. Obsah sa tak neopakuje na viacerých miestach.
+Roly nie sú samostatnou vetvou navigácie. Na úvode fungujú ako filter, ktorý zúži zoznam činností, a stránky rolí pridávajú krátke odpovede na bežné otázky. Obsah sa tak neopakuje na viacerých miestach a čitateľ si nemusí vyberať medzi rovnocennými cestami k tej istej stránke.
 
-Administratívni zamestnanci (študijné a personálne oddelenia, učtárne, podateľne, IT, vrátnice) sú sekundárni adresáti. Nemajú vlastnú hlavnú sekciu, ale skupinu činností *Vybavujem agendu* a rozcestník *Pracujem v administratíve*. Stránky, ktoré slúžia obom skupinám, sú zaradené tam, kde ich nájdu aj študenti a učitelia: sprievodca *Niekto chce údaje o človeku* medzi rýchlymi otázkami a tabuľka lehôt uchovávania medzi prílohami.
+Administratívni zamestnanci (študijné a personálne oddelenia, učtárne, podateľne, IT, vrátnice) sú sekundárni adresáti. Majú skupinu činností *Vybavujem agendu* a stránku *Pracujem v administratíve*. Stránky, ktoré slúžia obom skupinám, sú zaradené tam, kde ich nájdu aj študenti a učitelia: sprievodca *Niekto chce údaje o človeku* medzi rýchlymi otázkami a tabuľka lehôt uchovávania medzi vzormi.
+
+## Presnosť a aktuálnosť
+
+- **Jeden zdroj pre opakované texty.** Postup „Teraz hneď“ pri incidente, často citované predpisy a vysvetlenia skratiek (DPIA, AIS2, CePIT…) sú uložené raz a vkladajú sa do stránok automaticky. Pri zmene predpisu sa opravujú na jednom mieste.
+- **Dátum porovnania s predpismi** je pod každou stránkou. Hovorí, ku ktorému dňu bol obsah porovnaný so znením predpisov, nie že ho odborne posúdila zodpovedná osoba UK.
+- **Jednotné pomenovania.** Každá stránka a každý sprievodca má jeden názov, rovnaký v navigácii, na úvode, v odkazoch aj v nadpise.
 
 ## Šablóna stránky činnosti
 

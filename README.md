@@ -15,8 +15,10 @@ Manuál je usporiadaný podľa toho, čo človek ide robiť (*Robím dotazník*,
 - `docs/` – stránky manuálu v Markdowne
 - `docs/situacie/` – stránky činností („Čo idem robiť“) a „Niečo sa pokazilo“
 - `docs/sprievodcovia/` – rýchle otázky s interaktívnymi sprievodcami (*Musím od ľudí pýtať súhlas?*, *Je môj projekt rizikový?*, *Kto za údaje zodpovedá?*)
-- `docs/prilohy/` – na stiahnutie: generátor informácie pre účastníkov, kontrolné zoznamy, postup pri incidente
-- `docs/zaklady/` – „Predpisy a zdroje“: slovník pojmov, zásady, právne základy
+- `docs/roly/` – stránky pre študentov, vyučujúcich, výskumníkov a administratívu (v navigácii pod Úvodom, na úvode ako filter `docs/javascripts/uvod.js`)
+- `docs/prilohy/` – vzory a pomôcky: generátor informácie pre účastníkov, kontrolné zoznamy, postup pri incidente, lehoty
+- `docs/zaklady/` – „Pomoc a predpisy“: predpisy UK a zákony, slovník pojmov, zásady, právne základy
+- `includes/` – jeden zdroj opakovaných textov: `skratky.md` (vysvetlenia skratiek, pripájajú sa ku každej stránke), `incident-teraz.md`, `predpisy/*.md` (často citované predpisy); vkladajú sa riadkom `--8<-- "súbor.md"`
 - `docs/javascripts/wizard.js` – rozhodovacie stromy a ich vykresľovanie (bez závislostí, beží len v prehliadači)
 - `docs/javascripts/generator.js` – generátor informácie pre účastníkov (beží len v prehliadači, nič neodosiela)
 - `zensical.toml` – konfigurácia webu a navigácia
@@ -39,7 +41,7 @@ Každý push do vetvy `main` spustí workflow `.github/workflows/docs.yml`, ktor
 
 ## Ako prispieť
 
-Upravte Markdown v `docs/`, overte `zensical build --strict` a otvorte pull request. Pri tvrdeniach uvádzajte článok GDPR alebo zdroj a nič neformulujte ako záväzné právne stanovisko.
+Upravte Markdown v `docs/`, overte `zensical build --strict` a otvorte pull request. Text, ktorý sa opakuje na viacerých stránkach, upravujte v `includes/`. Po porovnaní obsahu s aktuálnym znením predpisov zmeňte dátum `extra.overene` v `zensical.toml`; zobrazuje sa pod každou stránkou. Pri tvrdeniach uvádzajte článok GDPR alebo zdroj a nič neformulujte ako záväzné právne stanovisko.
 
 Rozhodovacie stromy sú v `docs/javascripts/wizard.js` (objekt `WIZARDS`, uzly `question`, `checklist`, `result`) a na stránku sa vkladajú cez `<div class="gdpr-wizard" data-wizard="suhlas"></div>`. Generátor informácie pre účastníkov je v `docs/javascripts/generator.js`.
 

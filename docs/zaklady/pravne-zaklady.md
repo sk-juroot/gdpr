@@ -1,6 +1,6 @@
 # Právne základy
 
-Každé spracúvanie osobných údajov potrebuje **práve jeden vhodný právny základ** podľa čl. 6 ods. 1 GDPR. Súhlas je len jeden zo šiestich a na univerzite často **nie je ten správny**.
+Každé spracúvanie osobných údajov potrebuje **aspoň jeden právny základ** podľa čl. 6 ods. 1 GDPR. Pre každý účel ho určte vopred a vyberte ten, ktorý naozaj sedí. Súhlas je len jeden zo šiestich a na univerzite často **nie je ten správny**.
 
 | Právny základ | Typické použitie na UK |
 |---|---|

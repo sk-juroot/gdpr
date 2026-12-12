@@ -35,11 +35,11 @@ Manuál nenahrádza školenia, ktoré na UK absolvujete. Pripomína to, čo sa v
 
 ## Nastupujem, mením pozíciu, odchádzam
 
-- [ ] Do 3 dní od nástupu som absolvoval/a školenie z informačnej bezpečnosti v Moodle.
-- [ ] Absolvoval/a som školenie k ochrane osobných údajov, ktoré pre moju agendu určila fakulta.
+- [ ] Do 3 dní od nástupu mám za sebou školenie z informačnej bezpečnosti v Moodle.
+- [ ] Mám za sebou školenie k ochrane osobných údajov, ktoré pre moju agendu určila fakulta.
 - [ ] Mám zapnuté viacfaktorové overenie a univerzitnú poštu si nepresmerúvam.
-- [ ] Pri zmene pozície som požiadal/a o zrušenie prístupov, ktoré už nepotrebujem (AIS2, SAP, zdieľané priečinky, tímy).
-- [ ] Pri odchode som odovzdal/a agendu a na súkromných zariadeniach nemám pracovné údaje.
+- [ ] Pri zmene pozície mám zrušené prístupy, ktoré už nepotrebujem (AIS2, SAP, zdieľané priečinky, tímy).
+- [ ] Pri odchode mám agendu odovzdanú a na súkromných zariadeniach nemám pracovné údaje.
 
 ## Rýchle odpovede
 
@@ -47,7 +47,7 @@ Manuál nenahrádza školenia, ktoré na UK absolvujete. Pripomína to, čo sa v
     Ak ho potrebuje na prácu pre UK, áno, cez univerzitný OneDrive alebo SharePoint a s prístupom len pre neho. Mimo univerzitu (firma, agentúra, iná škola) len so schválením.
 
 ??? question "Volá rodič a pýta sa, či syn chodí na skúšky. Čo mu poviem?"
-    Nič o štúdiu. Študent je dospelý a údaje o jeho štúdiu patria jemu. Poraďte, nech sa ozve sám študent. Pozri [Niekto chce údaje o človeku](../sprievodcovia/ziadosti-o-udaje.md).
+    Nič o štúdiu. Študent je dospelý a údaje o jeho štúdiu patria jemu. Poraďte, nech sa ozve sám študent. Pozri [Niekto chce údaje o človeku. Smiem ich dať?](../sprievodcovia/ziadosti-o-udaje.md).
 
 ??? question "Môžem si zoznam nechať pre istotu aj po skončení lehoty?"
     Nie. Po uplynutí lehoty z registratúrneho plánu sa dokumenty vyraďujú. Postup určuje registratúrne stredisko a Archív UK. Pozri [Ako dlho uchovávať](../prilohy/lehoty-uchovavania.md).
@@ -72,7 +72,7 @@ Manuál nenahrádza školenia, ktoré na UK absolvujete. Pripomína to, čo sa v
     **Zoznam predpisov:**
 
     - VP UK č. 13/2020, čl. IV ods. 5 a 7 (povinnosti zamestnancov), čl. VIII ods. 2 (školenia pre vybraný okruh zamestnancov).
-    - § 79 ods. 2 zákona č. 18/2018 Z. z. (mlčanlivosť) a § 78 (zákaz zverejniť rodné číslo).
+    - § 79 ods. 2 zákona č. 18/2018 Z. z. (mlčanlivosť) a § 78 ods. 4 (rodné číslo len ak je nevyhnutné, zverejňovať sa zakazuje).
     - VP UK č. 2/2011, čl. 7 ods. 2 a 3 (registrácia systémov, export mimo UK), čl. 27 ods. 4.
     - Príkaz rektora UK č. 4/2024, bod 14 (školenie do 3 dní od nástupu).
     - VP UK č. 1/2006, Registratúrny poriadok a registratúrny plán.

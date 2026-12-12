@@ -43,7 +43,7 @@ Volá rodič, píše exekútor, prišla žiadosť z polície, novinár sa pýta 
 
 === "Novinár, verejnosť"
 
-    Žiadosť podľa zákona o slobodnom prístupe k informáciám zaevidujte a posuňte tomu, kto na fakulte infožiadosti vybavuje. Informácie o súkromí človeka sa sprístupňujú len vtedy, ak to ustanovuje zákon, alebo s jeho písomným súhlasom. Pri otázke na plat konkrétneho zamestnanca rozhoduje právne oddelenie.
+    Žiadosť podľa zákona o slobodnom prístupe k informáciám zaevidujte a posuňte tomu, kto na fakulte infožiadosti vybavuje. Informácie o súkromí človeka sa sprístupňujú len vtedy, ak to ustanovuje zákon, alebo s jeho písomným súhlasom. Pri otázke na plat konkrétneho zamestnanca žiadosť neodmietajte ani nevybavujte sami: pri zamestnancoch verejnej vysokej školy môže zákon sprístupnenie niektorých údajov vyžadovať. Rozhoduje právne oddelenie.
 
 === "Firma, iná škola, výskumník"
 
@@ -76,6 +76,6 @@ Volá rodič, píše exekútor, prišla žiadosť z polície, novinár sa pýta 
 
     - Čl. 6, 12 ods. 3 a čl. 15 až 22 GDPR.
     - § 79 ods. 3 zákona č. 18/2018 Z. z. (mlčanlivosť neplatí voči súdu a orgánom činným v trestnom konaní).
-    - § 9 zákona č. 211/2000 Z. z. o slobodnom prístupe k informáciám.
+    --8<-- "predpisy/infozakon.md"
     - VP UK č. 2/2011, čl. 27 ods. 4 písm. b) (neposkytovať údaje o študentoch a zamestnancoch tretím osobám).
     - [Práva dotknutej osoby na UK](https://uniba.sk/o-univerzite/uradna-vyveska/ochrana-osobnych-udajov/prava-dotknutej-osoby-pri-spracuvani-osobnych-udajov/).

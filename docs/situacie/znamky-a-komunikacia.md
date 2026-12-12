@@ -43,7 +43,7 @@ Výsledky písomky, hromadný e‑mail skupine, ospravedlnenka s lekárskou spr�
 
 - **Do AI nevkladajte práce, mená ani hodnotenia študentov**, ani do ChatGPT EDU v licencii UK. Pozri [Chcem použiť ChatGPT alebo inú AI](ai.md).
 - **Nezakladajte verejné tímy v MS Teams.** Univerzita to zakazuje.
-- **Rodič sa pýta na známky alebo dochádzku?** Bez súhlasu študenta mu nič nepovedzte. Pozri [Niekto chce údaje o človeku](../sprievodcovia/ziadosti-o-udaje.md).
+- **Rodič sa pýta na známky alebo dochádzku?** Bez súhlasu študenta mu nič nepovedzte. Pozri [Niekto chce údaje o človeku. Smiem ich dať?](../sprievodcovia/ziadosti-o-udaje.md).
 - **Tabuľka so známkami poslaná celej skupine** je incident. Ak sa to stane, pozrite [Niečo sa pokazilo](unik-udajov.md).
 
 ## Môj kontakt na webe fakulty
@@ -73,4 +73,4 @@ Nahrávanie prednášok a seminárov má [vlastnú stránku](nahravanie-vyucby.m
     - § 78 ods. 3 zákona č. 18/2018 Z. z. (zverejnenie údajov zamestnanca).
     - VP UK č. 1/2006, registratúrny plán UK: D IV/4 hodnotenia 10 rokov, D IV/6 písomné práce 3 roky.
     - Príkaz rektora UK č. 4/2024 (zákaz verejných tímov v Teams, zákaz presmerovania e‑mailu), VP UK č. 2/2011 čl. 27.
-    - VP UK č. 12/2024, príloha č. 2, bod 9 (AI).
+    --8<-- "predpisy/vp-12-2024-ai.md"
