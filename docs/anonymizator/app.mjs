@@ -1,0 +1,772 @@
+/*
+ * Anonymizačný nástroj – používateľské rozhranie
+ *
+ * Tri kroky: 1. výber dokumentu, 2. kontrola nálezov, 3. uloženie.
+ * Dokument sa spracúva len v pamäti prehliadača.
+ */
+import { KATEGORIE, ZAKLADNE, hladaj, vsetkyVyskyty } from "./detekcia.mjs";
+import * as F from "./formaty.mjs";
+import * as M from "./model.mjs";
+
+const KROKY = [
+  { id: "vstup", title: "Dokument" },
+  { id: "kontrola", title: "Kontrola nálezov" },
+  { id: "hotovo", title: "Uloženie" }
+];
+
+/* ------------------------------------------------------------------ */
+/* Pomocné                                                            */
+
+let uidC = 0;
+function uid(p) { uidC += 1; return "ga-" + p + "-" + uidC; }
+
+function el(tag, attrs, ...deti) {
+  const e = document.createElement(tag);
+  if (attrs) {
+    for (const [k, v] of Object.entries(attrs)) {
+      if (v == null || v === false) continue;
+      if (k === "on") for (const [ev, fn] of Object.entries(v)) e.addEventListener(ev, fn);
+      else if (k === "class") e.className = v;
+      else e.setAttribute(k, v === true ? "" : v);
+    }
+  }
+  for (const d of deti.flat()) if (d != null && d !== false) e.append(d.nodeType ? d : String(d));
+  return e;
+}
+
+function velkost(b) {
+  if (b > 1e6) return (b / 1e6).toFixed(0) + " MB";
+  return Math.max(1, Math.round(b / 1e3)) + " kB";
+}
+
+function pocet(n, jeden, dva, pat) {
+  return n + " " + (n === 1 ? jeden : n >= 2 && n <= 4 ? dva : pat);
+}
+
+/** Kľúč, podľa ktorého sa spájajú výskyty toho istého údaja (aj v inom páde). */
+function kluc(n) {
+  let t = n.text.replace(/\s+/g, " ").trim().toLowerCase();
+  if (n.kat === "osoba" || n.kat === "miesto" || n.kat === "organizacia") {
+    t = t.replace(/(,?\s?(phd|csc|drsc|artd|mba)\.?)+$/u, "")
+      .replace(/\b(bc|mgr|ing|mudr|mvdr|mddr|phdr|rndr|judr|paeddr|thdr|pharmdr|dr|doc|prof)\.\s?/gu, "")
+      .split(" ").map((w) => {
+        if (w.length <= 4) return w;
+        // ženské priezviská (Kováčová, Kováčovej) oddelene od mužských (Kováč, Kováča)
+        if (/(ová|ovej|ovú|ovou)$/u.test(w)) return w.replace(/(ová|ovej|ovú|ovou)$/u, "ová");
+        return w.replace(/(ského|skému|ským|skom|ou|om|ovi|ho|mu|a|e|u|y|i)$/u, "");
+      }).join(" ");
+  }
+  if (n.kat === "telefon" || n.kat === "ucet" || n.kat === "rc") t = t.replace(/[\s /.-]/g, "");
+  return n.kat + "|" + t;
+}
+
+/**
+ * Samotné priezvisko („Novák“) priradí k celému menu („Ján Novák“),
+ * ak je v dokumente len jeden človek s takým priezviskom.
+ */
+function zjednotKluce(nalezy) {
+  const cele = new Map();
+  for (const n of nalezy) {
+    if (n.kat !== "osoba") continue;
+    const slova = n.k.split("|")[1].split(" ");
+    if (slova.length < 2) continue;
+    const p = slova[slova.length - 1];
+    if (!cele.has(p)) cele.set(p, new Set());
+    cele.get(p).add(n.k);
+  }
+  for (const n of nalezy) {
+    if (n.kat !== "osoba") continue;
+    const slova = n.k.split("|")[1].split(" ");
+    if (slova.length !== 1) continue;
+    const m = cele.get(slova[0]);
+    if (m && m.size === 1) n.k = Array.from(m)[0];
+  }
+  return nalezy;
+}
+
+function stiahnut(blob, meno) {
+  const url = URL.createObjectURL(blob);
+  const a = el("a", { href: url, download: meno });
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+
+function menoVysledku(nazov, pripona) {
+  const z = nazov.replace(/\.[^.]+$/, "");
+  return z + "-anonymizovane." + pripona;
+}
+
+/* ------------------------------------------------------------------ */
+/* Aplikácia                                                          */
+
+export function spusti(root, zaklad) {
+  F.nastavZaklad(zaklad);
+  M.nastavZaklad(zaklad);
+  F.predNacitaj();
+  root.textContent = "";
+
+  const s = {
+    krok: 0,
+    subor: null,
+    vlozenyText: "",
+    dok: null,
+    nalezy: [],
+    kategorie: Object.fromEntries(Object.entries(KATEGORIE).map(([k, v]) => [k, v.zap])),
+    rezim: "cierne",
+    bezObrazkov: false,
+    potvrdene: false,
+    kreslenie: false,
+    modelInfo: undefined,
+    modelPouzity: false
+  };
+
+  const stepsOl = el("ol", { class: "gg-steps", "aria-label": "Postup" });
+  const card = el("div", { class: "gg-card ga-card" });
+  const live = el("div", { class: "ga-sr", role: "status", "aria-live": "polite" });
+  root.append(stepsOl, card, live);
+
+  function oznam(t) { live.textContent = ""; setTimeout(() => { live.textContent = t; }, 50); }
+
+  function vykresliKroky() {
+    stepsOl.textContent = "";
+    KROKY.forEach((k, i) => {
+      const li = el("li", { class: i === s.krok ? "gg-current" : i < s.krok ? "gg-past" : null, "aria-current": i === s.krok ? "step" : null },
+        el("span", { class: "gg-step-num", "aria-hidden": "true" }, i < s.krok ? "✓" : String(i + 1)),
+        el("span", null, k.title));
+      stepsOl.appendChild(li);
+    });
+  }
+
+  function chod(k, fokus = true) {
+    s.krok = k;
+    vykresliKroky();
+    card.textContent = "";
+    [vstup, kontrola, hotovo][k]();
+    if (fokus) {
+      const h = card.querySelector(".gg-title");
+      if (h) h.focus();
+      root.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }
+
+  /* ---------------- Krok 1: dokument ---------------- */
+
+  function vstup() {
+    const h = el("h2", { class: "gg-title", tabindex: "-1" }, "Vyberte dokument");
+    const chyba = el("p", { class: "gg-error", role: "alert", hidden: true });
+
+    const inputId = uid("subor");
+    const input = el("input", { type: "file", id: inputId, class: "ga-file", accept: ".docx,.pdf,.txt,.md,.csv,.tsv,text/plain,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+    const vybrane = el("p", { class: "ga-vybrane", "aria-live": "polite" }, s.subor ? "Vybraný súbor: " + s.subor.name : "");
+    const zona = el("div", { class: "ga-zona" },
+      el("p", { class: "ga-zona-title" }, "Presuňte sem súbor alebo ", el("label", { for: inputId, class: "ga-zona-label" }, "ho vyberte z počítača")),
+      el("p", { class: "gg-hint" }, "Word (.docx), PDF a text (.txt, .md, .csv). Starší formát .doc najprv uložte vo Worde ako .docx."),
+      input, vybrane);
+    const nastavSubor = (f) => {
+      if (!f) return;
+      s.subor = f;
+      s.vlozenyText = "";
+      textarea.value = "";
+      vybrane.textContent = "Vybraný súbor: " + f.name + " (" + velkost(f.size) + ")";
+      chyba.hidden = true;
+    };
+    input.addEventListener("change", () => nastavSubor(input.files[0]));
+    zona.addEventListener("dragover", (e) => { e.preventDefault(); zona.classList.add("ga-zona-nad"); });
+    zona.addEventListener("dragleave", () => zona.classList.remove("ga-zona-nad"));
+    zona.addEventListener("drop", (e) => {
+      e.preventDefault();
+      zona.classList.remove("ga-zona-nad");
+      nastavSubor(e.dataTransfer.files[0]);
+    });
+
+    const taId = uid("text");
+    const textarea = el("textarea", { id: taId, rows: "6" });
+    textarea.value = s.vlozenyText;
+    textarea.addEventListener("input", () => { s.vlozenyText = textarea.value; if (textarea.value) { s.subor = null; vybrane.textContent = ""; } });
+    const vlozit = el("details", { class: "ga-vlozit", open: s.vlozenyText ? true : null },
+      el("summary", null, "Alebo vložte text priamo"),
+      el("div", { class: "gg-field" }, el("label", { for: taId }, "Text na anonymizáciu"), textarea));
+
+    // čo hľadať
+    const chips = el("div", { class: "gg-chips" });
+    for (const k of ZAKLADNE) {
+      const id = uid("kat");
+      const cb = el("input", { type: "checkbox", id, checked: s.kategorie[k] });
+      cb.addEventListener("change", () => { s.kategorie[k] = cb.checked; });
+      chips.append(el("label", { class: "gg-chip", for: id }, cb, el("span", null, KATEGORIE[k].nazov)));
+    }
+    const coHladat = el("fieldset", { class: "gg-field" }, el("legend", null, "Čo hľadať"),
+      el("p", { class: "gg-hint" }, "Ostatné dátumy sú vypnuté, lebo bývajú v texte často. Zapnite ich, ak podľa dátumu možno spoznať človeka (napr. dátum nástupu, hospitalizácie)."),
+      chips);
+
+    // čím nahradiť
+    const tiles = el("div", { class: "gg-tiles" });
+    const nameR = uid("rezim");
+    for (const [v, t, d] of [
+      ["cierne", "Začierniť", "Údaj sa nahradí znakmi █████ rovnakej dĺžky pre všetky údaje."],
+      ["znacky", "Nahradiť označením", "Napr. [OSOBA 1], [E-MAIL 2]. Ten istý človek dostane všade to isté číslo, takže text ostane zrozumiteľný (vhodné pre prepisy rozhovorov)."]]) {
+      const id = uid("r");
+      const r = el("input", { type: "radio", name: nameR, id, value: v, checked: s.rezim === v });
+      r.addEventListener("change", () => { s.rezim = v; });
+      tiles.append(el("label", { class: "gg-tile", for: id }, r, el("span", { class: "gg-tile-text" }, el("span", { class: "gg-tile-title" }, t), el("span", { class: "gg-tile-desc" }, d))));
+    }
+    const cim = el("fieldset", { class: "gg-field" }, el("legend", null, "Čím nahradiť"),
+      el("p", { class: "gg-hint" }, "V PDF sa údaje vždy začiernia čiernym obdĺžnikom."), tiles);
+
+    const tlac = el("button", { type: "button", class: "md-button md-button--primary" }, "Vyhľadať osobné údaje");
+    tlac.addEventListener("click", async () => {
+      chyba.hidden = true;
+      if (!s.subor && !s.vlozenyText.trim()) {
+        chyba.textContent = "Vyberte súbor alebo vložte text.";
+        chyba.hidden = false;
+        return;
+      }
+      tlac.disabled = true;
+      tlac.textContent = "Čítam dokument…";
+      try {
+        await nacitajDokument();
+        chod(1);
+      } catch (e) {
+        chyba.textContent = e.message || "Dokument sa nepodarilo prečítať.";
+        chyba.hidden = false;
+        tlac.disabled = false;
+        tlac.textContent = "Vyhľadať osobné údaje";
+      }
+    });
+
+    card.append(h,
+      el("p", { class: "ga-sukromie" }, el("strong", null, "Dokument zostáva vo vašom počítači."),
+        " Spracuje sa len v tomto prehliadači, nikam sa neodosiela a po zatvorení stránky z pamäte zmizne. Pôvodný súbor sa nezmení."),
+      el("div", { class: "gg-body" }, zona, vlozit, coHladat, cim, chyba),
+      el("div", { class: "gg-actions" }, tlac));
+  }
+
+  async function nacitajDokument() {
+    let dok;
+    if (s.subor) {
+      const n = s.subor.name.toLowerCase();
+      if (/\.docx$/.test(n)) dok = await F.nacitajDocx(s.subor);
+      else if (/\.pdf$/.test(n)) dok = await F.nacitajPdf(s.subor);
+      else if (/\.(txt|md|csv|tsv|text)$/.test(n) || /^text\//.test(s.subor.type)) dok = await F.nacitajText(s.subor);
+      else if (/\.doc$/.test(n)) throw new Error("Starší formát .doc nástroj nevie spracovať. Otvorte ho vo Worde a uložte ako .docx.");
+      else throw new Error("Tento typ súboru nástroj nepozná. Použite .docx, .pdf alebo textový súbor.");
+    } else {
+      dok = { typ: "text", nazov: "vlozeny-text.txt", text: s.vlozenyText.replace(/\r\n?/g, "\n"), skryte: [], varovania: [] };
+    }
+    s.dok = dok;
+    s.potvrdene = false;
+    s.modelPouzity = false;
+    const najdene = hladaj(dok.text).filter((n) => s.kategorie[n.kat]);
+    s.nalezy = zjednotKluce(najdene.map((n) => Object.assign(n, { zap: true, k: kluc(n) })));
+  }
+
+  /* ---------------- Krok 2: kontrola ---------------- */
+
+  let nahlad = null; // { obnov(), zvyrazni(k) }
+
+  function skupiny() {
+    const map = new Map();
+    for (const n of s.nalezy) {
+      if (!map.has(n.k)) map.set(n.k, { k: n.k, kat: n.kat, text: n.text, pocet: 0, zap: n.zap, prvy: n });
+      const g = map.get(n.k);
+      g.pocet++;
+    }
+    return Array.from(map.values());
+  }
+
+  function nastavSkupinu(k, zap) {
+    for (const n of s.nalezy) if (n.k === k) n.zap = zap;
+  }
+
+  function pridajNalezy(nove, opatrne) {
+    // opatrne: nové nálezy (z modelu) neprepíšu existujúce, len doplnia
+    for (const n of nove) {
+      const kolizie = s.nalezy.filter((x) => x.start < n.end && n.start < x.end);
+      if (opatrne) {
+        if (kolizie.some((x) => x.zdroj !== "slovník" || x.start < n.start || x.end > n.end)) continue;
+      }
+      let start = n.start;
+      let end = n.end;
+      for (const x of kolizie) { start = Math.min(start, x.start); end = Math.max(end, x.end); }
+      s.nalezy = s.nalezy.filter((x) => !kolizie.includes(x));
+      const nn = Object.assign({}, n, { start, end, text: s.dok.text.slice(start, end), zap: true });
+      nn.k = kluc(nn);
+      s.nalezy.push(nn);
+    }
+    s.nalezy.sort((a, b) => a.start - b.start);
+    zjednotKluce(s.nalezy);
+  }
+
+  function kontrola() {
+    const dok = s.dok;
+    const h = el("h2", { class: "gg-title", tabindex: "-1" }, "Skontrolujte, čo sa začierni");
+    const zhrnutie = el("p", { class: "ga-zhrnutie" });
+
+    const obnovZhrnutie = () => {
+      const zap = s.nalezy.filter((n) => n.zap).length;
+      const sk = skupiny().filter((g) => g.zap).length;
+      const obd = dok.typ === "pdf" ? dok.strany.reduce((a, x) => a + x.obdlzniky.length, 0) : 0;
+      zhrnutie.textContent = (zap
+        ? `Začierni sa ${pocet(zap, "výskyt", "výskyty", "výskytov")} (${pocet(sk, "rôzny údaj", "rôzne údaje", "rôznych údajov")})`
+        : "Zatiaľ sa nič nezačierni") + (obd ? ` a ${pocet(obd, "ručne nakreslený obdĺžnik", "ručne nakreslené obdĺžniky", "ručne nakreslených obdĺžnikov")}.` : ".") +
+        " Prejdite celý dokument v náhľade: nástroj nemusí nájsť všetko a môže označiť aj niečo, čo osobný údaj nie je.";
+    };
+
+    // skryté údaje
+    const skryte = dok.skryte.length ? el("div", { class: "ga-box" },
+      el("p", { class: "ga-box-title" }, "Pri uložení sa odstránia aj skryté údaje"),
+      el("ul", null, dok.skryte.map((t) => el("li", null, t)))) : null;
+    const varovania = dok.varovania.map((t) => el("div", { class: "ga-box ga-box-pozor" }, el("p", null, t)));
+
+    // model
+    const modelBox = el("div", { class: "ga-model", hidden: true });
+    vykresliModel(modelBox, () => { obnovZoznam(); nahlad.obnov(); obnovZhrnutie(); });
+
+    // pridanie výrazu
+    const vyrazId = uid("vyraz");
+    const vyraz = el("input", { type: "text", id: vyrazId, autocomplete: "off" });
+    const pridaj = el("button", { type: "button", class: "md-button" }, "Pridať");
+    const pridajVyraz = (t) => {
+      const v = vsetkyVyskyty(dok.text, t, "rucne");
+      if (!v.length) { oznam("Výraz „" + t + "“ sa v dokumente nenašiel."); return; }
+      pridajNalezy(v, false);
+      oznam("Pridané: " + pocet(v.length, "výskyt", "výskyty", "výskytov") + " výrazu „" + t.trim() + "“.");
+      obnovZoznam(); nahlad.obnov(); obnovZhrnutie();
+    };
+    pridaj.addEventListener("click", () => { if (vyraz.value.trim()) { pridajVyraz(vyraz.value); vyraz.value = ""; } });
+    vyraz.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); pridaj.click(); } });
+    const pridanie = el("div", { class: "gg-field" },
+      el("label", { for: vyrazId }, "Začierniť aj ďalší výraz"),
+      el("p", { class: "gg-hint" }, "Napíšte meno, prezývku, názov obce či firmy. Začierni sa všade v dokumente."),
+      el("div", { class: "ga-riadok" }, vyraz, pridaj));
+
+    const oznacene = el("button", { type: "button", class: "md-button", disabled: true }, "Začierniť označený text");
+    let vyber = "";
+    const sledujVyber = () => {
+      const sel = window.getSelection();
+      const t = sel && sel.rangeCount ? sel.toString() : "";
+      const vnutri = sel && sel.anchorNode && nahladWrap.contains(sel.anchorNode);
+      vyber = vnutri && t.trim().length >= 2 ? t.trim() : "";
+      oznacene.disabled = !vyber;
+    };
+    document.addEventListener("selectionchange", sledujVyber);
+    oznacene.addEventListener("mousedown", (e) => e.preventDefault());
+    oznacene.addEventListener("click", () => { if (vyber) { pridajVyraz(vyber); window.getSelection().removeAllRanges(); vyber = ""; oznacene.disabled = true; } });
+
+    const nastroje = el("div", { class: "ga-nastroje" }, pridanie);
+    if (dok.typ !== "pdf" || dok.text.trim()) nastroje.append(el("p", { class: "gg-hint" }, "Alebo text v náhľade označte myšou a stlačte ", oznacene));
+
+    // kreslenie v PDF
+    if (dok.typ === "pdf") {
+      const kresli = el("button", { type: "button", class: "md-button", "aria-pressed": String(s.kreslenie) }, "Kresliť obdĺžniky");
+      kresli.addEventListener("click", () => {
+        s.kreslenie = !s.kreslenie;
+        kresli.setAttribute("aria-pressed", String(s.kreslenie));
+        nahladWrap.classList.toggle("ga-kreslenie", s.kreslenie);
+      });
+      nastroje.append(el("div", { class: "gg-field" },
+        el("p", { class: "ga-box-title" }, "Začierniť oblasť v PDF"),
+        el("p", { class: "gg-hint" }, "Pre podpisy, pečiatky, fotky, skeny a polia formulárov. Zapnite kreslenie a ťahajte myšou po strane. Nakreslený obdĺžnik zrušíte kliknutím naň."),
+        kresli));
+    }
+
+    // zoznam nálezov
+    const zoznam = el("div", { class: "ga-zoznam" });
+    function obnovZoznam() {
+      zoznam.textContent = "";
+      const sk = skupiny();
+      if (!sk.length) {
+        zoznam.append(el("p", null, dok.text.trim() ? "Nástroj nenašiel žiadne osobné údaje. To neznamená, že v dokumente nie sú: prejdite ho a doplňte ich ručne." : "V dokumente nie je text, ktorý by sa dal prehľadať."));
+        return;
+      }
+      const poradie = Object.keys(KATEGORIE);
+      for (const kat of poradie) {
+        const g = sk.filter((x) => x.kat === kat);
+        if (!g.length) continue;
+        const hId = uid("kat");
+        const ul = el("ul", { class: "ga-skupiny", "aria-labelledby": hId });
+        for (const x of g) {
+          const id = uid("n");
+          const cb = el("input", { type: "checkbox", id, checked: x.zap });
+          cb.addEventListener("change", () => {
+            nastavSkupinu(x.k, cb.checked);
+            nahlad.zvyrazni(x.k);
+            obnovZhrnutie();
+          });
+          const ukaz = el("button", { type: "button", class: "ga-ukaz", "aria-label": "Ukázať v náhľade: " + x.text }, "Ukázať");
+          ukaz.addEventListener("click", () => nahlad.ukaz(x.prvy));
+          ul.append(el("li", null,
+            el("label", { for: id }, cb, el("span", { class: "ga-hodnota" }, x.text.replace(/\s+/g, " ")),
+              x.pocet > 1 ? el("span", { class: "ga-pocet" }, x.pocet + "×") : null),
+            ukaz));
+        }
+        const vsetkoZap = g.every((x) => x.zap);
+        const prepni = el("button", { type: "button", class: "ga-ukaz" }, vsetkoZap ? "Nič" : "Všetko");
+        prepni.addEventListener("click", () => {
+          for (const x of g) nastavSkupinu(x.k, !vsetkoZap);
+          obnovZoznam(); nahlad.obnov(); obnovZhrnutie();
+        });
+        zoznam.append(el("div", { class: "ga-kat" },
+          el("h3", { id: hId }, KATEGORIE[kat].nazov + " ", el("span", { class: "ga-pocet" }, "(" + g.length + ")"), prepni), ul));
+      }
+    }
+
+    const nahladWrap = el("div", { class: "ga-nahlad-wrap" });
+    nahlad = dok.typ === "pdf" ? nahladPdf(nahladWrap, (k) => { if (k) obnovZoznam(); obnovZhrnutie(); }) : nahladText(nahladWrap, (k) => {
+      // klik na označenie v náhľade prepne celú skupinu
+      const n = s.nalezy.find((x) => x.k === k);
+      nastavSkupinu(k, !n.zap);
+      obnovZoznam();
+      nahlad.zvyrazni(k);
+      obnovZhrnutie();
+    });
+
+    obnovZoznam();
+    obnovZhrnutie();
+
+    const spat = el("button", { type: "button", class: "md-button" }, "Späť");
+    spat.addEventListener("click", () => { document.removeEventListener("selectionchange", sledujVyber); chod(0); });
+    const dalej = el("button", { type: "button", class: "md-button md-button--primary" }, "Pokračovať na uloženie");
+    dalej.addEventListener("click", () => { document.removeEventListener("selectionchange", sledujVyber); chod(2); });
+
+    card.append(...[h, zhrnutie, skryte, ...varovania, modelBox].filter(Boolean),
+      el("div", { class: "ga-mriezka" },
+        el("div", { class: "ga-bok" }, nastroje, el("h3", { class: "ga-nadpis-zoznamu" }, "Nájdené údaje"),
+          el("p", { class: "gg-hint" }, "Zrušte začiarknutie pri tom, čo osobný údaj nie je. Platí to pre všetky výskyty."), zoznam),
+        el("div", { class: "ga-hlavny" },
+          el("p", { class: "gg-preview-label", id: uid("nahlad") }, "Náhľad dokumentu"),
+          el("p", { class: "gg-hint ga-legenda" }, el("span", { class: "ga-n ga-zap" }, "takto"), " sa začierni, ", el("span", { class: "ga-n" }, "takto"), " ostane. Kliknutím na označenie ho prepnete."),
+          nahladWrap)),
+      el("div", { class: "gg-nav" }, spat, dalej));
+  }
+
+  function nahladText(wrap, prepni) {
+    const box = el("div", { class: "ga-nahlad", tabindex: "0", role: "region", "aria-label": "Náhľad dokumentu s vyznačenými údajmi" });
+    wrap.append(box);
+    function obnov() {
+      box.textContent = "";
+      const text = s.dok.text;
+      let pos = 0;
+      const frag = document.createDocumentFragment();
+      for (const n of s.nalezy) {
+        if (n.start > pos) frag.append(el("span", { "data-o": pos }, text.slice(pos, n.start)));
+        const m = el("mark", { class: "ga-n" + (n.zap ? " ga-zap" : ""), "data-o": n.start, "data-k": n.k, title: KATEGORIE[n.kat].nazov }, text.slice(n.start, n.end));
+        m.addEventListener("click", () => { if (!window.getSelection().toString()) prepni(n.k); });
+        frag.append(m);
+        pos = n.end;
+      }
+      if (pos < text.length) frag.append(el("span", { "data-o": pos }, text.slice(pos)));
+      box.append(frag);
+    }
+    function zvyrazni(k) {
+      const zap = s.nalezy.find((x) => x.k === k);
+      for (const m of box.querySelectorAll("mark")) if (m.dataset.k === k) m.classList.toggle("ga-zap", !!(zap && zap.zap));
+    }
+    function ukaz(n) {
+      const m = box.querySelector(`mark[data-o="${n.start}"]`);
+      if (!m) return;
+      m.scrollIntoView({ behavior: "smooth", block: "center" });
+      m.classList.add("ga-blik");
+      setTimeout(() => m.classList.remove("ga-blik"), 1600);
+    }
+    obnov();
+    return { obnov, zvyrazni, ukaz };
+  }
+
+  function nahladPdf(wrap, zmena) {
+    const dok = s.dok;
+    const strany = [];
+    const box = el("div", { class: "ga-nahlad ga-pdf", role: "region", "aria-label": "Náhľad strán PDF s vyznačenými údajmi" });
+    wrap.append(box);
+    const pozoruj = "IntersectionObserver" in window ? new IntersectionObserver((zaznamy) => {
+      for (const z of zaznamy) if (z.isIntersecting) { vykresli(z.target._strana); pozoruj.unobserve(z.target); }
+    }, { rootMargin: "400px" }) : null;
+
+    for (const st of dok.strany) {
+      const platno = el("canvas", { "aria-hidden": "true" });
+      const vrstva = el("div", { class: "ga-vrstva" });
+      const obal = el("div", { class: "ga-strana", style: `aspect-ratio: ${st.sirka} / ${st.vyska}` }, platno, vrstva);
+      obal._strana = { st, platno, vrstva, obal, hotovo: false };
+      strany.push(obal._strana);
+      box.append(el("p", { class: "ga-cislo-strany" }, "Strana " + st.cislo), obal);
+      if (pozoruj) pozoruj.observe(obal); else vykresli(obal._strana);
+      nastavKreslenie(obal._strana);
+    }
+
+    async function vykresli(x) {
+      if (x.hotovo) return;
+      x.hotovo = true;
+      const sirka = x.obal.clientWidth || 700;
+      const mierka = Math.min(3, (sirka / x.st.sirka) * (window.devicePixelRatio || 1));
+      await F.vykresliStranu(dok, x.st.cislo, mierka, x.platno);
+    }
+
+    function vrstvy() {
+      for (const x of strany) {
+        x.vrstva.textContent = "";
+        const sx = 100 / x.st.sirka;
+        const sy = 100 / x.st.vyska;
+        const pos = (o) => `left:${o.x * sx}%;top:${o.y * sy}%;width:${o.w * sx}%;height:${o.h * sy}%`;
+        for (const n of s.nalezy) {
+          const rects = F.obdlznikyStrany(x.st, [{ start: n.start, end: n.end }]);
+          for (const o of rects) {
+            const d = el("div", { class: "ga-rect" + (n.zap ? " ga-zap" : ""), style: pos(o), "data-k": n.k, "data-o": n.start, title: n.text + " (" + KATEGORIE[n.kat].nazov + ")" });
+            d.addEventListener("click", (e) => {
+              if (s.kreslenie) return;
+              e.stopPropagation();
+              nastavSkupinu(n.k, !n.zap);
+              zvyrazni(n.k);
+              zmena(n.k);
+            });
+            x.vrstva.append(d);
+          }
+        }
+        x.st.obdlzniky.forEach((o, i) => {
+          const d = el("button", { type: "button", class: "ga-rect ga-zap ga-rucny", style: pos(o), "aria-label": "Zrušiť nakreslený obdĺžnik na strane " + x.st.cislo });
+          d.addEventListener("click", (e) => {
+            e.stopPropagation();
+            x.st.obdlzniky.splice(i, 1);
+            vrstvy();
+            zmena();
+          });
+          x.vrstva.append(d);
+        });
+      }
+    }
+
+    function nastavKreslenie(x) {
+      let zac = null;
+      let ram = null;
+      x.vrstva.addEventListener("pointerdown", (e) => {
+        if (!s.kreslenie || e.button !== 0) return;
+        e.preventDefault();
+        const r = x.vrstva.getBoundingClientRect();
+        zac = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height, r };
+        ram = el("div", { class: "ga-rect ga-zap ga-kreslim" });
+        x.vrstva.append(ram);
+        x.vrstva.setPointerCapture(e.pointerId);
+      });
+      x.vrstva.addEventListener("pointermove", (e) => {
+        if (!zac) return;
+        const r = zac.r;
+        const px = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width));
+        const py = Math.max(0, Math.min(1, (e.clientY - r.top) / r.height));
+        Object.assign(ram.style, {
+          left: Math.min(px, zac.x) * 100 + "%", top: Math.min(py, zac.y) * 100 + "%",
+          width: Math.abs(px - zac.x) * 100 + "%", height: Math.abs(py - zac.y) * 100 + "%"
+        });
+        zac.kon = { x: px, y: py };
+      });
+      const koniec = () => {
+        if (!zac) return;
+        const k = zac.kon;
+        if (k && Math.abs(k.x - zac.x) > 0.005 && Math.abs(k.y - zac.y) > 0.003) {
+          x.st.obdlzniky.push({
+            x: Math.min(k.x, zac.x) * x.st.sirka, y: Math.min(k.y, zac.y) * x.st.vyska,
+            w: Math.abs(k.x - zac.x) * x.st.sirka, h: Math.abs(k.y - zac.y) * x.st.vyska
+          });
+          oznam("Obdĺžnik pridaný na strane " + x.st.cislo + ".");
+        }
+        zac = null;
+        vrstvy();
+        zmena();
+      };
+      x.vrstva.addEventListener("pointerup", koniec);
+      x.vrstva.addEventListener("pointercancel", koniec);
+    }
+
+    function zvyrazni(k) {
+      const n = s.nalezy.find((x) => x.k === k);
+      for (const d of box.querySelectorAll(".ga-rect[data-k]")) if (d.dataset.k === k) d.classList.toggle("ga-zap", !!(n && n.zap));
+    }
+    function ukaz(n) {
+      const d = box.querySelector(`.ga-rect[data-o="${n.start}"]`);
+      if (!d) return;
+      d.scrollIntoView({ behavior: "smooth", block: "center" });
+      d.classList.add("ga-blik");
+      setTimeout(() => d.classList.remove("ga-blik"), 1600);
+    }
+    if (s.kreslenie) wrap.classList.add("ga-kreslenie");
+    vrstvy();
+    return { obnov: vrstvy, zvyrazni, ukaz };
+  }
+
+  async function vykresliModel(box, poZmene) {
+    if (!s.dok.text.trim()) return;
+    if (s.modelInfo === undefined) s.modelInfo = await M.dostupnost();
+    const info = s.modelInfo;
+    if (!info) return; // model nie je na tejto verzii stránok
+    box.hidden = false;
+    box.textContent = "";
+    const ulozeny = await M.jeUlozeny(info);
+    const tlac = el("button", { type: "button", class: "md-button" }, s.modelPouzity ? "Jazykový model už prehľadal dokument" : ulozeny ? "Hľadať aj jazykovým modelom" : `Stiahnuť model (${velkost(info.velkost)}) a hľadať`);
+    if (s.modelPouzity) tlac.disabled = true;
+    const prog = el("progress", { max: "1", value: "0", hidden: true, "aria-label": "Priebeh" });
+    const stavP = el("p", { class: "gg-hint", "aria-live": "polite" });
+    box.append(
+      el("p", { class: "ga-box-title" }, "Hľadať mená aj jazykovým modelom (voliteľné)"),
+      el("p", { class: "gg-hint" }, "Slovník pozná bežné slovenské mená. Jazykový model rozpozná aj mená, ktoré v ňom nie sú, a názvy miest a organizácií. ",
+        ulozeny
+          ? "Model už máte uložený v prehliadači, beží bez internetu."
+          : `Stiahne sa raz z týchto stránok (${velkost(info.velkost)}), uloží sa v prehliadači a potom beží bez internetu. Na pomalšom počítači môže hľadanie trvať aj minútu.`,
+        " Text dokumentu sa ani pri ňom nikam neposiela."),
+      el("div", { class: "ga-riadok" }, tlac, prog), stavP);
+    if (ulozeny) {
+      const zmaz = el("button", { type: "button", class: "ga-ukaz" }, "Zmazať model z prehliadača");
+      zmaz.addEventListener("click", async () => { await M.zmazUlozeny(); vykresliModel(box, poZmene); oznam("Model bol z prehliadača zmazaný."); });
+      box.append(zmaz);
+    }
+    tlac.addEventListener("click", async () => {
+      tlac.disabled = true;
+      prog.hidden = false;
+      try {
+        stavP.textContent = ulozeny ? "Načítavam model…" : "Sťahujem model…";
+        await M.nacitaj(info, (mam, spolu) => {
+          prog.value = spolu ? mam / spolu : 0;
+          stavP.textContent = "Sťahujem model… " + velkost(mam) + (spolu ? " z " + velkost(spolu) : "");
+        });
+        stavP.textContent = "Hľadám v dokumente…";
+        prog.value = 0;
+        const najdene = await M.hladaj(s.dok.text, (x) => { prog.value = x; });
+        const pred = s.nalezy.length;
+        const filtr = najdene.filter((n) => s.kategorie[n.kat] !== false);
+        pridajNalezy(filtr.map((n) => Object.assign(n, { k: kluc(n) })), true);
+        // ďalšie výskyty toho istého mena či miesta
+        const ine = [];
+        for (const t of new Set(filtr.map((n) => n.text))) {
+          if (t.length < 3) continue;
+          for (const v of vsetkyVyskyty(s.dok.text, t, filtr.find((n) => n.text === t).kat)) { v.zdroj = "model"; ine.push(v); }
+        }
+        pridajNalezy(ine.filter((v) => !s.nalezy.some((x) => x.start < v.end && v.start < x.end)), true);
+        s.modelPouzity = true;
+        const pribudlo = s.nalezy.length - pred;
+        oznam("Jazykový model pridal " + pocet(Math.max(0, pribudlo), "nález", "nálezy", "nálezov") + ".");
+        poZmene();
+        vykresliModel(box, poZmene);
+      } catch (e) {
+        prog.hidden = true;
+        tlac.disabled = false;
+        stavP.textContent = "Model sa nepodarilo spustiť: " + (e.message || e) + ". Základné hľadanie funguje aj bez neho.";
+      }
+    });
+  }
+
+  /* ---------------- Krok 3: uloženie ---------------- */
+
+  function hotovo() {
+    const dok = s.dok;
+    const h = el("h2", { class: "gg-title", tabindex: "-1" }, "Uložte výsledok");
+    const zap = s.nalezy.filter((n) => n.zap);
+    const obd = dok.typ === "pdf" ? dok.strany.reduce((a, x) => a + x.obdlzniky.length, 0) : 0;
+
+    const coSaStane = el("ul", null,
+      el("li", null, zap.length ? `Začierni sa ${pocet(zap.length, "výskyt", "výskyty", "výskytov")} osobných údajov${obd ? " a " + pocet(obd, "obdĺžnik", "obdĺžniky", "obdĺžnikov") : ""}.` : (obd ? `Začierni sa ${pocet(obd, "obdĺžnik", "obdĺžniky", "obdĺžnikov")}.` : "Nezačierni sa nič.")),
+      dok.typ === "text" ? el("li", null, "Výsledok bude obyčajný text v kódovaní UTF‑8.") : null,
+      dok.typ === "docx" ? el("li", null, "Pôvodný text sa z Wordu naozaj vymaže, nielen prekryje. Formátovanie ostane.") : null,
+      dok.typ === "docx" ? el("li", null, "Odstránia sa komentáre, sledované zmeny vrátane zmazaného textu, autor a ďalšie vlastnosti dokumentu, vložené súbory a skryté údaje v obrázkoch.") : null,
+      dok.typ === "pdf" ? el("li", null, "Každá strana sa uloží ako obrázok so začiernenými miestami. Pod začiernením nezostane žiadny text, ale výsledok sa nebude dať prehľadávať ani kopírovať a súbor môže byť väčší.") : null,
+      dok.typ === "pdf" ? el("li", null, "Odstránia sa metadáta, komentáre, záložky, prílohy a polia formulárov.") : null);
+
+    let obrazky = null;
+    if (dok.typ === "docx" && dok.maObrazky) {
+      const id = uid("obr");
+      const cb = el("input", { type: "checkbox", id, checked: s.bezObrazkov });
+      cb.addEventListener("change", () => { s.bezObrazkov = cb.checked; });
+      obrazky = el("label", { class: "gg-tile ga-tile-siroka", for: id }, cb, el("span", { class: "gg-tile-text" },
+        el("span", { class: "gg-tile-title" }, "Odstrániť z dokumentu všetky obrázky"),
+        el("span", { class: "gg-tile-desc" }, "Odporúčame, ak sú na nich ľudia, podpisy alebo snímky obrazovky s menami.")));
+    }
+
+    const pozor = el("div", { class: "ga-box ga-box-pozor" },
+      el("p", { class: "ga-box-title" }, "Toto je začiernenie na kontrolu, nie zaručená anonymizácia"),
+      el("p", null, "Údaje sú anonymné až vtedy, keď sa človek nedá spoznať ani nepriamo. Pred zdieľaním skontrolujte najmä:"),
+      el("ul", null,
+        el("li", null, "funkcie a opisy, podľa ktorých okolie spozná človeka („vedúca katedry“, „jediný doktorand z Rožňavy“),"),
+        el("li", null, "kombinácie veku, pohlavia, pracoviska a obce,"),
+        el("li", null, "neobvyklé udalosti, citácie a prezývky,"),
+        el("li", null, "obrázky, podpisy, tabuľky a hlavičky.")),
+      el("p", null, "Ak si uchovávate kľúč, podľa ktorého viete označenia ([OSOBA 1]) priradiť ľuďom, ide o pseudonymizáciu a údaje sú stále osobné."));
+
+    const potvrdId = uid("potvrd");
+    const potvrd = el("input", { type: "checkbox", id: potvrdId, checked: s.potvrdene });
+    const stiahni = el("button", { type: "button", class: "md-button md-button--primary", disabled: !s.potvrdene }, "Stiahnuť upravený súbor");
+    const stiahniText = dok.typ !== "text" ? el("button", { type: "button", class: "md-button", disabled: !s.potvrdene }, "Stiahnuť len text (.txt)") : null;
+    potvrd.addEventListener("change", () => {
+      s.potvrdene = potvrd.checked;
+      stiahni.disabled = !potvrd.checked;
+      if (stiahniText) stiahniText.disabled = !potvrd.checked;
+    });
+    const stav = el("p", { class: "gg-hint", "aria-live": "polite" });
+
+    const nahrada = () => {
+      if (s.rezim === "cierne" || dok.typ === "pdf") return () => "█████";
+      const cisla = {};
+      const pridelene = new Map();
+      // čísla podľa poradia prvého výskytu
+      for (const n of s.nalezy.filter((x) => x.zap)) {
+        if (!pridelene.has(n.k)) {
+          cisla[n.kat] = (cisla[n.kat] || 0) + 1;
+          pridelene.set(n.k, cisla[n.kat]);
+        }
+      }
+      return (n) => n.kat === "rucne" ? "[…]" : `[${KATEGORIE[n.kat].znacka} ${pridelene.get(n.k)}]`;
+    };
+
+    stiahni.addEventListener("click", async () => {
+      stiahni.disabled = true;
+      stav.textContent = "Pripravujem súbor…";
+      try {
+        const us = F.useky(s.nalezy, nahrada());
+        let blob;
+        let meno;
+        if (dok.typ === "text") {
+          blob = F.ulozText(dok, us);
+          meno = menoVysledku(dok.nazov, /\.(md|csv|tsv)$/i.test(dok.nazov) ? dok.nazov.split(".").pop() : "txt");
+        } else if (dok.typ === "docx") {
+          // načítať znova, aby sa dal súbor uložiť aj viackrát
+          const cerstvy = await F.nacitajDocx(s.subor);
+          blob = await F.ulozDocx(cerstvy, us, { bezObrazkov: s.bezObrazkov, hodnoty: s.nalezy.filter((n) => n.zap).map((n) => n.text) });
+          meno = menoVysledku(dok.nazov, "docx");
+        } else {
+          blob = await F.ulozPdf(dok, us, (i, n) => { stav.textContent = `Pripravujem stranu ${i} z ${n}…`; });
+          meno = menoVysledku(dok.nazov, "pdf");
+        }
+        stiahnut(blob, meno);
+        stav.textContent = `Hotovo: ${meno} (${velkost(blob.size)}). Otvorte ho a skontrolujte, či je všetko v poriadku. Pôvodný súbor ostal nezmenený.`;
+      } catch (e) {
+        stav.textContent = "Súbor sa nepodarilo pripraviť: " + (e.message || e);
+      }
+      stiahni.disabled = false;
+    });
+    if (stiahniText) {
+      stiahniText.addEventListener("click", () => {
+        const us = F.useky(s.nalezy, nahrada());
+        const t = F.nahradVTexte(dok.text, us).replace(/\n{3,}/g, "\n\n").trim() + "\n";
+        stiahnut(new Blob([t], { type: "text/plain;charset=utf-8" }), menoVysledku(dok.nazov, "txt"));
+        stav.textContent = "Text bol stiahnutý.";
+      });
+    }
+
+    const spat = el("button", { type: "button", class: "md-button" }, "Späť na kontrolu");
+    spat.addEventListener("click", () => chod(1));
+    const znova = el("button", { type: "button", class: "md-button" }, "Anonymizovať ďalší dokument");
+    znova.addEventListener("click", () => {
+      s.subor = null; s.dok = null; s.nalezy = []; s.vlozenyText = ""; s.potvrdene = false; s.bezObrazkov = false;
+      chod(0);
+    });
+
+    card.append(h,
+      el("div", { class: "gg-body" },
+        el("div", null, el("p", { class: "ga-box-title" }, "Čo sa stane"), coSaStane),
+        obrazky, pozor,
+        el("label", { class: "gg-tile ga-tile-siroka", for: potvrdId }, potvrd, el("span", { class: "gg-tile-text" },
+          el("span", { class: "gg-tile-title" }, "Prešiel/prešla som celý dokument"),
+          el("span", { class: "gg-tile-desc" }, "Rozumiem, že za výsledok zodpovedám ja, nie nástroj."))),
+        el("div", { class: "gg-actions" }, stiahni, stiahniText), stav),
+      el("div", { class: "gg-nav" }, spat, znova));
+  }
+
+  chod(0, false);
+}

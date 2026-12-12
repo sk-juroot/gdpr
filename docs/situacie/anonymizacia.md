@@ -34,7 +34,7 @@ Ak je čo i len jedna odpoveď **áno**, ešte nie:
 2. **Zovšeobecnite**: vek do kategórií, obec na kraj, presný dátum na mesiac alebo rok.
 3. **Potlačte zriedkavé hodnoty**: zlúčte alebo vynechajte kategórie s malým počtom ľudí.
 4. **Agregujte**: zverejňujte súhrny a tabuľky, nie jednotlivé záznamy.
-5. **V prepisoch** nahraďte mená a miesta všeobecným označením ([kolegyňa], [mesto]) a vynechajte detaily, podľa ktorých okolie spozná, o koho ide.
+5. **V prepisoch** nahraďte mená a miesta všeobecným označením ([kolegyňa], [mesto]) a vynechajte detaily, podľa ktorých okolie spozná, o koho ide. Pomôže vám [nástroj na začiernenie údajov](../prilohy/anonymizator.md), ktorý beží len vo vašom prehliadači.
 6. **Fotky, video a hlas**: rozmazanie tváre často nestačí. Zvážte, či obraz vôbec potrebujete.
 7. **Tabuľku s menami a kódmi** uchovávajte oddelene, chránenú heslom, s prístupom len pre nevyhnutných ľudí. Po skončení ju zmažte.
 8. **Pracovné podklady**, z ktorých ste urobili štatistiky, po spracovaní zlikvidujte.

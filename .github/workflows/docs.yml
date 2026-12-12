@@ -23,6 +23,19 @@ jobs:
           python-version: 3.x
       - run: pip install -r requirements.txt
       - run: zensical build --clean --strict
+      - name: Vyrovnávacia pamäť jazykového modelu
+        id: model-cache
+        uses: actions/cache@v4
+        with:
+          path: .model-cache
+          key: model-${{ hashFiles('skripty/model_onnx.py', 'skripty/priprav-model.sh', 'skripty/requirements-model.txt') }}
+      - name: Inštalácia nástrojov na prevod modelu
+        if: steps.model-cache.outputs.cache-hit != 'true'
+        run: pip install --extra-index-url https://download.pytorch.org/whl/cpu -r skripty/requirements-model.txt
+      - name: Jazykový model pre anonymizačný nástroj
+        run: skripty/priprav-model.sh site
+      - name: Bezpečnostná politika stránok (CSP)
+        run: python skripty/csp.py site
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site

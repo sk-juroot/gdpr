@@ -325,3 +325,96 @@ body[data-gdpr-rola="administrativa"] .md-typeset .gdpr-rola[data-rola="administ
   border-left: 3px solid var(--md-typeset-a-color);
   padding-left: .8em;
 }
+
+/* Anonymizačný nástroj */
+.gdpr-anonymizator { margin: 1.5em 0; }
+.ga-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.md-typeset .ga-sukromie {
+  margin: 0 0 1.2em; padding: .7em 1em;
+  border-left: 4px solid var(--gw-ok); background: var(--gw-ok-bg); border-radius: 4px; font-size: .9em;
+}
+.ga-zona {
+  border: 2px dashed var(--md-default-fg-color--lighter);
+  border-radius: 8px; padding: 1.4em; text-align: center;
+}
+.ga-zona-nad { border-color: var(--md-typeset-a-color); background: var(--gw-info-bg); }
+.md-typeset .ga-zona-title { margin: 0 0 .3em; font-weight: 600; }
+.md-typeset .ga-zona-label { color: var(--md-typeset-a-color); text-decoration: underline; cursor: pointer; }
+.ga-file { display: block; margin: .8em auto 0; max-width: 100%; font: inherit; font-size: .85em; }
+.ga-file:focus-visible { outline: 3px solid var(--md-typeset-a-color); outline-offset: 2px; }
+.md-typeset .ga-vybrane { margin: .5em 0 0; font-weight: 600; }
+.md-typeset .ga-vlozit summary { cursor: pointer; font-weight: 600; color: var(--md-typeset-a-color); }
+.md-typeset .ga-vlozit[open] summary { margin-bottom: .6em; }
+.md-typeset .ga-zhrnutie { margin: 0 0 1em; }
+.md-typeset .ga-box {
+  margin: 0 0 1em; padding: .7em 1em; border-radius: 4px;
+  border-left: 4px solid var(--gw-info); background: var(--gw-info-bg); font-size: .85em;
+}
+.md-typeset .ga-box p, .md-typeset .ga-box ul { margin: .2em 0; }
+.md-typeset .ga-box li { margin: 0; }
+.md-typeset .ga-box-pozor { border-left-color: var(--gw-warn); background: var(--gw-warn-bg); }
+.md-typeset .ga-box-title { margin: 0 0 .3em; font-weight: 700; }
+.ga-model {
+  margin: 0 0 1.2em; padding: .8em 1em; border: 1px solid var(--md-default-fg-color--lightest); border-radius: 6px;
+}
+.md-typeset .ga-model p { margin: 0 0 .5em; }
+.ga-model progress { flex: 1; min-width: 8em; height: 1em; accent-color: var(--md-typeset-a-color); }
+.ga-riadok { display: flex; flex-wrap: wrap; gap: .5em; align-items: center; }
+.ga-riadok input { flex: 1; min-width: 10em; }
+.md-typeset .ga-riadok .md-button, .md-typeset .ga-nastroje .md-button { margin: 0; cursor: pointer; padding: .45em 1em; }
+.md-typeset .md-button[disabled] { opacity: .55; cursor: not-allowed; }
+.md-typeset .md-button[aria-pressed="true"] { background: var(--md-typeset-a-color); color: var(--md-default-bg-color); }
+.ga-mriezka { display: grid; gap: 1.4em; align-items: start; }
+@media screen and (min-width: 60em) {
+  .ga-mriezka { grid-template-columns: minmax(16em, 1fr) minmax(0, 1.8fr); }
+  .ga-bok { position: sticky; top: 5rem; max-height: calc(100vh - 6rem); overflow: auto; padding-right: .3em; }
+}
+.ga-nastroje { display: grid; gap: .8em; margin-bottom: 1em; }
+.md-typeset .ga-nadpis-zoznamu { margin: .6em 0 .2em; font-size: 1em; }
+.md-typeset .ga-kat h3 {
+  margin: 1em 0 .3em; font-size: .85em; display: flex; gap: .4em; align-items: center; flex-wrap: wrap;
+}
+.md-typeset ul.ga-skupiny { list-style: none; margin: 0; padding: 0; }
+.md-typeset ul.ga-skupiny li {
+  margin: 0; padding: .2em 0; display: flex; gap: .4em; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest); font-size: .85em;
+}
+.ga-skupiny label { display: flex; gap: .5em; align-items: center; cursor: pointer; min-height: 24px; min-width: 0; }
+.ga-skupiny input { width: 1.1em; height: 1.1em; flex-shrink: 0; accent-color: var(--md-typeset-a-color); }
+.ga-hodnota { overflow-wrap: anywhere; }
+.ga-pocet { color: var(--md-default-fg-color--light); font-weight: 400; }
+.md-typeset button.ga-ukaz {
+  font: inherit; font-size: .8em; color: var(--md-typeset-a-color); background: none; border: 0;
+  text-decoration: underline; cursor: pointer; padding: .2em .3em; min-height: 24px; flex-shrink: 0;
+}
+.ga-ukaz:focus-visible { outline: 3px solid var(--md-typeset-a-color); outline-offset: 1px; }
+.ga-nahlad {
+  border: 1px solid var(--md-default-fg-color--lightest); border-radius: 6px;
+  background: var(--md-code-bg-color); padding: 1em 1.2em; font-size: .8em; line-height: 1.7;
+  white-space: pre-wrap; overflow-wrap: anywhere; max-height: 75vh; overflow: auto;
+}
+.ga-nahlad:focus-visible { outline: 3px solid var(--md-typeset-a-color); outline-offset: 2px; }
+.md-typeset .ga-n, .ga-n {
+  background: transparent; color: inherit; cursor: pointer;
+  outline: 2px dashed var(--md-default-fg-color--light); outline-offset: -1px; padding: 0 .1em; border-radius: 2px;
+}
+.md-typeset .ga-n.ga-zap, .ga-n.ga-zap { background: var(--gdpr-black); color: #fff; outline: 2px solid var(--gdpr-black); }
+[data-md-color-scheme="slate"] .md-typeset .ga-n.ga-zap, [data-md-color-scheme="slate"] .ga-n.ga-zap { background: #000; outline-color: #fff; }
+.ga-blik { animation: ga-blik .5s ease-in-out 3; }
+@keyframes ga-blik { 50% { outline: 3px solid var(--gw-warn); outline-offset: 2px; } }
+@media (prefers-reduced-motion: reduce) { .ga-blik { animation: none; outline: 3px solid var(--gw-warn) !important; } }
+.md-typeset .ga-legenda { margin: 0 0 .5em; }
+.ga-pdf { white-space: normal; padding: .8em; background: var(--md-default-fg-color--lightest); }
+.ga-strana { position: relative; margin: 0 auto 1.2em; background: #fff; box-shadow: var(--md-shadow-z1); width: 100%; }
+.ga-strana canvas { display: block; width: 100%; height: 100%; }
+.md-typeset .ga-cislo-strany { margin: 0 0 .2em; font-size: .75em; color: var(--md-default-fg-color); }
+.ga-vrstva { position: absolute; inset: 0; }
+.ga-kreslenie .ga-vrstva { cursor: crosshair; touch-action: none; }
+.ga-rect {
+  position: absolute; cursor: pointer; border: 0; padding: 0;
+  outline: 2px dashed var(--gw-stop); background: rgba(166, 50, 50, .08);
+}
+.ga-rect.ga-zap { background: #000; outline: 2px solid #000; }
+.ga-rect.ga-rucny:hover, .ga-rect.ga-rucny:focus-visible { outline: 3px solid var(--gw-warn); }
+.ga-kreslim { pointer-events: none; opacity: .7; }
+.md-typeset .ga-tile-siroka { max-width: 40em; }
