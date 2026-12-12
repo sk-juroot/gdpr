@@ -35,11 +35,11 @@ Manuál nenahrádza školenia, ktoré na UK absolvujete. Pripomína to, čo sa v
 
 ## Nastupujem, mením pozíciu, odchádzam
 
-- [ ] Do 3 dní od nástupu som absolvoval/a školenie z informačnej bezpečnosti v Moodle.
-- [ ] Absolvoval/a som školenie k ochrane osobných údajov, ktoré pre moju agendu určila fakulta.
+- [ ] Do 3 dní od nástupu mám za sebou školenie z informačnej bezpečnosti v Moodle.
+- [ ] Mám za sebou školenie k ochrane osobných údajov, ktoré pre moju agendu určila fakulta.
 - [ ] Mám zapnuté viacfaktorové overenie a univerzitnú poštu si nepresmerúvam.
-- [ ] Pri zmene pozície som požiadal/a o zrušenie prístupov, ktoré už nepotrebujem (AIS2, SAP, zdieľané priečinky, tímy).
-- [ ] Pri odchode som odovzdal/a agendu a na súkromných zariadeniach nemám pracovné údaje.
+- [ ] Pri zmene pozície mám zrušené prístupy, ktoré už nepotrebujem (AIS2, SAP, zdieľané priečinky, tímy).
+- [ ] Pri odchode mám agendu odovzdanú a na súkromných zariadeniach nemám pracovné údaje.
 
 ## Rýchle odpovede
 
@@ -47,7 +47,7 @@ Manuál nenahrádza školenia, ktoré na UK absolvujete. Pripomína to, čo sa v
     Ak ho potrebuje na prácu pre UK, áno, cez univerzitný OneDrive alebo SharePoint a s prístupom len pre neho. Mimo univerzitu (firma, agentúra, iná škola) len so schválením.
 
 ??? question "Volá rodič a pýta sa, či syn chodí na skúšky. Čo mu poviem?"
-    Nič o štúdiu. Študent je dospelý a údaje o jeho štúdiu patria jemu. Poraďte, nech sa ozve sám študent. Pozri [Niekto chce údaje o človeku](../sprievodcovia/ziadosti-o-udaje.md).
+    Nič o štúdiu. Študent je dospelý a údaje o jeho štúdiu patria jemu. Poraďte, nech sa ozve sám študent. Pozri [Niekto chce údaje o človeku. Smiem ich dať?](../sprievodcovia/ziadosti-o-udaje.md).
 
 ??? question "Môžem si zoznam nechať pre istotu aj po skončení lehoty?"
     Nie. Po uplynutí lehoty z registratúrneho plánu sa dokumenty vyraďujú. Postup určuje registratúrne stredisko a Archív UK. Pozri [Ako dlho uchovávať](../prilohy/lehoty-uchovavania.md).

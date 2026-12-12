@@ -40,7 +40,7 @@ Prihlášky, zápisy, AIS2, potvrdenia o štúdiu, ospravedlnenia, štipendiá, 
 - **Hromadný e‑mail študentom** posielajte so skrytými adresátmi alebo cez AIS2 či Moodle.
 - **Zoznamy na nástenke** (rozpis štátnic, ubytovanie) bez rodných čísel a dátumov narodenia. Rodné číslo zákon zverejňovať zakazuje.
 - **Študijné spisy sa uchovávajú 50 rokov** od skončenia štúdia. Sami ich nevyraďujte. Pozri [Ako dlho uchovávať](../prilohy/lehoty-uchovavania.md).
-- **Telefonáty rodičov a známych**: pozri [Niekto chce údaje o človeku](../sprievodcovia/ziadosti-o-udaje.md).
+- **Telefonáty rodičov a známych**: pozri [Niekto chce údaje o človeku. Smiem ich dať?](../sprievodcovia/ziadosti-o-udaje.md).
 
 ## Keď si neviete rady
 

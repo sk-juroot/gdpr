@@ -13,7 +13,7 @@ nav = [
     "situacie/index.md",
     { "Zbieram údaje od ľudí" = [
       { "Robím dotazník" = "situacie/dotaznik.md" },
-      { "Robím rozhovory alebo nahrávam ľudí" = "situacie/rozhovory-a-nahravky.md" },
+      { "Robím rozhovory, fotím alebo nahrávam ľudí" = "situacie/rozhovory-a-nahravky.md" },
       { "Píšem záverečnú prácu" = "situacie/zaverecna-praca.md" },
       { "Idem na prax alebo stáž" = "situacie/prax-a-staze.md" },
     ] },
@@ -49,10 +49,10 @@ nav = [
     "sprievodcovia/index.md",
     { "Musím od ľudí pýtať súhlas?" = "sprievodcovia/suhlas.md" },
     { "Je môj projekt rizikový?" = "sprievodcovia/dpia.md" },
-    { "Kto za údaje zodpovedá?" = "sprievodcovia/prevadzkovatel.md" },
-    { "Niekto chce údaje o človeku" = "sprievodcovia/ziadosti-o-udaje.md" },
+    { "Kto za údaje zodpovedá: ja, alebo univerzita?" = "sprievodcovia/prevadzkovatel.md" },
+    { "Niekto chce údaje o človeku. Smiem ich dať?" = "sprievodcovia/ziadosti-o-udaje.md" },
   ] },
-  { "Na stiahnutie" = [
+  { "Vzory a pomôcky" = [
     "prilohy/index.md",
     { "Informácia pre účastníkov (generátor)" = "prilohy/informacia-pre-respondentov.md" },
     { "Kontrolný zoznam pred zberom" = "prilohy/kontrolny-zoznam-zber.md" },
@@ -67,6 +67,7 @@ nav = [
     { "Právne základy" = "zaklady/pravne-zaklady.md" },
     { "Ako je manuál postavený" = "o-manuali/ako-je-postaveny.md" },
     { "Prístupnosť" = "pristupnost.md" },
+    { "Súkromie na týchto stránkach" = "sukromie.md" },
   ] },
 ]
 

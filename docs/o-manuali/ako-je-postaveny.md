@@ -45,7 +45,7 @@ Rozhodovací sprievodcovia sa volajú podľa otázky používateľa, nie podľa 
 | **Čo idem robiť** | Stránky činností podľa skupín: zbieram údaje od ľudí, učím, používam nástroje, vediem výskum, vybavujem agendu | Každý, hlavný vstup |
 | **Niečo sa pokazilo** | Únik, strata, zlý adresát, phishing | Každý, v strese, preto na najvyššej úrovni |
 | **Rýchle otázky** | Interaktívni sprievodcovia | Kto má konkrétnu pochybnosť |
-| **Na stiahnutie** | Vzory a kontrolné zoznamy | Kto už vie, čo potrebuje |
+| **Vzory a pomôcky** | Vzory a kontrolné zoznamy | Kto už vie, čo potrebuje |
 | **Predpisy a zdroje** | Pojmy, zásady, právne základy, predpisy | Kto chce presné znenie |
 | **Komu napísať** | Kontakty a etické komisie | Každý |
 

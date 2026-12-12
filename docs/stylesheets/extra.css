@@ -239,3 +239,23 @@
   min-height: 24px;
   align-items: center;
 }
+
+/* Pruh: na úzkych obrazovkách krátka verzia */
+.gdpr-announce-short { display: none; }
+@media screen and (max-width: 44.9375em) {
+  .gdpr-announce-long { display: none; }
+  .gdpr-announce-short { display: inline; }
+}
+
+/* Vyhľadávanie: text sa neprekrýva so skratkou Ctrl+K */
+.md-search__button {
+  padding-right: 4.5em;
+  white-space: nowrap;
+}
+
+/* Predpisy vo výsledku sprievodcu sú zbalené ako na stránkach */
+.gw-refs summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+.gw-refs p { margin: .4em 0 0; }

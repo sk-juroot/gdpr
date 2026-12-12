@@ -1,6 +1,6 @@
 # Ochrana osobných údajov na UK
 
-Robíte dotazník, nahrávate seminár, posielate známky alebo chcete niečo vložiť do ChatGPT? Takmer všetko, čo na univerzite robíme, sa dotýka údajov o ľuďoch. Tento manuál vám povie, kedy sa vás pravidlá týkajú a čo konkrétne urobiť, bez toho, aby ste museli poznať zákon.
+Vyberte, čo idete robiť, a manuál vám povie, či sa vás pravidlá týkajú a čo urobiť. Zákon poznať nemusíte.
 
 !!! danger "Niečo sa pokazilo?"
     Stratený notebook, e‑mail zlému adresátovi, podvodný odkaz: **[čo urobiť hneď](situacie/unik-udajov.md)**.
@@ -23,14 +23,14 @@ Robíte dotazník, nahrávate seminár, posielate známky alebo chcete niečo vl
 - [Posielam známky a píšem študentom](situacie/znamky-a-komunikacia.md)
 - [Nahrávam prednášku alebo online hodinu](situacie/nahravanie-vyucby.md)
 
-</div>
-
-<div markdown>
-
 **Používam nástroje**
 
 - [Chcem použiť ChatGPT alebo inú AI](situacie/ai.md)
 - [Ukladám, zdieľam a posielam súbory](situacie/subory-a-email.md)
+
+</div>
+
+<div markdown>
 
 **Vediem výskum**
 
@@ -38,18 +38,28 @@ Robíte dotazník, nahrávate seminár, posielate známky alebo chcete niečo vl
 - [Zdieľam, zverejňujem alebo archivujem dáta](situacie/vyskumne-data.md)
 - [Chcem, aby sa ľudia v dátach nedali spoznať](situacie/anonymizacia.md)
 
-</div>
+**Vybavujem agendu**
+
+- [Vybavujem študijnú agendu](situacie/studijna-agenda.md)
+- [Vybavujem personálnu a mzdovú agendu](situacie/personalna-agenda.md)
+- [Vybavujem poštu, zmluvy a podania](situacie/posta-a-zmluvy.md)
+- [Spravujem systémy, kamery a vstupy](situacie/systemy-a-kamery.md)
+- [Fotím podujatie alebo posielam newsletter](situacie/podujatia.md)
 
 </div>
 
-## Mám konkrétnu otázku
+</div>
+
+## Rýchle otázky
 
 Krátki sprievodcovia vám po pár otázkach povedia, ako to je vo vašom prípade. Odpovede sa nikam neodosielajú.
 
 - [Musím od ľudí pýtať súhlas?](sprievodcovia/suhlas.md)
 - [Smiem nahrávať výučbu?](situacie/nahravanie-vyucby.md#smiem-to-nahravat)
+- [Je môj dotazník naozaj anonymný?](situacie/dotaznik.md#je-moj-dotaznik-naozaj-anonymny)
 - [Je môj projekt rizikový?](sprievodcovia/dpia.md)
 - [Kto za údaje zodpovedá: ja, alebo univerzita?](sprievodcovia/prevadzkovatel.md)
+- [Niekto chce údaje o človeku. Smiem ich dať?](sprievodcovia/ziadosti-o-udaje.md)
 
 ## Päť vecí, ktoré platia vždy
 

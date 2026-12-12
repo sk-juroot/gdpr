@@ -8,7 +8,9 @@ Dotazník v MS Forms alebo Google Forms vyzerá nevinne. Často však zbiera via
     - **Na úvod napíšte, kto ste a čo s odpoveďami urobíte.** To platí vždy.
     - **Odpovede nevkladajte do ChatGPT ani inej AI**, ani do univerzitnej verzie.
 
-## Týka sa ma to?
+## Týka sa ma to? { #je-moj-dotaznik-naozaj-anonymny }
+
+Inak povedané: je môj dotazník naozaj anonymný?
 
 <div class="gdpr-wizard" data-wizard="dotaznik">
   <noscript>

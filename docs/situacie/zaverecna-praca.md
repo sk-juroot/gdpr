@@ -29,7 +29,7 @@ Prejdite si otázky. Ak je aspoň jedna odpoveď **áno**, prejdite postup niž�
 
 ### Keď zbierate dáta
 
-5. **Povedzte účastníkom, čo s údajmi urobíte**: kto ich spracúva, načo, ako dlho, kto k nim bude mať prístup a na koho sa obrátiť. Podrobnosti sú na stránkach [Robím dotazník](dotaznik.md) a [Robím rozhovory alebo nahrávam ľudí](rozhovory-a-nahravky.md). Či potrebujete aj súhlas, zistíte v sprievodcovi [Musím od ľudí pýtať súhlas?](../sprievodcovia/suhlas.md)
+5. **Povedzte účastníkom, čo s údajmi urobíte**: kto ich spracúva, načo, ako dlho, kto k nim bude mať prístup a na koho sa obrátiť. Podrobnosti sú na stránkach [Robím dotazník](dotaznik.md) a [Robím rozhovory, fotím alebo nahrávam ľudí](rozhovory-a-nahravky.md). Či potrebujete aj súhlas, zistíte v sprievodcovi [Musím od ľudí pýtať súhlas?](../sprievodcovia/suhlas.md)
 6. **Pracujte s univerzitným účtom, úložiskom a dotazníkovým nástrojom UK**, nie so súkromnými účtami.
 7. **Mená nahraďte kódmi hneď pri prepise** (R01, R02…). Tabuľku, ktorá spája kódy s menami, majte oddelene a chránenú.
 

@@ -11,7 +11,7 @@ Prejdite si ho so školiteľom alebo vedúcim projektu ešte pred oslovením prv
 
 ## Povolenia a posúdenia
 
-- [ ] Overil som, či moja fakulta vyžaduje etické posúdenie, a ak áno, mám ho.
+- [ ] Viem, či moja fakulta vyžaduje etické posúdenie, a ak áno, mám ho.
 - [ ] Výskumný projekt s osobnými údajmi je oznámený zodpovednej osobe UK (pri projektoch a výskumných tímoch).
 - [ ] Viem, či treba DPIA ([sprievodca](../sprievodcovia/dpia.md)), a ak áno, je ukončená.
 - [ ] Ak zbieram údaje v inej organizácii (škola, nemocnica, firma), mám jej súhlas.

@@ -50,7 +50,7 @@ Záznam z prednášky pomôže študentom, ktorí chýbali, aj tým, ktorí si c
 | CePIT | nastavenie Teams, Stream a Moodle, zákaz sťahovania |
 | Zodpovedná osoba UK, [dpo@uniba.sk](mailto:dpo@uniba.sk) | nahrávanie mimo bežných situácií, iné použitie záznamu, námietky študentov |
 
-Ak nahrávate ľudí pri výskume, pozrite [Robím rozhovory alebo nahrávam ľudí](rozhovory-a-nahravky.md).
+Ak nahrávate ľudí pri výskume, pozrite [Robím rozhovory, fotím alebo nahrávam ľudí](rozhovory-a-nahravky.md).
 
 ??? info "Predpisy a zdroje k tejto téme"
 

@@ -30,7 +30,7 @@ Podateľňa, elektronická schránka fakulty, registratúrny denník, zverejňov
 ### Sťažnosti a žiadosti o informácie
 
 8. **Sťažnosti a infožiadosti zaevidujte** a posuňte tomu, kto ich na fakulte vybavuje.
-9. **Pri infožiadosti** sa informácie o súkromí človeka sprístupňujú len vtedy, ak to ustanovuje zákon, alebo s jeho písomným súhlasom. Pozri [Niekto chce údaje o človeku](../sprievodcovia/ziadosti-o-udaje.md).
+9. **Pri infožiadosti** sa informácie o súkromí človeka sprístupňujú len vtedy, ak to ustanovuje zákon, alebo s jeho písomným súhlasom. Pozri [Niekto chce údaje o človeku. Smiem ich dať?](../sprievodcovia/ziadosti-o-udaje.md).
 
 ### Uchovávanie a vyraďovanie
 

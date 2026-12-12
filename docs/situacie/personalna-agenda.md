@@ -40,7 +40,7 @@ Výberové konania, pracovné zmluvy, osobné spisy, práceneschopnosti, dochád
 - **Tabuľky s platmi a hodnoteniami** nedávajte do zdieľaných priečinkov oddelenia.
 - **E‑mail o probléme jedného zamestnanca** neposielajte celému oddeleniu.
 - **Kontrola pracovnej pošty zamestnanca** je možná len pri disciplinárnej veci a podľa pravidiel UK, nikdy „pre istotu“.
-- **Žiadosť o plat konkrétneho zamestnanca** podľa infozákona hneď posuňte právnemu oddeleniu. Pri zamestnancoch verejnej vysokej školy môže zákon sprístupnenie niektorých údajov vyžadovať, preto ju neodmietajte ani nevybavujte sami. Pozri [Niekto chce údaje o človeku](../sprievodcovia/ziadosti-o-udaje.md).
+- **Žiadosť o plat konkrétneho zamestnanca** podľa infozákona hneď posuňte právnemu oddeleniu. Pri zamestnancoch verejnej vysokej školy môže zákon sprístupnenie niektorých údajov vyžadovať, preto ju neodmietajte ani nevybavujte sami. Pozri [Niekto chce údaje o človeku. Smiem ich dať?](../sprievodcovia/ziadosti-o-udaje.md).
 - **Osobné spisy a mzdové listy sa uchovávajú 70 rokov od narodenia zamestnanca.** Pozri [Ako dlho uchovávať](../prilohy/lehoty-uchovavania.md).
 
 ## Keď si neviete rady

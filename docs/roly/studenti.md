@@ -20,7 +20,7 @@ Najčastejšie situácie, pri ktorých sa študenti stretnú s údajmi o iných 
 ??? question "Môžem fotiť alebo nahrávať prednášku?"
     Len so súhlasom vyučujúceho a s ohľadom na ostatných prítomných. Nahrávku nezverejňujte bez ich súhlasu.
 
-??? question "Stratil som USB kľúč s dátami z výskumu. Čo teraz?"
+??? question "Stratil sa mi USB kľúč s dátami z výskumu. Čo teraz?"
     Bez odkladu informujte školiteľa a nahláste to na dpo@uniba.sk a cit@rec.uniba.sk. Univerzita môže mať povinnosť ohlásiť incident úradu do 72 hodín. Postup je na stránke [Niečo sa pokazilo](../situacie/unik-udajov.md).
 
 ??? question "Musím od respondentov zbierať podpísaný súhlas?"

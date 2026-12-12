@@ -40,7 +40,7 @@ Správca siete alebo systému, technik CIT, vrátnik, správca budovy, osoba zod
 - **Administrátorský účet** používajte len na správu, nie na bežnú prácu a e‑mail.
 - **Prístupové heslá** nezdieľajte ani v rámci tímu. Používajte samostatné účty.
 - **Podozrenie na útok alebo únik** hláste hneď. Pozri [Niečo sa pokazilo](unik-udajov.md).
-- **Polícia žiada záznam?** Pozri [Niekto chce údaje o človeku](../sprievodcovia/ziadosti-o-udaje.md).
+- **Polícia žiada záznam?** Pozri [Niekto chce údaje o človeku. Smiem ich dať?](../sprievodcovia/ziadosti-o-udaje.md).
 
 ## Keď si neviete rady
 

@@ -21,16 +21,16 @@ Na vytlačenie: [postup pri incidente](../prilohy/postup-pri-incidente.md).
 
 ## Čo sa stalo? Konkrétne prípady
 
-??? example "Poslal som tabuľku so známkami celej skupine"
+??? example "Tabuľka so známkami odišla celej skupine"
     Požiadajte adresátov o vymazanie, nahláste to na dpo@uniba.sk a cit@rec.uniba.sk a opíšte, aké údaje tabuľka obsahovala.
 
-??? example "Stratil som USB kľúč s nahrávkami rozhovorov"
+??? example "Stratil sa USB kľúč s nahrávkami rozhovorov"
     Nahláste to hneď, uveďte, či bol kľúč šifrovaný a koľkých respondentov sa nahrávky týkajú. Nabudúce nenoste nešifrované údaje o ľuďoch mimo UK.
 
-??? example "Zadal som heslo na podvodnej stránke"
+??? example "Heslo skončilo na podvodnej stránke"
     Okamžite zmeňte heslo, volajte CePIT a nahláste to na dpo@uniba.sk a cit@rec.uniba.sk. Kto má váš účet, môže mať prístup k e‑mailom s údajmi o ľuďoch.
 
-??? example "Zdieľal som priečinok na OneDrive odkazom pre kohokoľvek"
+??? example "Priečinok na OneDrive je zdieľaný odkazom pre kohokoľvek"
     Zrušte odkaz, ak sa dá, overte, kto k súborom pristupoval, a nahláste to.
 
 ## Čo sa deje potom

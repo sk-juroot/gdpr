@@ -1,6 +1,6 @@
 # Rýchle otázky
 
-Krátki sprievodcovia, ktorí vám po pár otázkach povedia, ako to je vo vašom prípade, a na konci odkážu na presné ustanovenia. Odpovede sa nikam neodosielajú, všetko prebieha len vo vašom prehliadači. Výsledok si môžete skopírovať a poslať napríklad vedúcemu práce.
+Krátki sprievodcovia vám po pár otázkach povedia, ako to je vo vašom prípade, a na konci odkážu na presné ustanovenia. Odpovede sa nikam neodosielajú, všetko prebieha len vo vašom prehliadači. Výsledok si môžete skopírovať a poslať napríklad vedúcemu práce.
 
 <div class="grid cards" markdown>
 
@@ -34,7 +34,7 @@ Krátki sprievodcovia, ktorí vám po pár otázkach povedia, ako to je vo vašo
 
     Rodič, polícia, exekútor, novinár alebo sám človek, o ktorého ide.
 
--   :material-clipboard-text: **[Je môj dotazník naozaj anonymný?](../situacie/dotaznik.md#tyka-sa-ma-to)**
+-   :material-clipboard-text: **[Je môj dotazník naozaj anonymný?](../situacie/dotaznik.md#je-moj-dotaznik-naozaj-anonymny)**
 
     ---
 

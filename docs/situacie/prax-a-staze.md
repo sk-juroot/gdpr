@@ -34,7 +34,7 @@ Na praxi v škole, nemocnici, sociálnom zariadení, na súde, úrade či vo fir
 
 ### Ak chcete z praxe urobiť výskum
 
-6. **Potrebujete súhlas pracoviska** a postupujete ako pri každom výskume s ľuďmi. Pozri [Robím dotazník](dotaznik.md), [Robím rozhovory alebo nahrávam ľudí](rozhovory-a-nahravky.md) a [Pripravujem výskum s ľuďmi](dpia-a-etika.md).
+6. **Potrebujete súhlas pracoviska** a postupujete ako pri každom výskume s ľuďmi. Pozri [Robím dotazník](dotaznik.md), [Robím rozhovory, fotím alebo nahrávam ľudí](rozhovory-a-nahravky.md) a [Pripravujem výskum s ľuďmi](dpia-a-etika.md).
 
 ## Na čo si dať pozor
 

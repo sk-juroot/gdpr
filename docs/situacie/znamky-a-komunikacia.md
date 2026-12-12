@@ -43,7 +43,7 @@ Výsledky písomky, hromadný e‑mail skupine, ospravedlnenka s lekárskou spr�
 
 - **Do AI nevkladajte práce, mená ani hodnotenia študentov**, ani do ChatGPT EDU v licencii UK. Pozri [Chcem použiť ChatGPT alebo inú AI](ai.md).
 - **Nezakladajte verejné tímy v MS Teams.** Univerzita to zakazuje.
-- **Rodič sa pýta na známky alebo dochádzku?** Bez súhlasu študenta mu nič nepovedzte. Pozri [Niekto chce údaje o človeku](../sprievodcovia/ziadosti-o-udaje.md).
+- **Rodič sa pýta na známky alebo dochádzku?** Bez súhlasu študenta mu nič nepovedzte. Pozri [Niekto chce údaje o človeku. Smiem ich dať?](../sprievodcovia/ziadosti-o-udaje.md).
 - **Tabuľka so známkami poslaná celej skupine** je incident. Ak sa to stane, pozrite [Niečo sa pokazilo](unik-udajov.md).
 
 ## Môj kontakt na webe fakulty

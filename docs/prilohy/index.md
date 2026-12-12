@@ -1,6 +1,6 @@
-# Na stiahnutie
+# Vzory a pomôcky
 
-Praktické pomôcky, ktoré si môžete vytlačiť alebo skopírovať. Ak má vaša fakulta vlastný vzor (najmä etická komisia), má prednosť pred týmto.
+Praktické pomôcky, ktoré si môžete vytlačiť (Ctrl+P) alebo skopírovať. Ak má vaša fakulta vlastný vzor (najmä etická komisia), má prednosť pred týmto.
 
 - [Kontrolný zoznam pred zberom dát](kontrolny-zoznam-zber.md) – čo mať vybavené, kým oslovíte prvého respondenta.
 - [Vzor informácie pre účastníkov výskumu](informacia-pre-respondentov.md) – text, ktorým ľuďom poviete, čo s ich údajmi urobíte (informačná povinnosť podľa čl. 13 GDPR), s generátorom na vyplnenie.
