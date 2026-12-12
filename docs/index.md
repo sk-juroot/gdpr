@@ -1,59 +1,74 @@
-# GDPR manuál Univerzity Komenského
+# Ochrana osobných údajov na UK, ľudsky
 
-Praktický sprievodca ochranou osobných údajov pre **študentov**, **vyučujúcich** a **výskumníkov** Univerzity Komenského v Bratislave. Manuál zhŕňa odporúčané postupy podľa [nariadenia (EÚ) 2016/679 (GDPR)](https://eur-lex.europa.eu/legal-content/SK/TXT/?uri=CELEX:32016R0679) a zákona č. 18/2018 Z. z. o ochrane osobných údajov.
+Robíte dotazník, nahrávate seminár, posielate známky alebo chcete niečo vložiť do ChatGPT? Takmer všetko, čo na univerzite robíme, sa dotýka údajov o ľuďoch. Tento manuál vám povie, kedy sa vás pravidlá týkajú a čo konkrétne urobiť, bez toho, aby ste museli poznať zákon.
+
+!!! danger "Niečo sa pokazilo?"
+    Stratený notebook, e‑mail zlému adresátovi, podvodný odkaz: **[čo urobiť hneď](situacie/unik-udajov.md)**.
+
+## Čo idete robiť?
+
+<div class="grid" markdown>
+
+<div markdown>
+
+**Zbieram údaje od ľudí**
+
+- [Robím dotazník](situacie/dotaznik.md)
+- [Robím rozhovory, fotím alebo nahrávam ľudí](situacie/rozhovory-a-nahravky.md)
+- [Píšem záverečnú prácu](situacie/zaverecna-praca.md)
+- [Idem na prax alebo stáž](situacie/prax-a-staze.md)
+
+**Učím**
+
+- [Posielam známky a píšem študentom](situacie/znamky-a-komunikacia.md)
+- [Nahrávam prednášku alebo online hodinu](situacie/nahravanie-vyucby.md)
+
+</div>
+
+<div markdown>
+
+**Používam nástroje**
+
+- [Chcem použiť ChatGPT alebo inú AI](situacie/ai.md)
+- [Ukladám, zdieľam a posielam súbory](situacie/subory-a-email.md)
+
+**Vediem výskum**
+
+- [Pripravujem výskum s ľuďmi](situacie/dpia-a-etika.md)
+- [Zdieľam, zverejňujem alebo archivujem dáta](situacie/vyskumne-data.md)
+- [Chcem, aby sa ľudia v dátach nedali spoznať](situacie/anonymizacia.md)
+
+</div>
+
+</div>
+
+## Mám konkrétnu otázku
+
+Krátki sprievodcovia vám po pár otázkach povedia, ako to je vo vašom prípade. Odpovede sa nikam neodosielajú.
+
+- [Musím od ľudí pýtať súhlas?](sprievodcovia/suhlas.md)
+- [Smiem nahrávať výučbu?](situacie/nahravanie-vyucby.md#smiem-to-nahravat)
+- [Je môj projekt rizikový?](sprievodcovia/dpia.md)
+- [Kto za údaje zodpovedá: ja, alebo univerzita?](sprievodcovia/prevadzkovatel.md)
+
+## Päť vecí, ktoré platia vždy
+
+1. **Pýtajte sa len na to, čo naozaj použijete.**
+2. **Povedzte ľuďom, čo s ich údajmi urobíte.**
+3. **Držte údaje v univerzitných nástrojoch**, nie na súkromných diskoch a v osobných cloudoch.
+4. **Vopred si určte, kedy údaje zmažete**, a potom to urobte.
+5. **Keď sa niečo pokazí, ozvite sa hneď.** Univerzita má na ohlásenie úradu len 72 hodín.
+
+## Podľa toho, kto ste
+
+[Som študent/ka](roly/studenti.md){ .md-button } [Učím](roly/vyucujuci.md){ .md-button } [Robím výskum](roly/vyskumnici.md){ .md-button }
 
 !!! warning "Toto nie je právne stanovisko"
-    Manuál slúži na orientáciu a vzdelávanie. Pri konkrétnych a sporných situáciách sa vždy obráťte na [zodpovednú osobu UK](kontakty.md) a riaďte sa platnými vnútornými predpismi univerzity.
+    Manuál slúži na orientáciu a vzdelávanie. Pri konkrétnych a sporných situáciách sa obráťte na [zodpovednú osobu UK](kontakty.md) (dpo@uniba.sk) a riaďte sa platnými vnútornými predpismi univerzity. Presné znenie zákonov a predpisov nájdete v časti [Pre zvedavých](zaklady/index.md).
 
 <div id="testovacia-verzia" markdown>
 
 !!! info "Testovacia verzia"
-    Táto verzia manuálu je určená na testovanie v oblasti **informačného dizajnu, UX/UI a informačnej vedy**. Overuje sa na nej štruktúra obsahu, navigácia, rozhodovací sprievodcovia a zrozumiteľnosť textov. Obsah zatiaľ nebol odborne overený a nie je oficiálnym dokumentom Univerzity Komenského.
+    Táto verzia manuálu je určená na testovanie v oblasti **informačného dizajnu, UX/UI a informačnej vedy**. Overuje sa na nej štruktúra obsahu, navigácia, rozhodovací sprievodcovia a zrozumiteľnosť textov. Obsah zatiaľ nebol odborne overený a nie je oficiálnym dokumentom Univerzity Komenského. Prečo je manuál postavený takto, vysvetľuje stránka [Ako je manuál postavený](o-manuali/ako-je-postaveny.md).
 
 </div>
-
-## Kde začať
-
-<div class="grid cards" markdown>
-
--   :material-school: **Som študent/ka**
-
-    ---
-
-    Záverečná práca, dotazníky, nahrávky, zdieľanie údajov spolužiakov.
-
-    [:octicons-arrow-right-24: Odporúčania pre študentov](roly/studenti.md)
-
--   :material-human-male-board: **Učím**
-
-    ---
-
-    Hodnotenie, e-learning, online výučba, komunikácia so študentmi.
-
-    [:octicons-arrow-right-24: Odporúčania pre vyučujúcich](roly/vyucujuci.md)
-
--   :material-flask: **Robím výskum**
-
-    ---
-
-    Zber dát, informovaný súhlas, pseudonymizácia, zdieľanie a archivácia.
-
-    [:octicons-arrow-right-24: Odporúčania pre výskumníkov](roly/vyskumnici.md)
-
--   :material-sign-direction: **Potrebujem rýchlu odpoveď**
-
-    ---
-
-    Interaktívne sprievodcovia vás prevedú rozhodnutím krok za krokom.
-
-    [:octicons-arrow-right-24: Rozhodovací sprievodcovia](sprievodcovia/index.md)
-
-</div>
-
-## Päť pravidiel, ktoré platia vždy
-
-1. **Zbierajte len to, čo naozaj potrebujete** (minimalizácia údajov).
-2. **Povedzte ľuďom, čo s ich údajmi robíte** (transparentnosť, informačná povinnosť).
-3. **Uchovávajte údaje bezpečne** na univerzitou schválených úložiskách, nie na súkromných diskoch a v osobných cloudoch.
-4. **Nemažte neskoro a nenechávajte navždy** – určte dobu uchovávania vopred.
-5. **Pri incidente konajte hneď** – stratený notebook, omylom odoslaný e‑mail či únik dát ohláste bez zbytočného odkladu zodpovednej osobe (univerzita má na ohlásenie úradu len 72 hodín).

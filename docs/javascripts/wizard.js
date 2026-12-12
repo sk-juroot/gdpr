@@ -6,6 +6,7 @@
  *   checklist – zoznam kritérií (zaškrtávacie políčka); `route` určuje
  *               ďalší uzol podľa počtu zaškrtnutých položiek
  *   result    – výsledok; `notes` sa zobrazia len pri splnení podmienky `if`
+ *               (odpoveď na otázku) alebo `ifChecked` (zaškrtnutá položka)
  *
  * Na stránku sa sprievodca vloží cez:
  *   <div class="gdpr-wizard" data-wizard="suhlas"></div>
@@ -19,13 +20,148 @@
 
   var WIZARDS = {
     /* ------------------------------------------------------------------ */
+    nahravanie: {
+      title: "Smiem nahrávať výučbu?",
+      start: "co",
+      nodes: {
+        co: {
+          type: "question",
+          text: "Čo chcete nahrávať?",
+          options: [
+            { label: "Prednášku, seminár alebo cvičenie, aby si ho študenti mohli pozrieť znova", next: "forma" },
+            { label: "Organizačné stretnutie, školenie alebo konzultáciu", next: "r_nie" },
+            { label: "Časť, kde sa hovorí o hodnotení, zdraví alebo osobnej situácii študentov", next: "r_nie" },
+            { label: "Chcem nahrávku použiť aj inak (zverejniť, propagácia, výskum)", next: "r_iny" }
+          ]
+        },
+        forma: {
+          type: "question",
+          text: "Ako výučba prebieha?",
+          options: [
+            { label: "Prezenčne v učebni", next: "r_ok" },
+            { label: "Online, lebo prezenčne sa z objektívnych dôvodov nedá", next: "r_ok" },
+            { label: "Online, hoci by sa dalo aj prezenčne", next: "r_online" }
+          ]
+        },
+        r_ok: {
+          type: "result",
+          level: "ok",
+          title: "Nahrávať môžete, súhlas študentov nepotrebujete",
+          body:
+            "<p>Ak je nahrávka nevyhnutná na študijný účel, zákon o vysokých školách ju umožňuje aj bez súhlasu. Musíte však študentom vopred povedať, čo sa deje.</p>" +
+            "<p><strong>Pred spustením nahrávania:</strong></p>" +
+            "<ul><li>povedzte účel, dobu uchovávania (do konca semestra alebo akademického roka) a kto bude mať prístup,</li>" +
+            "<li>odkážte na <a href='https://uniba.sk/ochrana-osobnych-udajov/' target='_blank' rel='noopener'>ochranu osobných údajov UK</a> a povedzte, že namietať môžu na dpo@uniba.sk,</li>" +
+            "<li>študenti nemusia mať zapnutú kameru, mikrofón len keď hovoria.</li></ul>" +
+            "<p><strong>Text na prvý slajd</strong> (skopírujte si ho tlačidlom Kopírovať súhrn):</p>" +
+            "<blockquote>Seminár sa nahráva na študijné účely. Záznam nebude zverejnený, je dostupný len pozvaným študentom a vymaže sa najneskôr na konci akademického roka. Namietať môžete na dpo@uniba.sk.</blockquote>" +
+            "<p><strong>Po nahratí:</strong> uložte záznam na Stream, SharePoint alebo do Moodle s prístupom len pre študentov predmetu, zakážte sťahovanie a po uplynutí doby ho vymažte.</p>",
+          refs: ["§ 108 ods. 8 zákona č. 131/2002 Z. z.", "čl. 13 GDPR", "<a href='#krok-za-krokom'>Postup krok za krokom</a>"]
+        },
+        r_online: {
+          type: "result",
+          level: "warn",
+          title: "Najprv zvážte prezenčnú výučbu",
+          body:
+            "<p>Na UK sa online výučba nahráva, len ak prezenčná výučba nie je z objektívnych dôvodov možná. Ak sa dá učiť prezenčne, nahrávanie online hodiny nie je bežný postup.</p>" +
+            "<p>Ak máte dôvod, prečo je nahrávka pre študentov nevyhnutná, poraďte sa so zodpovednou osobou UK (dpo@uniba.sk).</p>",
+          refs: ["§ 108 ods. 8 zákona č. 131/2002 Z. z.", "<a href='../../kontakty/'>Komu napísať</a>"]
+        },
+        r_nie: {
+          type: "result",
+          level: "stop",
+          title: "Toto nenahrávajte",
+          body:
+            "<p>Organizačné stretnutia, školenia a časti, kde sa hovorí o hodnotení, zdraví či sociálnej situácii študentov, sa na UK nenahrávajú. Výnimka zo zákona o vysokých školách sa vzťahuje len na záznamy nevyhnutné na študijný alebo vedecký účel.</p>" +
+            "<p>Ak potrebujete zachytiť dohodnuté veci, urobte si písomné poznámky alebo zápisnicu.</p>",
+          refs: ["§ 108 ods. 8 zákona č. 131/2002 Z. z.", "čl. 5 ods. 1 písm. c) GDPR"]
+        },
+        r_iny: {
+          type: "result",
+          level: "warn",
+          title: "Na iný účel len po schválení zodpovednou osobou",
+          body:
+            "<p>Nahrávku z výučby možno použiť na iný účel než výučbu len po schválení zodpovednou osobou UK (dpo@uniba.sk). Nezverejňujte ju na YouTube, sociálnych sieťach ani inde mimo prostredia UK.</p>" +
+            "<p>Ak chcete natočiť propagačné video, pripravte ho ako samostatnú dobrovoľnú aktivitu, pri ktorej sa ľudia môžu rozhodnúť, či v ňom budú. Pozri <a href='../../sprievodcovia/suhlas/'>Musím od ľudí pýtať súhlas?</a></p>",
+          refs: ["čl. 5 ods. 1 písm. b) GDPR", "<a href='../../kontakty/'>Komu napísať</a>"]
+        }
+      }
+    },
+
+    /* ------------------------------------------------------------------ */
+    dotaznik: {
+      title: "Robím dotazník: týka sa ma to?",
+      start: "tyka",
+      nodes: {
+        tyka: {
+          type: "checklist",
+          text: "Čo z tohto platí pre váš dotazník?",
+          help: "Zaškrtnite všetko, čo sedí. Ak nič, nechajte prázdne a pokračujte.",
+          items: [
+            "Pýtam sa na meno, e‑mail alebo telefón.",
+            "Formulár zaznamenáva, kto ho vyplnil (prihlásenie, e‑mail, IP adresa).",
+            "Pýtam sa na presný vek alebo dátum narodenia, obec, pracovisko či funkciu.",
+            "Mám otázky s voľnou odpoveďou, kde môže človek napísať niečo o sebe.",
+            "Pýtam sa malej skupiny, kde sa ľudia poznajú (jedna trieda, jedno oddelenie).",
+            "Pýtam sa na zdravie, náboženstvo, politické názory, sexualitu alebo etnický pôvod.",
+            "Odpovedajú deti, pacienti alebo ľudia, ktorí odo mňa závisia (moji žiaci, podriadení)."
+          ],
+          route: [
+            { min: 1, next: "r_osobne" },
+            { min: 0, next: "r_anonym" }
+          ]
+        },
+        r_anonym: {
+          type: "result",
+          level: "ok",
+          title: "Váš dotazník je pravdepodobne naozaj anonymný",
+          body:
+            "<p>Na skutočne anonymné odpovede sa pravidlá ochrany osobných údajov nevzťahujú. Aj tak sa oplatí:</p>" +
+            "<ul><li>napísať na úvod dotazníka, kto ho robí a načo odpovede použijete,</li>" +
+            "<li>overiť v nastaveniach nástroja, že naozaj neukladá e‑maily ani prihlásenie,</li>" +
+            "<li>robiť ho v nástroji s univerzitným účtom.</li></ul>" +
+            "<p>Ak pridáte čo i len jednu z otázok vyššie, vráťte sa sem.</p>",
+          refs: ["Odôvodnenie 26 GDPR", "<a href='../anonymizacia/'>Chcem, aby sa ľudia v dátach nedali spoznať</a>"]
+        },
+        r_osobne: {
+          type: "result",
+          level: "info",
+          title: "Dotazník zbiera údaje o ľuďoch, aj keď ho voláte anonymný",
+          body:
+            "<p>Nie je to nič zlé, len to so sebou nesie pár krokov. Prejdite si <a href='#krok-za-krokom'>postup nižšie</a>: pýtajte sa len na to, čo použijete, robte dotazník v univerzitnom nástroji a povedzte ľuďom, čo s odpoveďami urobíte.</p>",
+          notes: [
+            {
+              ifChecked: { tyka: [5] },
+              level: "warn",
+              html:
+                "<strong>Citlivé témy.</strong> Odpovede o zdraví, viere, politike, sexualite či etnicite zákon chráni prísnejšie. Pred zberom sa spýtajte etickej komisie fakulty a overte, či nejde o <a href='../../sprievodcovia/dpia/'>rizikový projekt</a>. Ak ste výskumný tím, napíšte vopred na dpo@uniba.sk."
+            },
+            {
+              ifChecked: { tyka: [6] },
+              level: "warn",
+              html:
+                "<strong>Deti a ľudia, ktorí od vás závisia.</strong> Pri deťoch potrebujete aj súhlas rodiča alebo iného zákonného zástupcu s účasťou. Pri vlastných žiakoch či podriadených dbajte, aby odmietnutie naozaj nemalo následky. Spýtajte sa etickej komisie fakulty."
+            },
+            {
+              ifChecked: { tyka: [3, 4] },
+              level: "info",
+              html:
+                "<strong>Voľné odpovede a malé skupiny</strong> prezradia človeka aj bez mena. Kategórie zlučujte a citácie vo výsledkoch upravte. Pozri <a href='../anonymizacia/'>ako ľudí v dátach skryť</a>."
+            }
+          ],
+          refs: ["čl. 4 bod 1 GDPR", "čl. 9 GDPR", "<a href='../../zaklady/pojmy/'>Čo je osobný údaj</a>"]
+        }
+      }
+    },
+
+    /* ------------------------------------------------------------------ */
     suhlas: {
-      title: "Potrebujem súhlas?",
+      title: "Musím od ľudí pýtať súhlas?",
       start: "osobne",
       nodes: {
         osobne: {
           type: "question",
-          text: "Budete spracúvať údaje, z ktorých sa dá priamo alebo nepriamo identifikovať konkrétny človek?",
+          text: "Dá sa z údajov, s ktorými budete pracovať, spoznať konkrétny človek, priamo alebo nepriamo?",
           help: "Patria sem aj pseudonymizované údaje, fotografie, audio a video nahrávky, e‑maily, IP adresy či kombinácie odpovedí, ktoré v malej skupine prezradia, o koho ide.",
           options: [
             { label: "Áno", next: "osobitne" },
@@ -34,7 +170,7 @@
         },
         ucel: {
           type: "question",
-          text: "Na aký účel budete údaje spracúvať?",
+          text: "Načo údaje potrebujete?",
           options: [
             { label: "Plnenie povinností univerzity (evidencia štúdia, hodnotenie, personalistika)", next: "r_zakon" },
             { label: "Vedecký výskum alebo výskum v záverečnej práci", next: "zranitelne" },
@@ -44,8 +180,8 @@
         },
         osobitne: {
           type: "question",
-          text: "Budete spracúvať osobitné kategórie osobných údajov?",
-          help: "Zdravie, rasový alebo etnický pôvod, politické názory, náboženské či filozofické presvedčenie, členstvo v odboroch, sexuálny život alebo orientácia, genetické a biometrické údaje.",
+          text: "Týkajú sa údaje citlivých tém?",
+          help: "Zdravie, rasový alebo etnický pôvod, politické názory, náboženské či filozofické presvedčenie, členstvo v odboroch, sexuálny život alebo orientácia, genetické a biometrické údaje. Zákon ich volá osobitné kategórie osobných údajov.",
           options: [
             { label: "Áno", next: "ucel" },
             { label: "Nie", next: "ucel" }
@@ -142,16 +278,16 @@
               if: { osobitne: 0 },
               level: "warn",
               html:
-                "<strong>Osobitné kategórie:</strong> okrem čl. 6 potrebujete aj výnimku podľa čl. 9 ods. 2 – buď výslovný súhlas (písm. a), alebo vedecký výskum s primeranými zárukami (písm. j v spojení s čl. 89). Pravdepodobne pôjde aj o povinnosť vykonať <a href='../dpia/'>DPIA</a>."
+                "<strong>Osobitné kategórie:</strong> okrem čl. 6 potrebujete aj výnimku podľa čl. 9 ods. 2 – buď výslovný súhlas (písm. a), alebo vedecký výskum s primeranými zárukami (písm. j v spojení s čl. 89). Pravdepodobne pôjde aj o povinnosť vykonať <a href='../dpia/'>posúdenie rizík (DPIA)</a>."
             },
             {
               if: { zranitelne: 0 },
               level: "warn",
               html:
-                "<strong>Zraniteľné osoby:</strong> pri deťoch potrebujete súhlas zákonného zástupcu s účasťou a primerane aj súhlas samotného dieťaťa. Vyžiadajte si stanovisko etickej komisie a overte potrebu <a href='../dpia/'>DPIA</a>."
+                "<strong>Zraniteľné osoby:</strong> pri deťoch potrebujete súhlas zákonného zástupcu s účasťou a primerane aj súhlas samotného dieťaťa. Vyžiadajte si stanovisko etickej komisie a overte potrebu <a href='../dpia/'>posúdenia rizík (DPIA)</a>."
             }
           ],
-          refs: ["čl. 6 ods. 1 písm. e) GDPR", "čl. 9 ods. 2 GDPR", "čl. 89 GDPR", "<a href='../../roly/vyskumnici/'>Odporúčania pre výskumníkov</a>"]
+          refs: ["čl. 6 ods. 1 písm. e) GDPR", "čl. 9 ods. 2 GDPR", "čl. 89 GDPR", "<a href='../../roly/vyskumnici/'>Robím výskum</a>"]
         },
         r_neslobodny: {
           type: "result",
@@ -169,7 +305,7 @@
                 "<strong>Osobitné kategórie:</strong> bez platného výslovného súhlasu alebo inej výnimky podľa čl. 9 ods. 2 GDPR tieto údaje spracúvať nesmiete. Pred začatím sa poraďte so zodpovednou osobou."
             }
           ],
-          refs: ["čl. 4 ods. 11 a čl. 7 ods. 4 GDPR", "čl. 9 GDPR", "Odôvodnenie 43 GDPR", "<a href='../../kontakty/'>Kontakt na zodpovednú osobu</a>"]
+          refs: ["čl. 4 ods. 11 a čl. 7 ods. 4 GDPR", "čl. 9 GDPR", "Odôvodnenie 43 GDPR", "<a href='../../kontakty/'>Komu napísať</a>"]
         },
         r_suhlas: {
           type: "result",
@@ -188,7 +324,7 @@
               if: { osobitne: 0 },
               level: "warn",
               html:
-                "<strong>Osobitné kategórie:</strong> súhlas musí byť <em>výslovný</em> (čl. 9 ods. 2 písm. a GDPR) – napr. samostatné vyhlásenie alebo podpis, nie len zaškrtnutie spolu s inými podmienkami. Zvážte aj potrebu <a href='../dpia/'>DPIA</a>."
+                "<strong>Osobitné kategórie:</strong> súhlas musí byť <em>výslovný</em> (čl. 9 ods. 2 písm. a GDPR) – napr. samostatné vyhlásenie alebo podpis, nie len zaškrtnutie spolu s inými podmienkami. Zvážte aj potrebu <a href='../dpia/'>posúdenia rizík (DPIA)</a>."
             },
             {
               if: { deti: 0 },
@@ -204,13 +340,13 @@
 
     /* ------------------------------------------------------------------ */
     dpia: {
-      title: "Potrebujem DPIA?",
+      title: "Je môj projekt rizikový? (posúdenie vplyvu, DPIA)",
       start: "povinne",
       nodes: {
         povinne: {
           type: "checklist",
-          text: "Platí pre vaše spracúvanie niektorá z týchto situácií?",
-          help: "Ide o prípady, v ktorých je DPIA povinné priamo podľa čl. 35 ods. 3 GDPR.",
+          text: "Robíte niečo z tohto?",
+          help: "V týchto prípadoch je posúdenie rizík (DPIA) povinné priamo zo zákona (čl. 35 ods. 3 GDPR). Ak nič neplatí, nechajte prázdne a pokračujte.",
           items: [
             "Systematické a rozsiahle hodnotenie osobných aspektov založené na automatizovanom spracúvaní (vrátane profilovania), na ktorom sa zakladajú rozhodnutia s právnymi alebo podobne závažnými účinkami",
             "Spracúvanie osobitných kategórií údajov alebo údajov o trestných činoch vo veľkom rozsahu",
@@ -233,8 +369,8 @@
         },
         kriteria: {
           type: "checklist",
-          text: "Ktoré z týchto kritérií vysokého rizika vaše spracúvanie spĺňa?",
-          help: "Kritériá vychádzajú z usmernení EDPB k DPIA (WP248). Zaškrtnite všetky, ktoré platia.",
+          text: "Čo z tohto platí pre váš projekt?",
+          help: "Zaškrtnite všetko, čo sedí. Ide o znaky vysokého rizika podľa usmernení EDPB k DPIA (WP248).",
           items: [
             "Hodnotenie alebo bodovanie osôb vrátane profilovania a predikcie (napr. predikcia študijnej úspešnosti)",
             "Automatizované rozhodovanie s právnym alebo podobne významným účinkom",
@@ -263,7 +399,7 @@
             "<li>Opíšte spracúvanie, jeho účel, nevyhnutnosť a primeranosť.</li>" +
             "<li>Identifikujte riziká a navrhnite opatrenia (pseudonymizácia, šifrovanie, prístupové práva…).</li>" +
             "<li>Ak vysoké riziko pretrváva, je potrebná predchádzajúca konzultácia s úradom (čl. 36).</li></ol>",
-          refs: ["čl. 35 a 36 GDPR", "<a href='../../kontakty/'>Kontakt na zodpovednú osobu</a>"]
+          refs: ["čl. 35 a 36 GDPR", "<a href='../../kontakty/'>Komu napísať</a>"]
         },
         r_pravdepodobne: {
           type: "result",
@@ -280,7 +416,7 @@
                 "<strong>Zoznam úradu ste neoverili.</strong> Tento výsledok platí len vtedy, ak vaše spracúvanie nie je v <a href='https://dataprotection.gov.sk/files/metod-urad/3/zoznam_spracovatelskych_operacii_ktore_podliehaju_posudeniu_vplyvu.pdf' target='_blank' rel='noopener'>zozname ÚOOÚ SR</a>. Pred záverom ho skontrolujte alebo sa poraďte so zodpovednou osobou – ak tam spracúvanie je, DPIA je povinné."
             }
           ],
-          refs: ["čl. 35 ods. 1 GDPR", "Usmernenia EDPB WP248 rev.01", "<a href='../../kontakty/'>Kontakt na zodpovednú osobu</a>"]
+          refs: ["čl. 35 ods. 1 GDPR", "Usmernenia EDPB WP248 rev.01", "<a href='../../kontakty/'>Komu napísať</a>"]
         },
         r_zvazit: {
           type: "result",
@@ -322,7 +458,7 @@
 
     /* ------------------------------------------------------------------ */
     prevadzkovatel: {
-      title: "Kto je prevádzkovateľ pri študentskom výskume?",
+      title: "Kto za údaje zodpovedá: ja, alebo univerzita?",
       start: "anon",
       nodes: {
         anon: {
@@ -383,7 +519,7 @@
           title: "Pri skutočne anonymných údajoch sa otázka prevádzkovateľa nerieši",
           body:
             "<p>GDPR sa na anonymné údaje nevzťahuje. Overte si však, že sú naozaj anonymné. Pri malých skupinách a voľných odpovediach to často neplatí.</p>",
-          refs: ["Odôvodnenie 26 GDPR", "<a href='../../situacie/anonymizacia/'>Anonymizácia</a>"]
+          refs: ["Odôvodnenie 26 GDPR", "<a href='../../situacie/anonymizacia/'>Ako ľudí v dátach skryť</a>"]
         },
         r_uk: {
           type: "result",
@@ -392,9 +528,9 @@
           body:
             "<p>Výskum univerzity a jej projektov spracúva UK ako prevádzkovateľ, aj keď údaje fyzicky zbiera študent, doktorand alebo fakulta. UK to uvádza aj vo svojej tabuľke účelov spracúvania (vedecký výskum, dotazníky k dizertačným prácam).</p>" +
             "<ul><li>Riaďte sa pokynmi riešiteľa a pravidlami UK.</li>" +
-            "<li>Výskum s osobnými údajmi treba vopred oznámiť zodpovednej osobe UK, ktorá posúdi aj potrebu <a href='../dpia/'>DPIA</a>.</li>" +
+            "<li>Výskum s osobnými údajmi treba vopred oznámiť zodpovednej osobe UK, ktorá posúdi aj potrebu <a href='../dpia/'>posúdenia rizík (DPIA)</a>.</li>" +
             "<li>Používajte nástroje a úložiská UK.</li></ul>",
-          refs: ["čl. 4 bod 7 GDPR", "<a href='https://uniba.sk/ochrana-osobnych-udajov/'>Tabuľka účelov UK</a>", "<a href='../../situacie/dpia-a-etika/'>DPIA a etické posúdenie</a>"]
+          refs: ["čl. 4 bod 7 GDPR", "<a href='https://uniba.sk/ochrana-osobnych-udajov/'>Tabuľka účelov UK</a>", "<a href='../../situacie/dpia-a-etika/'>Pripravujem výskum s ľuďmi</a>"]
         },
         r_spolocni: {
           type: "result",
@@ -404,7 +540,7 @@
             "<p>Ak účel a spôsob spracúvania určujete spoločne s inou organizáciou, ste spoloční prevádzkovatelia (čl. 26 GDPR). Treba uzavrieť dohodu, ktorá určí, kto plní ktoré povinnosti. UK takéto dohody uzatvára aj pri výskumných projektoch.</p>" +
             "<ul><li>Dohodu neuzatvárajte sami, rieši ju univerzita.</li>" +
             "<li>Ak organizácia len poskytuje údaje alebo prístup a o výskume nerozhoduje, spoločným prevádzkovateľom nie je. Potrebujete však jej súhlas.</li></ul>",
-          refs: ["čl. 26 GDPR", "<a href='../../situacie/vyskumne-data/'>Výskumné dáta</a>", "<a href='../../kontakty/'>Zodpovedná osoba UK</a>"]
+          refs: ["čl. 26 GDPR", "<a href='../../situacie/vyskumne-data/'>Zdieľam, zverejňujem alebo archivujem dáta</a>", "<a href='../../kontakty/'>Zodpovedná osoba UK</a>"]
         },
         r_zaverecna: {
           type: "result",
@@ -417,7 +553,7 @@
             "<li>v informácii pre respondentov uveďte UK a kontakt na zodpovednú osobu,</li>" +
             "<li>používajte nástroje a úložiská UK,</li>" +
             "<li>pri citlivých údajoch sa obráťte na zodpovednú osobu UK.</li></ul>",
-          refs: ["čl. 4 bod 7 GDPR", "Usmernenia EDPB 07/2020", "<a href='../../situacie/zaverecna-praca/'>Záverečné práce</a>", "<a href='../../prilohy/informacia-pre-respondentov/'>Vzor informácie</a>"]
+          refs: ["čl. 4 bod 7 GDPR", "Usmernenia EDPB 07/2020", "<a href='../../situacie/zaverecna-praca/'>Píšem záverečnú prácu</a>", "<a href='../../prilohy/informacia-pre-respondentov/'>Generátor informácie pre účastníkov</a>"]
         },
         r_student: {
           type: "result",
@@ -435,7 +571,7 @@
           title: "Nie je jasné, kto je prevádzkovateľ",
           body:
             "<p>Pred zberom dát to vyjasnite so školiteľom alebo vedúcim projektu a so zodpovednou osobou UK (dpo@uniba.sk). Opíšte, kto určil účel výskumu, kto rozhodol o údajoch a respondentoch, kto vybral nástroje a kto rozhodne o ďalšom použití a výmaze údajov.</p>",
-          refs: ["čl. 4 bod 7 GDPR", "<a href='../../kontakty/'>Kontakty</a>"]
+          refs: ["čl. 4 bod 7 GDPR", "<a href='../../kontakty/'>Komu napísať</a>"]
         }
       }
     }
@@ -516,8 +652,17 @@
 
   Wizard.prototype.activeNotes = function (node) {
     var a = this.answers();
+    var checked = {};
+    this.history.forEach(function (h) { if (h.checked) checked[h.id] = h.checked; });
     return (node.notes || []).filter(function (n) {
-      return Object.keys(n.if).every(function (k) { return a[k] === n.if[k]; });
+      var ok = !n.if || Object.keys(n.if).every(function (k) { return a[k] === n.if[k]; });
+      // ifChecked: { uzol: [indexy] } – platí, ak bola zaškrtnutá aspoň jedna z položiek
+      if (ok && n.ifChecked) {
+        ok = Object.keys(n.ifChecked).every(function (k) {
+          return (checked[k] || []).some(function (i) { return n.ifChecked[k].indexOf(i) !== -1; });
+        });
+      }
+      return ok;
     });
   };
 

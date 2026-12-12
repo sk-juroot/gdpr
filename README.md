@@ -10,9 +10,15 @@ Web je postavený na open‑source generátore statických stránok [Zensical](h
 
 ## Obsah
 
+Manuál je usporiadaný podľa toho, čo človek ide robiť (*Robím dotazník*, *Nahrávam prednášku*, *Chcem použiť AI*…), nie podľa právnych pojmov. Zdôvodnenie je na stránke [Ako je manuál postavený](docs/o-manuali/ako-je-postaveny.md).
+
 - `docs/` – stránky manuálu v Markdowne
-- `docs/sprievodcovia/` – interaktívni rozhodovací sprievodcovia (*Potrebujem súhlas?*, *Potrebujem DPIA?*)
+- `docs/situacie/` – stránky činností („Čo idem robiť“) a „Niečo sa pokazilo“
+- `docs/sprievodcovia/` – rýchle otázky s interaktívnymi sprievodcami (*Musím od ľudí pýtať súhlas?*, *Je môj projekt rizikový?*, *Kto za údaje zodpovedá?*)
+- `docs/prilohy/` – na stiahnutie: generátor informácie pre účastníkov, kontrolné zoznamy, postup pri incidente
+- `docs/zaklady/` – „Pre zvedavých“: slovník pojmov, zásady, právne základy
 - `docs/javascripts/wizard.js` – rozhodovacie stromy a ich vykresľovanie (bez závislostí, beží len v prehliadači)
+- `docs/javascripts/generator.js` – generátor informácie pre účastníkov (beží len v prehliadači, nič neodosiela)
 - `zensical.toml` – konfigurácia webu a navigácia
 - `.github/workflows/` – nasadenie na GitHub Pages a kontrola buildu v pull requestoch
 

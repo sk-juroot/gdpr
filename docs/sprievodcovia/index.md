@@ -1,32 +1,38 @@
-# Rozhodovací sprievodcovia
+# Rýchle otázky
 
-Interaktívne sprievodcovia vás prevedú otázkami a na konci ponúknu odporúčanie s odkazmi na príslušné ustanovenia. Odpovede sa nikam neodosielajú, všetko prebieha len vo vašom prehliadači.
+Krátki sprievodcovia, ktorí vám po pár otázkach povedia, ako to je vo vašom prípade, a na konci odkážu na presné ustanovenia. Odpovede sa nikam neodosielajú, všetko prebieha len vo vašom prehliadači. Výsledok si môžete skopírovať a poslať napríklad vedúcemu práce.
 
 <div class="grid cards" markdown>
 
--   :material-handshake: **Potrebujem súhlas?**
+-   :material-handshake: **[Musím od ľudí pýtať súhlas?](suhlas.md)**
 
     ---
 
-    Zistite, aký právny základ je vhodný a či je súhlas správna voľba.
+    Kedy súhlas potrebujete, kedy je zbytočný a kedy by ani nebol platný.
 
-    [:octicons-arrow-right-24: Spustiť sprievodcu](suhlas.md)
-
--   :material-shield-search: **Potrebujem DPIA?**
+-   :material-video: **[Smiem nahrávať výučbu?](../situacie/nahravanie-vyucby.md#smiem-to-nahravat)**
 
     ---
 
-    Zistite, či vaše spracúvanie vyžaduje posúdenie vplyvu na ochranu údajov.
+    Prednášky, semináre, online hodiny. S textom na prvý slajd.
 
-    [:octicons-arrow-right-24: Spustiť sprievodcu](dpia.md)
-
--   :material-account-question: **Kto je prevádzkovateľ?**
+-   :material-shield-search: **[Je môj projekt rizikový?](dpia.md)**
 
     ---
 
-    Zistite, či za údaje vo vašom výskume zodpovedá univerzita, vy alebo viacerí spoločne.
+    Či váš projekt potrebuje posúdenie vplyvu na ochranu údajov (DPIA).
 
-    [:octicons-arrow-right-24: Spustiť sprievodcu](prevadzkovatel.md)
+-   :material-account-question: **[Kto za údaje zodpovedá: ja, alebo univerzita?](prevadzkovatel.md)**
+
+    ---
+
+    Pri záverečnej práci, v projekte alebo s partnerom.
+
+-   :material-clipboard-text: **[Je môj dotazník naozaj anonymný?](../situacie/dotaznik.md#tyka-sa-ma-to)**
+
+    ---
+
+    Sedem otázok, ktoré to prezradia.
 
 </div>
 

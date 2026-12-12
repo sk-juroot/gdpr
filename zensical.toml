@@ -8,47 +8,60 @@ repo_name = "sk-juroot/gdpr"
 edit_uri = "edit/main/docs/"
 copyright = "Obsah: CC BY 4.0 · Kód: MIT · Nejde o právne poradenstvo."
 extra_css = ["stylesheets/palette.css", "stylesheets/extra.css"]
-extra_javascript = ["javascripts/wizard.js"]
+extra_javascript = ["javascripts/wizard.js", "javascripts/generator.js"]
 
 nav = [
   { "Úvod" = "index.md" },
-  { "Základy" = [
-    { "Kľúčové pojmy" = "zaklady/pojmy.md" },
-    { "Zásady spracúvania" = "zaklady/zasady.md" },
-    { "Právne základy" = "zaklady/pravne-zaklady.md" },
-  ] },
-  { "Podľa roly" = [
-    { "Študenti" = "roly/studenti.md" },
-    { "Vyučujúci" = "roly/vyucujuci.md" },
-    { "Výskumníci" = "roly/vyskumnici.md" },
-  ] },
-  { "Podľa situácie" = [
+  { "Čo idem robiť" = [
     "situacie/index.md",
-    { "Záverečná práca" = "situacie/zaverecna-praca.md" },
-    { "Dotazníky a rozhovory" = "situacie/dotazniky-a-rozhovory.md" },
-    { "Výučba a hodnotenie" = "situacie/vyucba-a-hodnotenie.md" },
-    { "Cloud, AI a e‑mail" = "situacie/cloud-ai-email.md" },
-    { "Anonymizácia" = "situacie/anonymizacia.md" },
-    { "Únik údajov" = "situacie/unik-udajov.md" },
-    { "DPIA a etické posúdenie" = "situacie/dpia-a-etika.md" },
-    { "Prax a stáže" = "situacie/prax-a-staze.md" },
-    { "Výskumné dáta" = "situacie/vyskumne-data.md" },
+    { "Zbieram údaje od ľudí" = [
+      { "Robím dotazník" = "situacie/dotaznik.md" },
+      { "Robím rozhovory alebo nahrávam ľudí" = "situacie/rozhovory-a-nahravky.md" },
+      { "Píšem záverečnú prácu" = "situacie/zaverecna-praca.md" },
+      { "Idem na prax alebo stáž" = "situacie/prax-a-staze.md" },
+    ] },
+    { "Učím" = [
+      { "Posielam známky a píšem študentom" = "situacie/znamky-a-komunikacia.md" },
+      { "Nahrávam prednášku alebo online hodinu" = "situacie/nahravanie-vyucby.md" },
+    ] },
+    { "Používam nástroje" = [
+      { "Chcem použiť ChatGPT alebo inú AI" = "situacie/ai.md" },
+      { "Ukladám, zdieľam a posielam súbory" = "situacie/subory-a-email.md" },
+    ] },
+    { "Vediem výskum" = [
+      { "Pripravujem výskum s ľuďmi" = "situacie/dpia-a-etika.md" },
+      { "Zdieľam, zverejňujem alebo archivujem dáta" = "situacie/vyskumne-data.md" },
+      { "Chcem, aby sa ľudia v dátach nedali spoznať" = "situacie/anonymizacia.md" },
+    ] },
+    { "Podľa toho, kto som" = [
+      { "Som študent/ka" = "roly/studenti.md" },
+      { "Učím" = "roly/vyucujuci.md" },
+      { "Robím výskum" = "roly/vyskumnici.md" },
+    ] },
   ] },
-  { "Sprievodcovia" = [
+  { "Niečo sa pokazilo" = "situacie/unik-udajov.md" },
+  { "Rýchle otázky" = [
     "sprievodcovia/index.md",
-    { "Potrebujem súhlas?" = "sprievodcovia/suhlas.md" },
-    { "Potrebujem DPIA?" = "sprievodcovia/dpia.md" },
-    { "Kto je prevádzkovateľ?" = "sprievodcovia/prevadzkovatel.md" },
+    { "Musím od ľudí pýtať súhlas?" = "sprievodcovia/suhlas.md" },
+    { "Je môj projekt rizikový?" = "sprievodcovia/dpia.md" },
+    { "Kto za údaje zodpovedá?" = "sprievodcovia/prevadzkovatel.md" },
   ] },
-  { "Prílohy" = [
+  { "Na stiahnutie" = [
     "prilohy/index.md",
+    { "Informácia pre účastníkov (generátor)" = "prilohy/informacia-pre-respondentov.md" },
     { "Kontrolný zoznam pred zberom" = "prilohy/kontrolny-zoznam-zber.md" },
-    { "Informácia pre respondentov" = "prilohy/informacia-pre-respondentov.md" },
     { "Postup pri incidente" = "prilohy/postup-pri-incidente.md" },
   ] },
-  { "Kontakty a zdroje" = "kontakty.md" },
-  { "Ako prispieť" = "prispievanie.md" },
-  { "Prístupnosť" = "pristupnost.md" },
+  { "Komu napísať" = "kontakty.md" },
+  { "Pre zvedavých" = [
+    "zaklady/index.md",
+    { "Slovník pojmov" = "zaklady/pojmy.md" },
+    { "Zásady spracúvania" = "zaklady/zasady.md" },
+    { "Právne základy" = "zaklady/pravne-zaklady.md" },
+    { "Ako je manuál postavený" = "o-manuali/ako-je-postaveny.md" },
+    { "Ako prispieť" = "prispievanie.md" },
+    { "Prístupnosť" = "pristupnost.md" },
+  ] },
 ]
 
 [project.theme]
